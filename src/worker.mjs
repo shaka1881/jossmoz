@@ -182,8 +182,8 @@ function musicPage() {
 
 const cookieBanner = `<section class="cookie-banner" aria-labelledby="cookie-title" data-cookie-banner data-gtm="GTM-TQDQ4K3V" data-analytics="G-TFFXHPQ2P6" data-pixel="895026107004635" hidden>
     <div><h2 id="cookie-title">Choix des cookies</h2>
-    <p>Avec ton accord, des cookies mesurent les visites et les campagnes publicitaires.</p></div>
-    <div class="actions"><button class="button" type="button" data-cookie-choice="accept">Accepter</button><button class="button" type="button" data-cookie-choice="reject">Refuser</button></div>
+    <p>Les cookies nous aident à mieux comprendre tes visites et à mesurer nos campagnes publicitaires.</p></div>
+    <div class="actions"><button class="button" type="button" data-cookie-choice="reject">Refuser</button><button class="button" type="button" data-cookie-choice="accept">Accepter</button></div>
     <details data-cookie-preferences>
       <summary>Personnaliser</summary>
       <label><input type="checkbox" name="audience"> Mesure d’audience · Google Analytics</label>
