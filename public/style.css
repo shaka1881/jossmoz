@@ -251,3 +251,6 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   cursor: pointer;
 }
 .cookie-settings:hover { color: var(--gold); }
+.cookie-banner { max-height: calc(100dvh - 2rem); overflow: auto; }
+.cookie-banner summary { cursor: pointer; text-decoration: underline; }
+.cookie-banner details label { display: flex; align-items: center; gap: .55rem; margin-block: .6rem; }

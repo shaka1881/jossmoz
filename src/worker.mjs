@@ -180,15 +180,17 @@ function musicPage() {
     <div class="actions">${button(spotify, 'Spotify', true)}${button('https://www.deezer.com/us/album/898084432', 'Deezer', true)}${button(musicLinks, 'Autres liens d’écoute', true)}</div></section>`
 }
 
-const cookieBanner = `<section class="cookie-banner" aria-labelledby="cookie-title" data-cookie-banner data-gtm="GTM-TQDQ4K3V" hidden>
-    <div><h2 id="cookie-title">Cookies de mesure d’audience</h2>
-    <p>Avec ton accord, ce site utilise Google Tag Manager pour activer la mesure d’audience et comprendre quelles pages sont consultées. Tu peux modifier ton choix à tout moment. <a href="/cookies">En savoir plus</a>.</p></div>
-    <div class="actions"><button class="button" type="button" data-cookie-choice="reject">Refuser</button><button class="button" type="button" data-cookie-choice="accept">Accepter</button></div>
+const cookieBanner = `<section class="cookie-banner" aria-labelledby="cookie-title" data-cookie-banner data-gtm="GTM-TQDQ4K3V" data-analytics="G-TFFXHPQ2P6" data-pixel="895026107004635" hidden>
+    <div><h2 id="cookie-title">Tes choix de cookies</h2>
+    <p>Avec ton accord, Google Analytics mesure les visites et le pixel Meta mesure les campagnes publicitaires. Tu peux refuser ou choisir chaque usage séparément. <a href="/cookies">En savoir plus</a>.</p></div>
+    <div class="actions"><button class="button" type="button" data-cookie-choice="reject">Tout refuser</button><button class="button" type="button" data-cookie-choice="accept">Tout accepter</button></div>
+    <details data-cookie-preferences><summary>Choisir par usage</summary><label><input type="checkbox" name="audience"> Mesure d’audience · Google Analytics</label><label><input type="checkbox" name="advertising"> Mesure publicitaire · Pixel Meta</label><button class="button secondary" type="button" data-cookie-choice="save">Enregistrer mes choix</button></details>
   </section>`
 
 function cookiesPage() {
-  return heading('Cookies et mesure d’audience', 'Tu choisis si tu veux autoriser les traceurs de mesure d’audience sur JossMoz.') +
-    `<section class="content-row"><h2>À quoi servent-ils ?</h2><p>La mesure d’audience aide à comprendre quelles pages sont consultées. Google Tag Manager, fourni par Google, gère le chargement des balises de mesure. Le conteneur est chargé après ton accord. <a href="https://policies.google.com/technologies/partner-sites?hl=fr">Voir comment Google utilise les données de sites partenaires</a>.</p></section>
+  return heading('Cookies et mesure d’audience', 'Tu peux choisir séparément les traceurs de mesure d’audience et de mesure publicitaire sur JossMoz.') +
+    `<section class="content-row"><h2>Mesure d’audience</h2><p>Google Analytics aide à comprendre comment les visiteurs consultent le site. <a href="https://policies.google.com/technologies/partner-sites?hl=fr">Voir comment Google utilise les données de sites partenaires</a>.</p></section>
+    <section class="content-row"><h2>Mesure publicitaire</h2><p>Le pixel Meta aide à mesurer les visites associées aux campagnes Facebook et Instagram. <a href="https://www.facebook.com/privacy/policy/">Consulter la politique de confidentialité de Meta</a>.</p></section>
     <section class="content-row"><h2>Ton choix</h2><p>Que tu acceptes ou refuses, ton choix est mémorisé dans ce navigateur pendant 180 jours. Tu peux le modifier quand tu veux avec le bouton « Gérer les cookies » en bas de chaque page.</p></section>
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
