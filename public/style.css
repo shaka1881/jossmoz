@@ -241,11 +241,11 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .cookie-banner p { margin: 0; }
 .cookie-banner .actions:not(.cookie-detail-actions) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
 .cookie-banner [data-cookie-choice="reject"] {
-  background: #fff;
+  background: transparent;
   color: #000;
 }
 .cookie-banner [data-cookie-choice="reject"]:hover {
-  background: #f7f7f7;
+  background: #1715110a;
   color: #000;
 }
 .cookie-settings {
