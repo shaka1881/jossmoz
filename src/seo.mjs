@@ -1,5 +1,6 @@
 export const site = 'https://jossmoz.com'
 export const pages = {
+  '/cookies': ['Cookies et mesure d’audience', 'Comprendre les traceurs de mesure d’audience de JossMoz et gérer ton choix à tout moment.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
   '/': ['JossMoz · Musique, chant et yoga du son', 'Découvre JossMoz, musicien multi-instrumentiste. Explore sa musique, les cercles de chant, les retraites Voice Temple et les voyages sonores.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
   '/voice-temple': ['Voice Temple · Expériences de chant et de vibration', 'Voice Temple réunit les expériences collectives de JossMoz : retraites de chant et de vibration, cercles de mantras et voyages sonores.', 'retraite', 'Participants à une retraite Voice Temple'],
   '/voice-temple/retraites': ['Retraites de chant, voix et vibration', 'Trois jours pour explorer la voix, le chant collectif et la vibration avec JossMoz. Découvre le format des retraites Voice Temple et les prochaines dates.', 'retraite', 'Participants à une retraite Voice Temple'],

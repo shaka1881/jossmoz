@@ -180,13 +180,18 @@ function musicPage() {
     <div class="actions">${button(spotify, 'Spotify', true)}${button('https://www.deezer.com/us/album/898084432', 'Deezer', true)}${button(musicLinks, 'Autres liens d’écoute', true)}</div></section>`
 }
 
-const tagManager = `<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){window.dataLayer.push(arguments);}
-    gtag('js', new Date());
-    window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQDQ4K3V"></script>`
+const cookieBanner = `<section class="cookie-banner" aria-labelledby="cookie-title" data-cookie-banner data-gtm="GTM-TQDQ4K3V" hidden>
+    <div><h2 id="cookie-title">Cookies de mesure d’audience</h2>
+    <p>Avec ton accord, ce site utilise Google Tag Manager pour activer la mesure d’audience et comprendre quelles pages sont consultées. Tu peux modifier ton choix à tout moment. <a href="/cookies">En savoir plus</a>.</p></div>
+    <div class="actions"><button class="button" type="button" data-cookie-choice="reject">Refuser</button><button class="button" type="button" data-cookie-choice="accept">Accepter</button></div>
+  </section>`
+
+function cookiesPage() {
+  return heading('Cookies et mesure d’audience', 'Tu choisis si tu veux autoriser les traceurs de mesure d’audience sur JossMoz.') +
+    `<section class="content-row"><h2>À quoi servent-ils ?</h2><p>La mesure d’audience aide à comprendre quelles pages sont consultées. Google Tag Manager, fourni par Google, gère le chargement des balises de mesure. Le conteneur est chargé après ton accord. <a href="https://policies.google.com/technologies/partner-sites?hl=fr">Voir comment Google utilise les données de sites partenaires</a>.</p></section>
+    <section class="content-row"><h2>Ton choix</h2><p>Que tu acceptes ou refuses, ton choix est mémorisé dans ce navigateur pendant 180 jours. Tu peux le modifier quand tu veux avec le bouton « Gérer les cookies » en bas de chaque page.</p></section>
+    <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
+}
 
 function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title)
@@ -210,12 +215,13 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   <meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${escape(image)}"><meta name="twitter:image:alt" content="${escape(alt)}">
   ${status === 200 ? `<script type="application/ld+json">${structuredData(path, meta, event)}</script>` : ''}
   <meta name="color-scheme" content="light dark">
-  ${tagManagerEnabled ? tagManager : ''}
+  ${tagManagerEnabled ? '<script src="/cookie-consent.js" defer></script>' : ''}
   <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body${path === '/' ? ' class="home-page"' : ''}>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav></div></header>
   <main tabindex="-1" class="${path === '/' ? 'home' : 'wrap inner-page'}" id="contenu">${body}</main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/">JossMoz<span>.</span></a><div class="footer-links"><a href="/agenda">Agenda</a><a href="/voice-temple">Voice Temple</a><a href="mailto:${email}">Contact</a><a href="${instagram}">Instagram</a><a href="https://www.facebook.com/p/JossMoz-Music-100058285717175/">Facebook</a><a href="https://www.youtube.com/@jossmozmusic">YouTube</a><a href="${spotify}">Spotify</a></div></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/">JossMoz<span>.</span></a><div class="footer-links"><a href="/agenda">Agenda</a><a href="/voice-temple">Voice Temple</a><a href="mailto:${email}">Contact</a><a href="${instagram}">Instagram</a><a href="https://www.facebook.com/p/JossMoz-Music-100058285717175/">Facebook</a><a href="https://www.youtube.com/@jossmozmusic">YouTube</a><a href="${spotify}">Spotify</a>${tagManagerEnabled ? '<button type="button" class="cookie-settings" data-cookie-settings hidden>Gérer les cookies</button>' : ''}</div></div></footer>
+  ${tagManagerEnabled ? cookieBanner : ''}
   </body></html>`
 }
 
@@ -223,9 +229,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url)
     const path = url.pathname.replace(/\/+$/, '') || '/'
-    if (/^\/(images\/|fonts\/|style\.css$|site\.js$)/.test(path)) return env.ASSETS.fetch(request)
+    if (/^\/(images\/|fonts\/|style\.css$|site\.js$|cookie-consent\.js$)/.test(path)) return env.ASSETS.fetch(request)
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
     const preview = env.PREVIEW === 'true'
+    const tagManagerEnabled = !preview && env.ENABLE_GTM === 'true'
     const origin = preview ? url.origin : site
     const head = request.method === 'HEAD'
     if (path === '/robots.txt') {
@@ -234,7 +241,7 @@ export default {
     }
     if (path === '/sitemap.xml') {
       const { list } = await eventsFor(env)
-      const urls = [...Object.keys(pages), ...list.map(eventPath)]
+      const urls = [...Object.keys(pages).filter(route => route !== '/cookies' || tagManagerEnabled), ...list.map(eventPath)]
       const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(route => `<url><loc>${site}${route}</loc></url>`).join('')}</urlset>`
       return new Response(head ? null : xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
     }
@@ -243,7 +250,8 @@ export default {
     let body
     let title
     let status = 200
-    switch (path) {
+    switch (path === '/cookies' && !tagManagerEnabled ? '' : path) {
+      case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
       case '/': body = home(list); break
       case '/agenda': title = 'Agenda'; body = agendaPage(url, list, live); break
       case voice: title = 'Voice Temple'; body = voicePage(list); break
@@ -294,7 +302,6 @@ export default {
     const headings = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }
     const noindex = preview || status === 404 || (path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format')))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    const tagManagerEnabled = !preview && env.ENABLE_GTM === 'true'
     return new Response(head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled }), { status, headers: headings })
   }
 }
