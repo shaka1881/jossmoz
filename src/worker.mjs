@@ -159,12 +159,21 @@ function musicPage() {
     <div class="actions">${button(spotify, 'Spotify', true)}${button('https://www.deezer.com/us/album/898084432', 'Deezer', true)}${button(musicLinks, 'Autres liens d’écoute', true)}</div></section>`
 }
 
-function layout(path, title, body, description) {
+const tagManager = `<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQDQ4K3V"></script>`
+
+function layout(path, title, body, tagManagerEnabled) {
   const nav = navigation.map(([href, label]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(title ? title + ' | JossMoz' : 'JossMoz — Musique et Voice Temple')}</title>
-  <meta name="description" content="${escape(description || 'JossMoz, musicien multi-instrumentiste. Retraites Voice Temple, cercles de chant, voyages sensoriels, studio et musique.')}">
+  <meta name="description" content="${escape('JossMoz, musicien multi-instrumentiste. Retraites Voice Temple, cercles de chant, voyages sensoriels, studio et musique.')}">
   <meta property="og:title" content="${escape(title || 'JossMoz')}"><meta name="color-scheme" content="light dark">
+  ${tagManagerEnabled ? tagManager : ''}
   <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body${path === '/' ? ' class="home-page"' : ''}>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav></div></header>
@@ -225,7 +234,8 @@ export default {
       }
     }
     const headings = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }
-    if (env.PREVIEW === 'true') headings['X-Robots-Tag'] = 'noindex, nofollow'
-    return new Response(request.method === 'HEAD' ? null : layout(path, title, body), { status, headers: headings })
+    const preview = env.PREVIEW === 'true'
+    if (preview) headings['X-Robots-Tag'] = 'noindex, nofollow'
+    return new Response(request.method === 'HEAD' ? null : layout(path, title, body, !preview && env.ENABLE_GTM === 'true'), { status, headers: headings })
   }
 }
