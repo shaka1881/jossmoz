@@ -1,6 +1,6 @@
 # JossMoz
 
-Le site en cours de validation se trouve sur la branche `dev`. La branche `main` est réservée à la version validée.
+La branche `main` contient la version de production. Les changements en cours sont préparés sur `dev`.
 
 ## Prévisualiser en local
 
@@ -15,6 +15,10 @@ Ouvrir l’adresse affichée par Wrangler. Le site affiche un instantané des da
 ## Prévisualiser sur Cloudflare
 
 Créer un Worker de test nommé `jossmoz-dev`, avec `dev` comme branche de production **de ce Worker de test**. Dans Workers Builds, choisir la racine du dépôt, garder la commande de build vide et définir la commande de déploiement sur `npx wrangler deploy`. Aucun build frontend n’est nécessaire. Dans **Settings → Variables and Secrets**, ajouter `BANDSINTOWN_API_KEY` avec le type **Secret**. Le Worker de test signale aux moteurs de recherche que ses pages ne doivent pas être indexées.
+
+## Déployer en production
+
+Dans Cloudflare, connecter le Worker `jossmoz` au dépôt avec `main` comme branche de production. Choisir la racine du dépôt, garder la commande de build vide et définir la commande de déploiement sur `npx wrangler deploy`. Ajouter `BANDSINTOWN_API_KEY` comme secret du Worker de production.
 
 ## Publier une date
 

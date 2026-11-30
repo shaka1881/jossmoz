@@ -1,5 +1,5 @@
 {
-  "name": "jossmoz-dev",
+  "name": "jossmoz",
   "main": "src/worker.mjs",
   "compatibility_date": "2026-11-30",
   "assets": {
@@ -7,8 +7,5 @@
     "binding": "ASSETS"
   },
   "workers_dev": true,
-  "preview_urls": true,
-  "vars": {
-    "PREVIEW": "true"
-  }
+  "preview_urls": true
 }
