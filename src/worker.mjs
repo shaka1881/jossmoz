@@ -192,13 +192,26 @@ function eventPage(event, shareUrl, archived) {
   const format = formats.find(item => item.type === event.type)
   const place = [...new Set([event.venue, event.street, event.city].filter(Boolean))].join(' · ')
   const cancelled = /cancel|postpon/i.test(event.status)
+  const available = !cancelled && !archived
+  const paragraphs = text => text.split(/\n\s*\n/).map(line => `<p>${escape(line.trim())}</p>`).join('')
+  const section = ([label, content]) => `<section class="event-section"><h2>${escape(label)}</h2>${
+    Array.isArray(content) ? `<ul>${content.map(item => `<li>${escape(item)}</li>`).join('')}</ul>` : paragraphs(content)
+  }</section>`
+  const visual = event.size
+    ? `<img class="event-visual" src="/images/evenements/${event.id}.webp" width="${event.size[0]}" height="${event.size[1]}" alt="${escape('Visuel officiel : ' + event.title)}" fetchpriority="high">`
+    : photo(format?.image || 'retraite', { priority: true })
   return `<p class="back-link"><a href="/agenda">Toutes les dates</a></p>` +
     heading(escape(event.title), `${escape(dateLabel(event))}${place ? ' · ' + escape(place) : ''}`) +
-    `<section class="event-detail"><p class="event-type">${escape(event.type)}${archived ? ' · Rencontre passée' : cancelled ? ' · Date annulée ou reportée' : ''}</p>
+    `${visual}<section class="event-detail"><p class="event-type">${escape(event.type)}${archived ? ' · Rencontre passée' : cancelled ? ' · Date annulée ou reportée' : ''}</p>
     ${hours ? `<p><strong>Horaires</strong> · ${escape(hours)}</p>` : ''}
     ${guests ? `<p><strong>Avec</strong> · ${escape(guests)}</p>` : ''}
-    ${event.description ? `<p class="description">${escape(event.description)}</p>` : ''}
-    <div class="actions">${button(cancelled || archived ? event.link : event.ticket || event.link, event.ticket && !cancelled && !archived ? 'Réserver' : 'Voir sur Bandsintown', false, event.ticket && !cancelled && !archived ? 'billetterie' : '')}
+    <div class="event-intro">${paragraphs(event.intro || event.description || '')}</div>
+    ${event.sections?.map(section).join('') || ''}
+    ${event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
+    ${available && event.prices ? section(['Tarifs et réservation', event.prices]) : ''}
+    <div class="actions">${available && event.ticket ? button(event.ticket, 'Choisir mon billet', false, 'billetterie') : button(event.link, 'Voir sur Bandsintown')}
+    ${event.size && available ? button('mailto:' + email, 'Poser une question', true) : ''}
+    </div><div class="actions event-share">
     <button class="button secondary" type="button" data-share hidden>Copier le lien</button>
     ${button('https://www.facebook.com/sharer/sharer.php?u=' + share, 'Partager sur Facebook', true)}
     ${button('https://wa.me/?text=' + share, 'Partager sur WhatsApp', true)}</div><p role="status" data-share-status></p>

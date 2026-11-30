@@ -1,3 +1,4 @@
+import { eventDetails } from './event-details.mjs'
 import { snapshot } from './snapshot.mjs'
 import { eventUpdates } from './event-updates.mjs'
 
@@ -53,7 +54,7 @@ export async function eventsFor(env, period = 'upcoming') {
       // A confirmed correction can move the date across Bandsintown's upcoming/past boundary.
       if (eventUpdates[event.id] && !byId.has(event.id)) byId.set(event.id, event)
     }
-    return [...byId.values()].map(event => ({ ...event, ...eventUpdates[event.id] }))
+    return [...byId.values()].map(event => ({ ...event, ...eventUpdates[event.id], ...eventDetails[event.id] }))
       .filter(event => ((event.end || event.start).slice(0, 10) >= today) === (period === 'upcoming'))
       .sort((a, b) => a.start.localeCompare(b.start))
   }
