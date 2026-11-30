@@ -11,8 +11,8 @@ const navigation = [['/agenda', 'Agenda'], [voice, 'Voice Temple'], ['/studio', 
 
 const formats = [
   { title: 'Voice Temple Retreats', type: 'Retraite', href: retreat, id: 'retraites', text: 'Trois jours pour explorer le vide et l’amour à travers la voix, le silence et la vibration.' },
-  { title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '#cercles', id: 'cercles', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
-  { title: 'Voyages sensoriels', type: 'Voyage sensoriel', href: voice + '#voyages', id: 'voyages', text: 'Une écoute allongée, portée par les instruments, les guidances vocales et les chants improvisés.' }
+  { title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '#cercles', id: 'cercles', image: 'cercles.webp', alt: 'JossMoz anime un cercle de chant', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
+  { title: 'Voyages sensoriels', type: 'Voyage sensoriel', href: voice + '#voyages', id: 'voyages', image: 'voyage.webp', alt: 'Lumière de bougie pendant une rencontre Voice Temple', text: 'Une écoute allongée, portée par les instruments, les guidances vocales et les chants improvisés.' }
 ]
 
 function escape(value) {
@@ -63,15 +63,15 @@ function heading(title, text) {
 }
 
 function musicFeature(level = 'h2') {
-  return `<section class="feature music-feature" data-reveal>
+  return `<section class="music-band"><div class="wrap feature music-feature" data-reveal>
     <img src="/images/souffle.jpg" alt="Pochette de Souffle Éternel" width="700" height="700" loading="lazy">
     <div><${level}>Souffle Éternel</${level}><p>Un morceau de JossMoz pour prendre le temps d’écouter.</p>
-    <div class="actions">${button(souffle, 'Écouter le morceau')}${button('/musique', 'Voir la discographie', true)}</div></div></section>`
+    <div class="actions">${button(souffle, 'Écouter le morceau')}${button('/musique', 'Voir la discographie', true)}</div></div></div></section>`
 }
 
 function home(list) {
   return `<section class="hero">
-    <img class="hero-portrait" src="/images/portrait.jpg" width="340" height="546" alt="Portrait de JossMoz" fetchpriority="high">
+    <img class="hero-portrait" src="/images/portrait-soleil.webp" width="1600" height="1066" alt="Portrait de JossMoz" fetchpriority="high">
     <div class="wrap hero-inner"><div class="hero-copy"><h1>Chanter, écouter,<br><em>vibrer ensemble.</em></h1>
     <p>JossMoz, musicien multi-instrumentiste et enseignant de yoga du son. Des expériences à vivre ensemble, par la voix et la vibration.</p>
     ${button('/agenda', 'Voir les prochaines dates')}</div></div>
@@ -80,11 +80,13 @@ function home(list) {
     <section class="retreat-spread" data-reveal>
     <div><h2>Voice Temple<br><em>Retreats</em></h2><p>${formats[0].text}</p>
     <div class="actions">${upcomingRetreat(list, false)}${button(retreat, 'Découvrir les retraites', true)}</div></div>
-    <img src="/images/voice-temple.jpg" alt="Participants réunis pour un cercle de chant" loading="lazy" decoding="async">
+    <img src="/images/retraite.webp" width="1600" height="1066" alt="Participants réunis pour une retraite Voice Temple" loading="lazy" decoding="async">
     </section>
-    <div class="other-formats" data-reveal>${formats.slice(1).map(format => `<section><h3><a href="${format.href}">${format.title}</a></h3><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
+    <div class="other-formats" data-reveal>${formats.slice(1).map(format => `<section><img class="format-image" src="/images/${format.image}" alt="${format.alt}" width="1600" height="1067" loading="lazy"><h3><a href="${format.href}">${format.title}</a></h3><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     <section class="section" data-reveal><div class="section-top"><h2>Prochaines dates</h2>${button('/agenda', 'Tout l’agenda', true)}</div>${eventRows(list.slice(0, 3))}</section>
+    </div>
     ${musicFeature()}
+    <div class="wrap home-content home-end">
     <section class="work-grid" data-reveal><div><h2>Le studio</h2><p>Enregistrement, arrangements, mixage et mastering pour faire avancer ton projet musical.</p>${button('/studio', 'Découvrir le studio', true)}</div>
     <div><h2>Accompagnements</h2><p>Un travail individuel autour de ta voix, de ta création musicale ou de ta pratique du live.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     </div>`
@@ -92,14 +94,15 @@ function home(list) {
 
 function voicePage(list) {
   return heading('Voice Temple', 'Des expériences collectives guidées par JossMoz à travers la voix, l’écoute et la vibration.') +
-    `<img class="wide-image" src="/images/voice-temple.jpg" alt="Un cercle de chant guidé par JossMoz" loading="lazy">` +
-    formats.map(format => `<section class="content-row" id="${format.id}"><h2>${format.title}</h2><div><p>${format.text}</p>${format.href === retreat ? upcomingRetreat(list) + button(retreat, 'Découvrir le format', true) : button(agendaFor(format.type), 'Voir les dates', true)}</div></section>`).join('') +
+    `<img class="wide-image" src="/images/retraite.webp" width="1600" height="1066" alt="Participants réunis pour une retraite Voice Temple" loading="lazy">` +
+    formats.map(format => `<section class="content-row" id="${format.id}"><h2>${format.title}</h2><div>${format.image ? `<img class="format-detail-image" src="/images/${format.image}" alt="${format.alt}" width="1600" height="1067" loading="lazy">` : ''}<p>${format.text}</p>${format.href === retreat ? upcomingRetreat(list) + button(retreat, 'Découvrir le format', true) : button(agendaFor(format.type), 'Voir les dates', true)}</div></section>`).join('') +
     `<section class="section"><h2>Accueillir un Voice Temple</h2><p>Tu représentes un lieu, un festival ou un collectif ? Parlons du format qui pourrait prendre place chez toi.</p>${contact('Programmer un Voice Temple', 'Programmer un Voice Temple')}</section>`
 }
 
 function retreatPage(list) {
   return heading('Voice Temple Retreats', 'Trois jours d’immersion dans la voix et la vibration.') +
-    `<section class="feature retreat-feature"><div><h2>La prochaine retraite</h2>${upcomingRetreat(list)}</div><div><p>Le chant, l’écoute, les instruments et le silence se rencontrent dans une même expérience. JossMoz invite le groupe à explorer le vide et l’amour à travers ce qui se joue dans la voix et dans le corps.</p></div></section>
+    `<img class="wide-image" src="/images/retraite.webp" alt="Participants réunis pour une retraite Voice Temple" width="1600" height="1066">
+    <section class="feature retreat-feature"><div><h2>La prochaine retraite</h2>${upcomingRetreat(list)}</div><div><p>Le chant, l’écoute, les instruments et le silence se rencontrent dans une même expérience. JossMoz invite le groupe à explorer le vide et l’amour à travers ce qui se joue dans la voix et dans le corps.</p></div></section>
     <section class="content-row"><h2>Trois jours ensemble</h2><div><p>La retraite réunit plusieurs dimensions de Voice Temple, du chant collectif aux moments d’écoute intérieure, dans un format qui prend le temps de les relier.</p>${button(agendaFor('Retraite'), 'Voir les dates de retraite', true)}</div></section>
     <section class="section"><h2>Explorer Voice Temple</h2><div class="actions">${button(voice + '#cercles', 'Cercles de chant', true)}${button(voice + '#voyages', 'Voyages sensoriels', true)}</div></section>`
 }
@@ -132,8 +135,8 @@ function eventPage(event) {
     <button class="button secondary" type="button" data-share hidden>Copier le lien</button></div><p role="status" data-share-status></p></section>`
 }
 
-function services(title, intro, items, subject, label) {
-  return heading(title, intro) + items.map(([name, text]) => `<section class="content-row"><h2>${name}</h2><p>${text}</p></section>`).join('') +
+function services(title, intro, items, subject, label, photo) {
+  return heading(title, intro) + `<img class="wide-image" src="/images/${photo[0]}" alt="${photo[1]}" width="${photo[2]}" height="${photo[3]}">` + items.map(([name, text]) => `<section class="content-row"><h2>${name}</h2><p>${text}</p></section>`).join('') +
     `<section class="section"><h2>On en parle ?</h2><p>Écris-moi quelques lignes sur ce que tu veux faire et où tu en es.</p>${contact(subject, label)}</section>`
 }
 
@@ -185,7 +188,7 @@ export default {
           ['Arrangements', 'Travailler la structure, les instruments et les textures pour développer le morceau.'],
           ['Mixage', 'Trouver l’équilibre, la profondeur et la place de chaque élément.'],
           ['Mastering', 'Finaliser le son et préparer les fichiers pour la diffusion.']
-        ], 'Parler de mon projet studio', 'Parler de mon projet')
+        ], 'Parler de mon projet studio', 'Parler de mon projet', ['guitare.webp', 'JossMoz chante avec sa guitare', 866, 1300])
         break
       case '/accompagnements':
         title = 'Accompagnements'
@@ -193,13 +196,13 @@ export default {
           ['Voix et expression', 'Explorer ta voix et trouver des appuis pour l’exprimer.'],
           ['Création et production', 'Développer une idée musicale, structurer un morceau et apprivoiser les outils de production.'],
           ['Technique et live', 'Préparer un dispositif, une session ou une performance pour jouer en public.']
-        ], 'Échanger sur un accompagnement', 'Échanger sur un accompagnement')
+        ], 'Échanger sur un accompagnement', 'Échanger sur un accompagnement', ['instruments.webp', 'JossMoz avec ses instruments', 1600, 1067])
         break
       case '/musique': title = 'Musique'; body = musicPage(); break
       case '/a-propos':
         title = 'À propos'
         body = heading('À propos de JossMoz', 'Musicien multi-instrumentiste, sound healer et enseignant de yoga du son.') +
-          `<section class="feature music-feature"><img src="/images/portrait.jpg" alt="Portrait de JossMoz" width="340" height="546"><div><h2>La voix comme point de rencontre</h2><p>Avec Voice Temple, JossMoz guide des expériences collectives autour du chant, de l’écoute et de la vibration. Il compose et enregistre sa propre musique et accompagne aussi d’autres artistes dans leurs projets.</p><div class="actions">${button(voice, 'Découvrir Voice Temple')}${button('mailto:' + email, 'Contacter JossMoz', true)}</div></div></section>`
+          `<section class="feature music-feature"><img src="/images/portrait-soleil.webp" alt="Portrait de JossMoz" width="1600" height="1066"><div><h2>La voix comme point de rencontre</h2><p>Avec Voice Temple, JossMoz guide des expériences collectives autour du chant, de l’écoute et de la vibration. Il compose et enregistre sa propre musique et accompagne aussi d’autres artistes dans leurs projets.</p><div class="actions">${button(voice, 'Découvrir Voice Temple')}${button('mailto:' + email, 'Contacter JossMoz', true)}</div></div></section>`
         break
       default: {
         const id = /^\/agenda\/(\d+)$/.exec(path)?.[1]
