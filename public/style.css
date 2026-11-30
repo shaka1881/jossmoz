@@ -240,6 +240,14 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .cookie-banner h2 { font-size: clamp(1.7rem, 4vw, 2.45rem); }
 .cookie-banner p { margin: 0; }
 .cookie-banner .actions:not(.cookie-detail-actions) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.cookie-banner [data-cookie-choice="reject"] {
+  background: #fff;
+  color: #000;
+}
+.cookie-banner [data-cookie-choice="reject"]:hover {
+  background: #f7f7f7;
+  color: #000;
+}
 .cookie-settings {
   color: inherit;
   background: none;
