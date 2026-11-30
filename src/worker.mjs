@@ -181,10 +181,15 @@ function musicPage() {
 }
 
 const cookieBanner = `<section class="cookie-banner" aria-labelledby="cookie-title" data-cookie-banner data-gtm="GTM-TQDQ4K3V" data-analytics="G-TFFXHPQ2P6" data-pixel="895026107004635" hidden>
-    <div><h2 id="cookie-title">Tes choix de cookies</h2>
-    <p>Avec ton accord, Google Analytics mesure les visites et le pixel Meta mesure les campagnes publicitaires. Tu peux refuser ou choisir chaque usage séparément. <a href="/cookies">En savoir plus</a>.</p></div>
-    <div class="actions"><button class="button" type="button" data-cookie-choice="reject">Tout refuser</button><button class="button" type="button" data-cookie-choice="accept">Tout accepter</button></div>
-    <details data-cookie-preferences><summary>Choisir par usage</summary><label><input type="checkbox" name="audience"> Mesure d’audience · Google Analytics</label><label><input type="checkbox" name="advertising"> Mesure publicitaire · Pixel Meta</label><button class="button secondary" type="button" data-cookie-choice="save">Enregistrer mes choix</button></details>
+    <div><h2 id="cookie-title">Choix des cookies</h2>
+    <p>Avec ton accord, des cookies mesurent les visites et les campagnes publicitaires.</p></div>
+    <div class="actions"><button class="button" type="button" data-cookie-choice="accept">Accepter</button><button class="button" type="button" data-cookie-choice="reject">Refuser</button></div>
+    <details data-cookie-preferences>
+      <summary>Personnaliser</summary>
+      <label><input type="checkbox" name="audience"> Mesure d’audience · Google Analytics</label>
+      <label><input type="checkbox" name="advertising"> Mesure publicitaire · Pixel Meta</label>
+      <div class="actions cookie-detail-actions"><button class="button secondary" type="button" data-cookie-choice="save">Enregistrer mes choix</button><a href="/cookies">En savoir plus</a></div>
+    </details>
   </section>`
 
 function cookiesPage() {
