@@ -1,3 +1,4 @@
+import { metadata, pages, shareImage, site, structuredData } from './seo.mjs'
 import { photo, photoBand } from './photos.mjs'
 import { artistUrl, eventsFor } from './events.mjs'
 
@@ -12,8 +13,8 @@ const navigation = [['/agenda', 'Agenda'], [voice, 'Voice Temple'], ['/studio', 
 
 const formats = [
   { title: 'Voice Temple Retreats', type: 'Retraite', href: retreat, id: 'retraites', text: 'Trois jours pour explorer le vide et l’amour à travers la voix, le silence et la vibration.' },
-  { title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '#cercles', id: 'cercles', image: 'cercles', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
-  { title: 'Voyages sensoriels', type: 'Voyage sensoriel', href: voice + '#voyages', id: 'voyages', image: 'voyage', text: 'Une écoute allongée, portée par les instruments, les guidances vocales et les chants improvisés.' }
+  { title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '/cercles-de-chant', id: 'cercles', image: 'cercles', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
+  { title: 'Voyages sensoriels', type: 'Voyage sensoriel', href: voice + '/voyages-sonores', id: 'voyages', image: 'voyage', text: 'Une écoute allongée, portée par les instruments, les guidances vocales et les chants improvisés.' }
 ]
 
 function escape(value) {
@@ -77,7 +78,7 @@ function home(list) {
   return `<section class="hero" data-enter>
     <div class="wrap hero-inner">
       <div class="hero-copy"><h1>Chanter, écouter,<br><em>vibrer ensemble.</em></h1>
-      <p>JossMoz, musicien multi-instrumentiste et enseignant de yoga du son. Des expériences à vivre ensemble, par la voix et la vibration.</p>
+      <p>JossMoz, musicien multi-instrumentiste et enseignant de yoga du son. Retrouvons-nous pour chanter, explorer la vibration ou écouter ensemble.</p>
       ${button('/agenda', 'Voir les prochaines dates')}</div>
       <figure class="hero-image">${photo('portrait-soleil', { className: 'hero-portrait', priority: true })}</figure>
     </div>
@@ -88,7 +89,7 @@ function home(list) {
     <div class="actions">${upcomingRetreat(list, '')}${button(retreat, 'Découvrir les retraites', true)}</div></div>
     ${photo('retraite')}
     </section>
-    <div class="other-formats" data-reveal>${formats.slice(1).map(format => `<section>${photo(format.image, { className: 'format-image' })}<h3><a href="${format.href}">${format.title}</a></h3><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
+    <div class="other-formats" data-reveal>${formats.slice(1).map(format => `<section>${photo(format.image, { className: 'format-image' })}<h2><a href="${format.href}">${format.title}</a></h2><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     <section class="section" data-reveal><div class="section-top"><h2>Prochaines dates</h2>${button('/agenda', 'Tout l’agenda', true)}</div>${eventRows(list.slice(0, 3))}</section>
     </div>
     ${photoBand('retraite-mouvement')}
@@ -101,7 +102,7 @@ function home(list) {
 
 function voicePage(list) {
   return heading('Voice Temple', 'Des expériences collectives guidées par JossMoz à travers la voix, l’écoute et la vibration.', 'retraite') +
-    formats.map(format => `<section class="content-row" id="${format.id}"><h2>${format.title}</h2><div>${format.image ? photo(format.image, { className: 'format-detail-image' }) : ''}<p>${format.text}</p>${format.href === retreat ? upcomingRetreat(list) + button(retreat, 'Découvrir le format', true) : button(agendaFor(format.type), 'Voir les dates', true)}</div></section>`).join('') +
+    formats.map(format => `<section class="content-row" id="${format.id}"><h2>${format.title}</h2><div>${format.image ? photo(format.image, { className: 'format-detail-image' }) : ''}<p>${format.text}</p>${format.href === retreat ? upcomingRetreat(list) + button(retreat, 'Découvrir le format', true) : button(format.href, 'Découvrir le format', true)}</div></section>`).join('') +
     photoBand('retraite-mains') +
     `<section class="section closing-section"><h2>Accueillir un Voice Temple</h2><p>Tu représentes un lieu, un festival ou un collectif ? Parlons du format qui pourrait prendre place chez toi.</p>${contact('Programmer un Voice Temple', 'Programmer un Voice Temple')}</section>`
 }
@@ -111,7 +112,22 @@ function retreatPage(list) {
     `<section class="feature retreat-feature"><div><h2>La prochaine retraite</h2>${upcomingRetreat(list, '<p>La prochaine date sera annoncée dans l’agenda.</p>')}</div><div><p>Le chant, l’écoute, les instruments et le silence se rencontrent dans une même expérience. JossMoz invite le groupe à explorer le vide et l’amour à travers ce qui se joue dans la voix et dans le corps.</p></div></section>
     ${photoBand('retraite-rencontre')}
     <section class="content-row"><h2>Trois jours ensemble</h2><div><p>La retraite réunit plusieurs dimensions de Voice Temple, du chant collectif aux moments d’écoute intérieure, dans un format qui prend le temps de les relier.</p>${button(agendaFor('Retraite'), 'Voir les dates de retraite', true)}</div></section>
-    <section class="section"><h2>Explorer Voice Temple</h2><div class="actions">${button(voice + '#cercles', 'Cercles de chant', true)}${button(voice + '#voyages', 'Voyages sensoriels', true)}</div></section>`
+    <section class="section"><h2>Explorer Voice Temple</h2><div class="actions">${button(formats[1].href, 'Cercles de chant', true)}${button(formats[2].href, 'Voyages sonores et sensoriels', true)}</div></section>`
+}
+
+function formatPage(format, list) {
+  const circle = format.id === 'cercles'
+  const title = circle ? 'Cercles de chant et mantras' : 'Voyages sonores et sensoriels'
+  const intro = circle
+    ? 'Chanter ensemble des mantras, des chants sacrés et des compositions originales, guidés par la voix et les instruments de JossMoz.'
+    : 'Un temps pour écouter, allongé, entre instruments vibratoires, chants improvisés et silences.'
+  const body = circle
+    ? 'Les refrains sont repris collectivement. Tu peux te joindre au chant, écouter ou alterner les deux. Il n’est pas nécessaire de savoir chanter pour venir.'
+    : 'La voix et les instruments donnent le fil de cette écoute méditative. Tu peux venir découvrir le format sans pratique préalable du chant ou de la méditation.'
+  return heading(title, intro, format.image) +
+    `<section class="content-row"><h2>Comment ça se passe ?</h2><p>${body}</p></section>
+    <section class="section"><h2>Les prochaines dates</h2>${eventRows(list.filter(event => event.type === format.type))}<div class="actions">
+    ${button(agendaFor(format.type), 'Consulter l’agenda', true)}${button(voice, 'Explorer Voice Temple', true)}</div></section>`
 }
 
 function agendaPage(url, list, live) {
@@ -131,7 +147,9 @@ function agendaPage(url, list, live) {
     <p class="section-link"><a href="${artistUrl}">Voir le profil Bandsintown</a></p>`
 }
 
-function eventPage(event) {
+function eventPage(event, shareUrl) {
+  const share = encodeURIComponent(shareUrl)
+  const format = formats.find(item => item.type === event.type)
   const place = [event.venue, event.city].filter(Boolean).join(' · ')
   const cancelled = /cancel|postpon/i.test(event.status)
   return `<p class="back-link"><a href="/agenda">Toutes les dates</a></p>` +
@@ -139,7 +157,10 @@ function eventPage(event) {
     `<section class="event-detail"><p class="event-type">${escape(event.type)}${cancelled ? ' · Date annulée ou reportée' : ''}</p>
     ${event.description ? `<p class="description">${escape(event.description)}</p>` : ''}
     <div class="actions">${button(cancelled ? event.link : event.ticket || event.link, event.ticket && !cancelled ? 'Réserver' : 'Voir sur Bandsintown')}
-    <button class="button secondary" type="button" data-share hidden>Copier le lien</button></div><p role="status" data-share-status></p></section>`
+    <button class="button secondary" type="button" data-share hidden>Copier le lien</button>
+    ${button('https://www.facebook.com/sharer/sharer.php?u=' + share, 'Partager sur Facebook', true)}
+    ${button('https://wa.me/?text=' + share, 'Partager sur WhatsApp', true)}</div><p role="status" data-share-status></p>
+    ${format ? button(format.href, 'Découvrir ce format Voice Temple', true) : ''}</section>`
 }
 
 function services(title, intro, items, subject, label, photo) {
@@ -167,18 +188,34 @@ const tagManager = `<script>
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQDQ4K3V"></script>`
 
-function layout(path, title, body, tagManagerEnabled) {
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled }) {
+  const meta = metadata(path, event, event ? dateLabel(event) : undefined, title)
+  const [label, description, photo, alt] = meta
+  const pageTitle = path === '/' ? label : label + ' | JossMoz'
+  const publicUrl = origin + path
+  const image = shareImage(origin, photo)
+
   const nav = navigation.map(([href, label]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escape(title ? title + ' | JossMoz' : 'JossMoz — Musique et Voice Temple')}</title>
-  <meta name="description" content="${escape('JossMoz, musicien multi-instrumentiste. Retraites Voice Temple, cercles de chant, voyages sensoriels, studio et musique.')}">
-  <meta property="og:title" content="${escape(title || 'JossMoz')}"><meta name="color-scheme" content="light dark">
+  <title>${escape(pageTitle)}</title>
+  <meta name="description" content="${escape(description)}">
+  ${status === 200 ? `<link rel="canonical" href="${escape(site + path)}">` : ''}
+  ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="max-image-preview:large">'}
+  <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="JossMoz"><meta property="og:title" content="${escape(pageTitle)}">
+  <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${escape(publicUrl)}">
+  <meta property="og:image" content="${escape(image)}"><meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(alt)}">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(pageTitle)}">
+  <meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${escape(image)}"><meta name="twitter:image:alt" content="${escape(alt)}">
+  ${status === 200 ? `<script type="application/ld+json">${structuredData(path, meta, event)}</script>` : ''}
+  <meta name="color-scheme" content="light dark">
   ${tagManagerEnabled ? tagManager : ''}
   <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body${path === '/' ? ' class="home-page"' : ''}>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav></div></header>
   <main tabindex="-1" class="${path === '/' ? 'home' : 'wrap inner-page'}" id="contenu">${body}</main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/">JossMoz<span>.</span></a><div class="footer-links"><a href="/agenda">Agenda</a><a href="/voice-temple">Voice Temple</a><a href="mailto:${email}">Contact</a><a href="${instagram}">Instagram</a><a href="${spotify}">Spotify</a></div></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/">JossMoz<span>.</span></a><div class="footer-links"><a href="/agenda">Agenda</a><a href="/voice-temple">Voice Temple</a><a href="mailto:${email}">Contact</a><a href="${instagram}">Instagram</a><a href="https://www.facebook.com/p/JossMoz-Music-100058285717175/">Facebook</a><a href="https://www.youtube.com/@jossmozmusic">YouTube</a><a href="${spotify}">Spotify</a></div></div></footer>
   </body></html>`
 }
 
@@ -188,7 +225,21 @@ export default {
     const path = url.pathname.replace(/\/+$/, '') || '/'
     if (/^\/(images\/|fonts\/|style\.css$|site\.js$)/.test(path)) return env.ASSETS.fetch(request)
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
-    const { list, live } = ['/', voice, retreat, '/agenda'].includes(path) || path.startsWith('/agenda/') ? await eventsFor(env) : { list: [] }
+    const preview = env.PREVIEW === 'true'
+    const origin = preview ? url.origin : site
+    const head = request.method === 'HEAD'
+    if (path === '/robots.txt') {
+      const robots = preview ? 'User-agent: *\nAllow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`
+      return new Response(head ? null : robots, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+    }
+    if (path === '/sitemap.xml') {
+      const { list } = await eventsFor(env)
+      const urls = [...Object.keys(pages), ...list.map(eventPath)]
+      const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(route => `<url><loc>${site}${route}</loc></url>`).join('')}</urlset>`
+      return new Response(head ? null : xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
+    }
+    const { list, live } = ['/', '/agenda', ...formats.map(format => format.href), voice].includes(path) || path.startsWith('/agenda/') ? await eventsFor(env) : { list: [] }
+    let event
     let body
     let title
     let status = 200
@@ -197,9 +248,16 @@ export default {
       case '/agenda': title = 'Agenda'; body = agendaPage(url, list, live); break
       case voice: title = 'Voice Temple'; body = voicePage(list); break
       case retreat: title = 'Voice Temple Retreats'; body = retreatPage(list); break
+      case formats[1].href:
+      case formats[2].href: {
+        const format = formats.find(item => item.href === path)
+        title = format.title
+        body = formatPage(format, list)
+        break
+      }
       case '/studio':
         title = 'Studio'
-        body = services('Studio', 'De la première prise au master final, un espace pour donner forme à un titre, un EP ou un album.', [
+        body = services('Studio', 'À La Basthus, dans les Hautes-Alpes, un espace de création et d’enregistrement pour donner forme à un single, un EP ou un album.', [
           ['Enregistrement', 'Enregistrer ta voix et tes instruments pour construire les prises du projet.'],
           ['Arrangements', 'Travailler la structure, les instruments et les textures pour développer le morceau.'],
           ['Mixage', 'Trouver l’équilibre, la profondeur et la place de chaque élément.'],
@@ -208,7 +266,7 @@ export default {
         break
       case '/accompagnements':
         title = 'Accompagnements'
-        body = services(title, 'Un accompagnement individuel pour avancer à partir de ta pratique et de tes envies.', [
+        body = services(title, 'Des sessions individuelles autour du chant, de la voix, de la création musicale et du live, à partir de ta pratique et de tes envies.', [
           ['Voix et expression', 'Explorer ta voix et trouver des appuis pour l’exprimer.'],
           ['Création et production', 'Développer une idée musicale, structurer un morceau et apprivoiser les outils de production.'],
           ['Technique et live', 'Préparer un dispositif, une session ou une performance pour jouer en public.']
@@ -222,10 +280,10 @@ export default {
         break
       default: {
         const id = /^\/agenda\/(\d+)$/.exec(path)?.[1]
-        const event = id && list.find(item => item.id === id)
+        event = id ? list.find(item => item.id === id) : undefined
         if (event) {
           title = event.title
-          body = eventPage(event)
+          body = eventPage(event, origin + path)
         } else {
           status = 404
           title = 'Page introuvable'
@@ -234,8 +292,9 @@ export default {
       }
     }
     const headings = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }
-    const preview = env.PREVIEW === 'true'
-    if (preview) headings['X-Robots-Tag'] = 'noindex, nofollow'
-    return new Response(request.method === 'HEAD' ? null : layout(path, title, body, !preview && env.ENABLE_GTM === 'true'), { status, headers: headings })
+    const noindex = preview || status === 404 || (path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format')))
+    if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
+    const tagManagerEnabled = !preview && env.ENABLE_GTM === 'true'
+    return new Response(head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled }), { status, headers: headings })
   }
 }

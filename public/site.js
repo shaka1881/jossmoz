@@ -4,12 +4,20 @@ if (share && navigator.clipboard) {
   share.addEventListener('click', async () => {
     const status = document.querySelector('[data-share-status]')
     try {
-      await navigator.clipboard.writeText(location.href)
+      await navigator.clipboard.writeText(location.origin + location.pathname)
       status.textContent = 'Lien copié.'
     } catch {
       status.textContent = 'Tu peux copier l’adresse depuis la barre du navigateur.'
     }
   })
+}
+
+const header = document.querySelector('.site-header')
+if (header) {
+  const updateHeader = () => header.toggleAttribute('data-scrolled', window.scrollY > 0)
+  updateHeader()
+  window.addEventListener('scroll', updateHeader, { passive: true })
+  window.addEventListener('pageshow', updateHeader)
 }
 
 const navigation = document.querySelector('#navigation')

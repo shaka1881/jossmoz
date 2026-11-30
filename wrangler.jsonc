@@ -10,5 +10,10 @@
   "preview_urls": true,
   "vars": {
     "ENABLE_GTM": "true"
+  },
+  "previews": {
+    "vars": {
+      "PREVIEW": "true"
+    }
   }
 }

@@ -32,6 +32,8 @@ export function normalize(raw, secret) {
       start: event.datetime,
       end: event.ends_at || '',
       city: event.venue?.city || '',
+      street: event.venue?.street_address || '',
+      country: event.venue?.country || '',
       venue: event.venue?.name === title ? '' : event.venue?.name || '',
       description: (event.description || '').replaceAll(secret, ''),
       status: event.starts_at_status || '',
