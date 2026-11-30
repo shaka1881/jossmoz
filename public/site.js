@@ -47,3 +47,19 @@ if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)
   }, { threshold: 0.12 })
   document.querySelectorAll('[data-reveal]').forEach(section => observer.observe(section))
 }
+
+for (const video of document.querySelectorAll('[data-video]')) {
+  const play = video.querySelector('[data-play-video]')
+  if (!play) continue
+  play.hidden = false
+  play.addEventListener('click', () => {
+    const frame = document.createElement('iframe')
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video.dataset.video) + '?autoplay=1'
+    frame.title = video.dataset.videoTitle
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture'
+    frame.allowFullscreen = true
+    frame.referrerPolicy = 'strict-origin-when-cross-origin'
+    video.replaceChildren(frame)
+    frame.focus()
+  }, { once: true })
+}

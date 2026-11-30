@@ -294,3 +294,36 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   background: var(--night);
   color: var(--white);
 }
+.home-meetings { margin-top: clamp(2.6rem, 6vw, 5rem); }
+.home-featured { margin-top: 1.5rem; }
+.home-featured .highlight-date { flex-basis: auto; margin: 0; }
+.artist-intro img { width: min(100%, 430px); justify-self: end; }
+.retreat-quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(1.35rem, 4vw, 3rem);
+  margin-block: 2rem;
+}
+.retreat-quotes blockquote { margin: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+.retreat-quotes p { font-size: clamp(1.07rem, 2vw, 1.3rem); color: inherit; margin: 0; }
+.feedback-video { position: relative; display: grid; place-items: center; max-width: 840px; margin-bottom: .8rem; }
+.feedback-video img, .feedback-video iframe { width: 100%; }
+.feedback-video iframe { display: block; aspect-ratio: 16 / 9; border: 0; }
+.feedback-video .button { position: absolute; max-width: calc(100% - 2rem); }
+.home .retreat-spread, .welcome-section {
+  --muted: #decdb9;
+  --accent: var(--gold);
+  color: var(--white);
+  background: var(--night);
+  border-image: linear-gradient(var(--night), var(--night)) fill 0 / 0 / 0 100vw;
+  padding-block: clamp(2.6rem, 7vw, 6rem);
+}
+:is(.home .retreat-spread, .welcome-section) .button:not(.secondary) {
+  background: var(--gold);
+  color: var(--night);
+  border-color: var(--gold);
+}
+:is(.home .retreat-spread, .welcome-section) .button:not(.secondary):hover {
+  background: var(--white);
+  border-color: var(--white);
+}

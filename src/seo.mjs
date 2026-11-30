@@ -1,3 +1,5 @@
+import { album } from './editorial.mjs'
+
 export const site = 'https://jossmoz.com'
 export const pages = {
   '/cookies': ['Cookies et préférences', 'Comprendre les traceurs de mesure d’audience et de mesure publicitaire de JossMoz, et gérer tes choix.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
@@ -9,7 +11,7 @@ export const pages = {
   '/agenda': ['Agenda des retraites, cercles et voyages sonores', 'Retrouve les prochaines retraites Voice Temple, les cercles de chant et les voyages sonores de JossMoz. Filtre les dates et accède à la billetterie.', 'cercles', 'Un cercle de chant guidé par JossMoz'],
   '/studio': ['Studio d’enregistrement dans les Hautes-Alpes', 'Enregistre un single, un EP ou un album avec JossMoz à La Basthus. Découvre l’accompagnement aux arrangements, au mixage et au mastering.', 'guitare', 'JossMoz chante et joue de la guitare'],
   '/accompagnements': ['Accompagnement vocal et musical individuel', 'Explore le chant, la technique vocale, la création musicale ou le live avec JossMoz. Des sessions individuelles adaptées à ton projet et à ta pratique.', 'instruments', 'JossMoz joue et chante sur scène'],
-  '/musique': ['Musique et discographie · The Sound of Yoga', 'Écoute les compositions de JossMoz, dont The Sound of Yoga, Souffle Éternel et Sita Ram. Retrouve ses sorties sur les plateformes musicales.', 'coquelicots', 'JossMoz à la guitare dans un champ de coquelicots'],
+  '/musique': ['Musique et discographie · The Sound of Yoga', 'Écoute les compositions de JossMoz, dont The Sound of Yoga, Souffle Éternel et Sita Ram. Retrouve ses sorties sur les plateformes musicales.', 'the-sound-of-yoga', 'Pochette de The Sound of Yoga, album de JossMoz'],
   '/a-propos': ['À propos · JossMoz, artiste et voix de Voice Temple', 'Découvre JossMoz, musicien multi-instrumentiste et enseignant de yoga du son, et son approche du chant, de la vibration et de la création musicale.', 'portrait-guitare', 'Portrait de JossMoz avec sa guitare']
 }
 
@@ -63,12 +65,13 @@ export function structuredData(path, meta, event) {
         name: event.venue || event.city,
         address: { '@type': 'PostalAddress', streetAddress: event.street || undefined, addressLocality: event.city || undefined, addressCountry: event.country || undefined }
       },
-      performer: { '@id': artist['@id'] }
+      performer: [{ '@id': artist['@id'] }, ...(event.guests || []).map(name => ({ '@type': 'Person', name }))]
     })
   }
   if (path === '/musique') graph.push({
-    '@type': 'MusicAlbum', name: 'The Sound of Yoga',
-    url: 'https://jossmoz.bandcamp.com/album/the-sound-of-yoga',
+    '@type': 'MusicAlbum', name: album.title, datePublished: album.isoDate,
+    url: album.bandcamp, image: shareImage(site, album.image),
+    track: album.tracks.map(([name, slug]) => ({ '@type': 'MusicRecording', name, url: 'https://jossmoz.bandcamp.com/track/' + slug })),
     byArtist: { '@id': artist['@id'] }
   })
   if (path !== '/') {
