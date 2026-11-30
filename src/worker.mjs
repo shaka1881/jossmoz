@@ -138,13 +138,13 @@ function agendaPage(url, list, live) {
   const options = (values, selected) => values.map(value => `<option value="${escape(value)}"${value === selected ? ' selected' : ''}>${escape(value)}</option>`).join('')
   const filtered = list.filter(event => (!city || event.city === city) && (!type || event.type === type))
   return heading('Agenda', 'Les prochaines retraites, les cercles de chant, les voyages sensoriels et les concerts de JossMoz.') +
-    `<form class="filters" action="/agenda" method="get">
+    `<section class="agenda-section" aria-label="Dates et filtres"><form class="filters" action="/agenda" method="get">
     <label>Ville<select name="ville"><option value="">Toutes les villes</option>${options(cities, city)}</select></label>
     <label>Format<select name="format"><option value="">Tous les formats</option>${options(types, type)}</select></label>
     <button class="button" type="submit">Filtrer</button>${city || type ? '<a href="/agenda">Réinitialiser</a>' : ''}</form>
     ${eventRows(filtered)}
     ${live ? '' : '<p class="notice">La synchronisation est indisponible. Retrouve les dernières mises à jour sur Bandsintown.</p>'}
-    <p class="section-link"><a href="${artistUrl}">Voir le profil Bandsintown</a></p>`
+    <p class="section-link"><a href="${artistUrl}">Voir le profil Bandsintown</a></p></section>`
 }
 
 function eventPage(event, shareUrl) {

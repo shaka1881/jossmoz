@@ -254,3 +254,35 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .cookie-banner { max-height: calc(100dvh - 2rem); overflow: auto; }
 .cookie-banner summary { cursor: pointer; text-decoration: underline; }
 .cookie-banner details label { display: flex; align-items: center; gap: .55rem; margin-block: .6rem; }
+
+/* Extend the section colour to the edges while keeping the existing content width. */
+.inner-page:has(> section:last-child) { padding-bottom: 0; }
+.inner-page > section {
+  margin-block: 0;
+  padding-block: clamp(2.4rem, 6vw, 5.5rem);
+}
+.home .other-formats {
+  padding-block: clamp(2.4rem, 6vw, 5.5rem);
+}
+:is(.home .other-formats, .inner-page > section:nth-of-type(odd)) {
+  --ink: var(--white);
+  --muted: #decdb9;
+  --accent: var(--gold);
+  --line: #80705d;
+  color: var(--white);
+  background: var(--night);
+  border-image: linear-gradient(var(--night), var(--night)) fill 0 / 0 / 0 100vw;
+}
+:is(.home .other-formats, .inner-page > section:nth-of-type(odd)) .button:not(.secondary) {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--night);
+}
+:is(.home .other-formats, .inner-page > section:nth-of-type(odd)) .button:not(.secondary):hover {
+  background: var(--white);
+  border-color: var(--white);
+}
+.inner-page > section:nth-of-type(odd) select {
+  background: var(--night);
+  color: var(--white);
+}
