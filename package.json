@@ -1,0 +1,13 @@
+{
+  "name": "jossmoz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/dev.mjs",
+    "check": "node --check src/worker.mjs && node --check src/events.mjs && node --check public/site.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "jossmoz-dev",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "vars": {
+    "PREVIEW": "true"
+  }
+}
