@@ -11,3 +11,31 @@ if (share && navigator.clipboard) {
     }
   })
 }
+
+const navigation = document.querySelector('#navigation')
+const menu = document.querySelector('.menu-toggle')
+if (menu && navigation) {
+  const closeMenu = () => menu.setAttribute('aria-expanded', 'false')
+  menu.hidden = false
+  menu.addEventListener('click', () => {
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') === 'false'))
+  })
+  navigation.addEventListener('click', closeMenu)
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true' && menu.getClientRects().length) {
+      closeMenu()
+      menu.focus()
+    }
+  })
+}
+
+if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue
+      target.classList.add('is-revealed')
+      observer.unobserve(target)
+    }
+  }, { threshold: 0.12 })
+  document.querySelectorAll('[data-reveal]').forEach(section => observer.observe(section))
+}

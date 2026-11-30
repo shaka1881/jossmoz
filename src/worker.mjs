@@ -53,9 +53,9 @@ function eventRows(events) {
     <span class="event-action">Détails</span></a></li>`).join('')}</ul>`
 }
 
-function upcomingRetreat(list) {
+function upcomingRetreat(list, withFallback = true) {
   const event = list.find(item => item.type === 'Retraite' && !/cancel|postpon/i.test(item.status))
-  return event ? `<p class="highlight-date"><time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event))}</time> · ${escape(event.city)}</p>${button(eventPath(event), 'Voir cette retraite')}` : button(retreat, 'Découvrir les retraites')
+  return event ? `<p class="highlight-date"><time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event))}</time> · ${escape(event.city)}</p>${button(eventPath(event), 'Voir cette retraite')}` : withFallback ? button(retreat, 'Découvrir les retraites') : ''
 }
 
 function heading(title, text) {
@@ -63,7 +63,7 @@ function heading(title, text) {
 }
 
 function musicFeature(level = 'h2') {
-  return `<section class="feature music-feature">
+  return `<section class="feature music-feature" data-reveal>
     <img src="/images/souffle.jpg" alt="Pochette de Souffle Éternel" width="700" height="700" loading="lazy">
     <div><${level}>Souffle Éternel</${level}><p>Un morceau de JossMoz pour prendre le temps d’écouter.</p>
     <div class="actions">${button(souffle, 'Écouter le morceau')}${button('/musique', 'Voir la discographie', true)}</div></div></section>`
@@ -71,17 +71,23 @@ function musicFeature(level = 'h2') {
 
 function home(list) {
   return `<section class="hero">
-    <div class="hero-copy"><h1>Chanter, écouter,<br><em>vibrer ensemble.</em></h1>
+    <img class="hero-portrait" src="/images/portrait.jpg" width="340" height="546" alt="Portrait de JossMoz" fetchpriority="high">
+    <div class="wrap hero-inner"><div class="hero-copy"><h1>Chanter, écouter,<br><em>vibrer ensemble.</em></h1>
     <p>JossMoz, musicien multi-instrumentiste et enseignant de yoga du son. Des expériences à vivre ensemble, par la voix et la vibration.</p>
-    ${button('/agenda', 'Voir les prochaines dates')}</div>
-    <img src="/images/portrait.jpg" width="340" height="546" alt="Portrait de JossMoz" fetchpriority="high">
+    ${button('/agenda', 'Voir les prochaines dates')}</div></div>
     </section>
-    <section class="feature retreat-feature"><div><h2>Voice Temple Retreats</h2><p>${formats[0].text}</p>${upcomingRetreat(list)}</div>
-    <div class="other-formats">${formats.slice(1).map(format => `<a href="${format.href}"><h3>${format.title}</h3><p>${format.text}</p></a>`).join('')}</div></section>
-    <section class="section"><div class="section-top"><h2>Prochaines dates</h2>${button('/agenda', 'Tout l’agenda', true)}</div>${eventRows(list.slice(0, 3))}</section>
+    <div class="wrap home-content">
+    <section class="retreat-spread" data-reveal>
+    <div><h2>Voice Temple<br><em>Retreats</em></h2><p>${formats[0].text}</p>
+    <div class="actions">${upcomingRetreat(list, false)}${button(retreat, 'Découvrir les retraites', true)}</div></div>
+    <img src="/images/voice-temple.jpg" alt="Participants réunis pour un cercle de chant" loading="lazy" decoding="async">
+    </section>
+    <div class="other-formats" data-reveal>${formats.slice(1).map(format => `<section><h3><a href="${format.href}">${format.title}</a></h3><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
+    <section class="section" data-reveal><div class="section-top"><h2>Prochaines dates</h2>${button('/agenda', 'Tout l’agenda', true)}</div>${eventRows(list.slice(0, 3))}</section>
     ${musicFeature()}
-    <section class="work-grid"><div><h2>Le studio</h2><p>Enregistrement, arrangements, mixage et mastering pour faire avancer ton projet musical.</p>${button('/studio', 'Découvrir le studio', true)}</div>
-    <div><h2>Accompagnements</h2><p>Un travail individuel autour de ta voix, de ta création musicale ou de ta pratique du live.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>`
+    <section class="work-grid" data-reveal><div><h2>Le studio</h2><p>Enregistrement, arrangements, mixage et mastering pour faire avancer ton projet musical.</p>${button('/studio', 'Découvrir le studio', true)}</div>
+    <div><h2>Accompagnements</h2><p>Un travail individuel autour de ta voix, de ta création musicale ou de ta pratique du live.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
+    </div>`
 }
 
 function voicePage(list) {
@@ -148,12 +154,12 @@ function layout(path, title, body, description) {
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(title ? title + ' | JossMoz' : 'JossMoz — Musique et Voice Temple')}</title>
   <meta name="description" content="${escape(description || 'JossMoz, musicien multi-instrumentiste. Retraites Voice Temple, cercles de chant, voyages sensoriels, studio et musique.')}">
-  <meta property="og:title" content="${escape(title || 'JossMoz')}"><meta name="color-scheme" content="dark">
-  <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body>
+  <meta property="og:title" content="${escape(title || 'JossMoz')}"><meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body${path === '/' ? ' class="home-page"' : ''}>
   <a class="skip" href="#contenu">Aller au contenu</a>
-  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><nav aria-label="Navigation principale">${nav}</nav></div></header>
-  <main class="wrap${path === '/' ? ' home' : ''}" id="contenu">${body}</main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/">JossMoz<span>.</span></a><div><a href="mailto:${email}">Contact</a><a href="${instagram}">Instagram</a><a href="${spotify}">Spotify</a></div></div></footer>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav></div></header>
+  <main class="${path === '/' ? 'home' : 'wrap inner-page'}" id="contenu">${body}</main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/">JossMoz<span>.</span></a><div class="footer-links"><a href="mailto:${email}">Contact</a><a href="${instagram}">Instagram</a><a href="${spotify}">Spotify</a></div></div></footer>
   </body></html>`
 }
 
@@ -161,7 +167,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url)
     const path = url.pathname.replace(/\/+$/, '') || '/'
-    if (/^\/(images\/|style\.css$|site\.js$)/.test(path)) return env.ASSETS.fetch(request)
+    if (/^\/(images\/|fonts\/|style\.css$|site\.js$)/.test(path)) return env.ASSETS.fetch(request)
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
     const { list, live } = ['/', voice, retreat, '/agenda'].includes(path) || path.startsWith('/agenda/') ? await eventsFor(env) : { list: [] }
     let body
