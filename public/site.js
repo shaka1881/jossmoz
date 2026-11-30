@@ -12,6 +12,14 @@ if (share && navigator.clipboard) {
   })
 }
 
+const header = document.querySelector('.site-header')
+if (header) {
+  const updateHeader = () => header.toggleAttribute('data-scrolled', window.scrollY > 0)
+  updateHeader()
+  window.addEventListener('scroll', updateHeader, { passive: true })
+  window.addEventListener('pageshow', updateHeader)
+}
+
 const navigation = document.querySelector('#navigation')
 const menu = document.querySelector('.menu-toggle')
 if (menu && navigation) {
