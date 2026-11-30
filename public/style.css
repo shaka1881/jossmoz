@@ -32,7 +32,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; }
+body { margin: 0; container-type: inline-size; }
 a { color: inherit; text-underline-offset: .26em; }
 a:hover { color: var(--accent); }
 button, select { font: inherit; }
@@ -116,7 +116,8 @@ main { min-height: 66vh; }
 .page-heading-photo h1 { font-size: clamp(2.9rem, 5.9vw, 6rem); }
 .page-heading-photo h1.long-title { font-size: clamp(2.05rem, 4.6vw, 4.75rem); }
 .page-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.page-photo img[src$="guitare.webp"] { object-position: center 33%; }
+.page-photo img[src*="/guitare-"] { object-position: center 33%; }
+.page-photo img[src*="/portrait-guitare-"] { object-position: center 38%; }
 .page-heading + .feature { margin-top: 0; }
 .closing-section { padding-top: clamp(1.8rem, 4vw, 3.5rem); border-top: 1px solid var(--line); }
 .event-name { min-width: 0; overflow-wrap: anywhere; }
@@ -128,8 +129,7 @@ main { min-height: 66vh; }
   .button:not(.secondary) { transition: translate .15s, background-color .25s, color .25s, border-color .25s; }
   .button:not(.secondary):hover { translate: 0 -1px; }
   .button:not(.secondary):active { translate: 0 1px; }
-  .releases a { transition: translate .18s var(--ease); }
-  .releases a:hover { translate: 0 -2px; }
+
 }
 .retreat-feature { align-items: start; padding-block: clamp(1.5rem, 5vw, 3.8rem); border-block: 1px solid var(--line); }
 .retreat-feature > div > :last-child { margin-bottom: 0; }
@@ -147,9 +147,16 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .back-link { margin: 1.4rem 0 0; }
 .back-link + .page-heading { padding-top: clamp(2rem, 5vw, 4.5rem); }
 .event-detail .actions + p { min-height: 1.6em; }
-.releases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 3vw, 2.5rem); }
-.releases a { display: grid; gap: .5rem; }
-.releases img { aspect-ratio: 1; width: 100%; object-fit: cover; }
+.releases li { border-top: 1px solid var(--line); }
+.releases li:last-child { border-bottom: 1px solid var(--line); }
+.releases a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 48px; padding: 1rem 0; }
+.releases a span { font-size: .9rem; text-decoration: underline; }
+.photo-band { width: 100%; margin: 0; }
+.inner-page .photo-band { width: 100cqw; margin: clamp(2.5rem, 7vw, 6rem) calc((100% - 100cqw) / 2); }
+.photo-band img { width: 100%; height: clamp(300px, 42vw, 660px); object-fit: cover; }
+.photo-band--retraite-mouvement img { object-position: center 49%; }
+.photo-band--retraite-rencontre img { object-position: center 39%; }
+.photo-band--retraite-mains img { object-position: 54% 46%; }
 .site-footer { background: var(--night); color: var(--white); padding: 2rem 0; }
 
 @keyframes lift {
@@ -190,7 +197,7 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 @media (max-width: 510px) {
   .other-formats, .work-grid { grid-template-columns: minmax(0, 1fr); }
   .footer-inner { flex-wrap: wrap; }
-  .releases { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .photo-band img { height: clamp(240px, 72vw, 340px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

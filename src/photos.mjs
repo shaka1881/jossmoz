@@ -1,0 +1,28 @@
+const photos = {
+  'portrait-soleil': [1600, 1066, 'Portrait de JossMoz au soleil couchant'],
+  'retraite': [1600, 1066, 'Participants réunis pour une retraite Voice Temple'],
+  'guitare': [866, 1300, 'JossMoz chante avec sa guitare'],
+  'cercles': [1600, 1067, 'JossMoz anime un cercle de chant'],
+  'coquelicots': [1300, 1300, 'JossMoz joue de la guitare dans un champ de coquelicots'],
+  'voyage': [1600, 1067, 'Une bougie allumée pendant une rencontre Voice Temple'],
+  'instruments': [1600, 1067, 'JossMoz chante et joue sur scène'],
+  'retraite-rencontre': [1600, 1067, 'JossMoz et une participante au milieu du cercle'],
+  'portrait-guitare': [1040, 1300, 'Portrait de JossMoz avec sa guitare'],
+  'retraite-mouvement': [1600, 1066, 'Les participants se mettent en mouvement lors d’une retraite Voice Temple'],
+  'retraite-mains': [1600, 1066, 'Des mains réunies au cours d’une rencontre Voice Temple']
+}
+
+const column = '(max-width: 800px) 90vw, (max-width: 1490px) 44vw, 650px'
+
+export function photo(name, { className = '', sizes = column, priority = false } = {}) {
+  const [width, height, alt] = photos[name]
+  const variants = [...new Set([480, 800, 1200, 1600].map(size => Math.min(size, width)))]
+  const path = size => `/images/${name}-${size}.webp`
+  const srcset = variants.map(size => `${path(size)} ${size}w`).join(', ')
+  return `<img class="${className}" src="${path(variants.at(-1))}" srcset="${srcset}" sizes="${sizes}"
+    alt="${alt}" width="${width}" height="${height}" decoding="async" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`
+}
+
+export function photoBand(name) {
+  return `<figure class="photo-band photo-band--${name}">${photo(name, { sizes: '100vw' })}</figure>`
+}
