@@ -24,7 +24,7 @@ export function metadata(path, event, date, title) {
   if (event) {
     const [, , image, alt] = eventPhotos[event.type] || pages['/accompagnements']
     const when = [date, event.city].filter(Boolean).join(' · ')
-    return [event.city ? `${event.title} à ${event.city}` : event.title, `${event.type} avec JossMoz. ${when}. Découvre les informations pratiques et les options de réservation.`, image, alt]
+    return [event.city ? `${event.title} à ${event.city}` : event.title, `${event.type} avec JossMoz. ${when}. Découvre les informations pratiques et les options de réservation.`, event.size ? `evenement-${event.id}` : image, event.size ? `Visuel officiel : ${event.title}` : alt]
   }
   return pages[path] || [title || 'JossMoz', 'Découvre la musique et les prochaines rencontres de JossMoz.', ...pages['/'].slice(2)]
 }

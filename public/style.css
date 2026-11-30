@@ -257,3 +257,12 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   background: var(--white);
   border-color: var(--white);
 }
+
+.event-visual { display: block; width: 100%; height: auto; margin-block: 0 clamp(1.5rem, 5vw, 3rem); }
+.event-intro { max-width: 62ch; font-size: clamp(1.1rem, 2.4vw, 1.35rem); }
+.event-intro p:empty { display: none; }
+.event-section { max-width: 68ch; margin-block: clamp(1.75rem, 5vw, 3.25rem); }
+.event-section h2 { font-size: clamp(1.6rem, 3.8vw, 2.4rem); margin-bottom: .65rem; }
+.event-section ul { padding-inline-start: 1.3rem; }
+.event-section li + li { margin-top: .5rem; }
+.event-share { margin-top: 1.5rem; }
