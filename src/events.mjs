@@ -1,4 +1,5 @@
 import { snapshot } from './snapshot.mjs'
+import { eventUpdates } from './event-updates.mjs'
 
 export const artistUrl = 'https://www.bandsintown.com/a/15602584-jossmoz'
 
@@ -35,29 +36,40 @@ export function normalize(raw, secret) {
       street: event.venue?.street_address || '',
       country: event.venue?.country || '',
       venue: event.venue?.name === title ? '' : event.venue?.name || '',
+      guests: Array.isArray(event.lineup) ? event.lineup.filter(name => typeof name === 'string' && name.trim().toLowerCase() !== 'jossmoz') : [],
       description: (event.description || '').replaceAll(secret, ''),
       status: event.starts_at_status || '',
       link: publicLink(event.url, secret) || `https://www.bandsintown.com/e/${event.id}`,
       ticket: ticket ? publicLink(ticket.url, secret) : ''
     }
-  }).sort((a, b) => a.start.localeCompare(b.start))
+  })
 }
 
-export async function eventsFor(env) {
+export async function eventsFor(env, period = 'upcoming') {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' }).format(new Date())
+  const select = events => {
+    const byId = new Map(events.map(event => [event.id, event]))
+    for (const event of snapshot) {
+      // A confirmed correction can move the date across Bandsintown's upcoming/past boundary.
+      if (eventUpdates[event.id] && !byId.has(event.id)) byId.set(event.id, event)
+    }
+    return [...byId.values()].map(event => ({ ...event, ...eventUpdates[event.id] }))
+      .filter(event => ((event.end || event.start).slice(0, 10) >= today) === (period === 'upcoming'))
+      .sort((a, b) => a.start.localeCompare(b.start))
+  }
   if (env.BANDSINTOWN_API_KEY) {
     try {
       const url = new URL('https://rest.bandsintown.com/artists/id_15602584/events/')
-      url.searchParams.set('date', 'upcoming')
+      url.searchParams.set('date', period)
       url.searchParams.set('app_id', env.BANDSINTOWN_API_KEY)
       const response = await fetch(url, { signal: AbortSignal.timeout(3500), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 300, '400-599': 0 } } })
       if (response.ok) {
         const data = await response.json()
-        if (Array.isArray(data)) return { list: normalize(data, env.BANDSINTOWN_API_KEY), live: true }
+        if (Array.isArray(data)) return { list: select(normalize(data, env.BANDSINTOWN_API_KEY)), live: true }
       }
     } catch {
       // The public schedule remains available during upstream outages.
     }
   }
-  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' }).format(new Date())
-  return { list: snapshot.filter(event => (event.end || event.start).slice(0, 10) >= today), live: false }
+  return { list: select(snapshot), live: false }
 }

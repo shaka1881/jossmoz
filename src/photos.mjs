@@ -1,4 +1,5 @@
 const photos = {
+  'the-sound-of-yoga': [800, 800, 'Pochette de The Sound of Yoga, album de JossMoz'],
   'portrait-soleil': [1600, 1066, 'Portrait de JossMoz au soleil couchant'],
   'retraite': [1600, 1066, 'Participants réunis pour une retraite Voice Temple'],
   'guitare': [866, 1300, 'JossMoz chante avec sa guitare'],

@@ -23,3 +23,9 @@ Dans Cloudflare, connecter le Worker `jossmoz` au dépôt avec `main` comme bran
 ## Publier une date
 
 Créer la billetterie sur HelloAsso ou Billetweb, puis ajouter l’événement et son lien de réservation dans Bandsintown for Artists. L’accueil, l’agenda et la fiche partageable se mettent à jour à partir des dates publiques. Les appels à Bandsintown sont mis en cache jusqu’à cinq minutes.
+
+## Mettre à jour les contenus
+
+L’agenda et les archives lisent Bandsintown. Pour corriger une divergence confirmée, `src/event-updates.mjs` permet de corriger un événement par son identifiant sur toutes ses pages. L’instantané `src/snapshot.mjs` sert de secours si l’API est indisponible.
+
+La discographie, les sessions live et la mise en avant de l’accueil sont dans `src/editorial.mjs`. Une annonce vérifiée peut remplacer la mise en avant de la prochaine retraite avec `featuredAnnouncement`. Pour un festival, le lien peut mener vers son site dédié.
