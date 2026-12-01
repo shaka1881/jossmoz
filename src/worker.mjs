@@ -14,6 +14,7 @@ const musicLinks = 'https://linktr.ee/jossmozmusic'
 const voice = '/voice-temple'
 const retreat = voice + '/retraites'
 const aprilRetreatId = '109179669'
+const homeEventLimit = 6
 const navigation = [['/agenda', 'Agenda'], [voice, 'Voice Temple'], ['/studio', 'Studio'], ['/accompagnements', 'Accompagnements'], ['/musique', 'Musique'], ['/a-propos', 'À propos']]
 
 const formats = [
@@ -198,7 +199,7 @@ function home(list) {
     </section>
     <section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('retraite-rencontre')}</section>
     <section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
-    ${eventRows(list.slice(0, 3), true)}</div></section>
+    ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>
     <section class="home-dark home-band" id="voice-temple"><div class="wrap">
     <div class="retreat-spread" data-reveal>
     <div><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p><p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
@@ -341,15 +342,19 @@ function eventPage(event, shareUrl, archived) {
     ${hours ? `<p><strong>Horaires</strong> · ${escape(hours)}</p>` : ''}
     ${guests ? `<p><strong>Avec</strong> · ${escape(guests)}</p>` : ''}
     <div class="event-intro">${paragraphs(event.intro || event.description || '', true)}</div>
-    ${event.id === aprilRetreatId && available && event.ticket ? `<div class="actions">${button('#inscription', 'Informations et inscription')}${button('#programme', 'Voir le programme', true)}${button('#contact-form', 'Accueillir une retraite chez toi', true)}</div>` : ''}
+    ${available && event.ticket ? `<div class="actions">${button('#inscription', event.id === aprilRetreatId ? 'Informations et inscription' : 'Voir les tarifs et réserver')}${event.id === aprilRetreatId ? button('#programme', 'Voir le programme', true) + button('#contact-form', 'Accueillir une retraite chez toi', true) : ''}</div>` : ''}
     ${event.id === aprilRetreatId && retreatTeaser ? `<section class="event-section"><h2>La retraite en images</h2>${youtubeFilm(retreatTeaser, 'retraite-mouvement')}</section>` : ''}
     ${event.sections?.map(section).join('') || ''}
+    ${event.venueUrl ? button(event.venueUrl, 'Site de La Fontaine de l’Aube', true) : ''}
     ${event.id === aprilRetreatId ? photoBand('retraite-pratique-vocale') + retreatFaq() : ''}
     ${event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
     <div id="inscription">${available && event.prices ? section(['Tarifs et réservation', event.prices]) : ''}
     <div class="actions">${available && event.ticket ? button(event.ticket, 'Choisir mon billet', false, 'billetterie') : button(event.link, 'Voir sur Bandsintown')}
+    ${available && event.ticketContact ? button(event.ticketContact, 'Contacter l’organisation', true) : ''}
     ${event.size && available ? button('/contact', 'Poser une question', true) : ''}
-    </div></div><div class="actions event-share">
+    </div></div>
+    ${event.ticketQuotes?.length ? `<section class="event-section event-ticket-quotes"><h2>Paroles partagées sur la billetterie</h2><div class="retreat-quotes">${event.ticketQuotes.map(quote => testimonial(quote)).join('')}</div></section>` : ''}
+    <div class="actions event-share">
     <button class="button secondary" type="button" data-share hidden>Copier le lien</button>
     ${button('https://www.facebook.com/sharer/sharer.php?u=' + share, 'Partager sur Facebook', true)}
     ${button('https://wa.me/?text=' + share, 'Partager sur WhatsApp', true)}</div><p role="status" data-share-status></p>
