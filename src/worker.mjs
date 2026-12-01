@@ -129,24 +129,26 @@ function home(list) {
       <figure class="hero-image">${photo('portrait-soleil', { className: 'hero-portrait', priority: true })}</figure>
     </div>
     </section>
-    <div class="wrap home-content">
-    <section class="feature home-retreat" data-reveal><div>${feature}</div>${photo('retraite-rencontre')}</section>
-    <section class="section home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
-    ${eventRows(list.slice(0, 3), true)}</section>
-    <section class="feature artist-intro"><div><h2>Je suis JossMoz</h2><p>J’écris des chants, je compose et je joue de plusieurs instruments. Sur scène, en studio ou dans un cercle, j’aime ce qui se passe quand on prend le temps de s’écouter.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-guitare')}</section>
-    <section class="retreat-spread" id="voice-temple" data-reveal>
+    <section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('retraite-rencontre')}</section>
+    <section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
+    ${eventRows(list.slice(0, 3), true)}</div></section>
+    <section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p>J’écris des chants, je compose et je joue de plusieurs instruments. Sur scène, en studio ou dans un cercle, j’aime ce qui se passe quand on prend le temps de s’écouter.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-guitare')}</section>
+    <section class="home-dark home-band" id="voice-temple"><div class="wrap">
+    <div class="retreat-spread" data-reveal>
     <div><h2>Voice Temple</h2><p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
     <div class="actions">${button(voice, 'Découvrir Voice Temple')}${button(retreat, 'Les retraites Voice Temple', true)}</div></div>
     ${photo('retraite')}
-    </section>
-    <div class="other-formats" data-reveal>${formats.slice(1).map(format => `<section>${photo(format.image, { className: 'format-image' })}<h2><a href="${format.href}">${format.title}</a></h2><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div>
+    <div class="other-formats" data-reveal>${formats.slice(1).map(format => `<section>${photo(format.image, { className: 'format-image' })}<h2><a href="${format.href}">${format.title}</a></h2><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
+    </div></section>
     ${photoBand('retraite-mouvement')}
     ${albumFeature()}
-    <div class="wrap home-content home-end">
+    <div class="home-band home-dark"><div class="wrap home-end">
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnements</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
-    ${welcomeSection()}${gallery()}<section class="section retreat-feedback"><h2>Après une retraite</h2><div class="retreat-quotes">${testimonial(...retreatQuotes[0])}</div></section></div>`
+    ${welcomeSection()}</div></div>
+    <div class="wrap home-band">${gallery()}</div>
+    <section class="home-band home-dark"><div class="wrap retreat-feedback"><h2>Après une retraite</h2><div class="retreat-quotes">${testimonial(...retreatQuotes[0])}</div></div></section>`
 }
 
 function gallery() {
