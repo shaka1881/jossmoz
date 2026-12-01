@@ -2,6 +2,7 @@ import { album } from './editorial.mjs'
 
 export const site = 'https://jossmoz.com'
 export const pages = {
+  '/mentions-legales': ['Mentions légales', 'Informations relatives au site artistique JossMoz.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
   '/contact': ['Contact', 'Écris à JossMoz pour une question ou une collaboration.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
   '/confidentialite': ['Politique de confidentialité', 'Comment JossMoz traite les informations transmises par les formulaires.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
   '/cookies': ['Cookies et préférences', 'Comprendre les traceurs de mesure d’audience et de mesure publicitaire de JossMoz, et gérer tes choix.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],

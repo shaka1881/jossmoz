@@ -1,11 +1,11 @@
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
-import { album, circleQuote, featuredAnnouncement, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
+import { album, circleQuote, featuredAnnouncement, liveSessions, musicQuote, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
 import { metadata, pages, shareImage, site, structuredData } from './seo.mjs'
 import { photo, photoBand } from './photos.mjs'
 import { artistUrl, eventsFor } from './events.mjs'
 
-const email = 'Jossmoz.music@gmail.com'
+const email = 'jossmoz.music@gmail.com'
 const instagram = 'https://instagram.com/jossmozmusic'
 const spotify = 'https://open.spotify.com/artist/65zpPVI1K6X0HVoYo8e3L1'
 const souffle = 'https://music.apple.com/fr/album/souffle-%C3%A9ternel-single/1808478526'
@@ -119,16 +119,50 @@ function welcomeSection() {
     ${button(voice + '#organiser', 'Proposer un lieu ou une rencontre')}</section>`
 }
 
-function newsletterSection() {
+function newsletterSection(brevoUrl) {
   return `<section class="newsletter" id="newsletter"><div class="wrap newsletter-inner">
-    <div><h2>Gardons le lien.</h2><p>Les prochains cercles, les retraites, mes nouvelles créations musicales et quelques mots au fil du chemin.</p></div>
-    <form action="${newsletterUrl}" method="get" data-action="newsletter">
-      <input type="hidden" name="usp" value="pp_url">
-      <label for="newsletter-email">Ton adresse email</label>
-      <div class="newsletter-fields"><input id="newsletter-email" name="${newsletterEmailField}" type="email" autocomplete="email" required>
-      <button class="button" type="submit">Continuer l’inscription</button></div>
-      <p>Tu confirmeras ton inscription dans le formulaire.</p>
-    </form></div></section>`
+    <div><h2>Gardons le lien</h2><p>Les prochaines rencontres, les nouvelles créations musicales et quelques mots au fil du chemin.</p></div>
+    <div class="newsletter-signup">${button(brevoUrl || newsletterUrl, 'M’inscrire à la newsletter', false, 'newsletter')}</div>
+    </div></section>`
+}
+
+function siteFooter(tagManagerEnabled) {
+  const links = [...navigation, ['/contact', 'Contact']]
+  const socials = [
+    ['Instagram', 'instagram', instagram],
+    ['Facebook', 'facebook', 'https://www.facebook.com/p/JossMoz-Music-100058285717175/'],
+    ['YouTube', 'youtube', videoChannel],
+    ['Spotify', 'spotify', spotify],
+    ['Deezer', 'deezer', album.deezer],
+    ['Apple Music', 'applemusic', album.appleMusic],
+    ['YouTube Music', 'youtubemusic', album.youtubeMusic],
+    ['Bandcamp', 'bandcamp', album.bandcamp]
+  ]
+  const year = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric' }).format(new Date())
+  return `<footer class="site-footer"><div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-identity"><a class="brand" href="/">JossMoz<span>.</span></a><p>Chanter, écouter, vibrer ensemble.</p>
+        <a class="footer-email" href="mailto:${email}">${email}</a></div>
+      <nav class="footer-links" aria-label="Navigation de pied de page">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav>
+      <ul class="footer-socials" aria-label="Réseaux et plateformes musicales">${socials.map(([label, icon, href]) =>
+        `<li><a href="${escape(href)}" aria-label="${label}"><img src="/images/plateformes/${icon}.svg" width="18" height="18" alt="" loading="lazy"></a></li>`
+      ).join('')}</ul>
+    </div>
+    <div class="footer-bottom"><small>© ${year} JossMoz</small><nav class="footer-legal" aria-label="Informations légales">
+      <a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Politique de confidentialité</a>
+      ${tagManagerEnabled ? '<button type="button" class="cookie-settings" data-cookie-settings hidden>Gérer les cookies</button>' : ''}
+    </nav></div>
+  </div></footer>`
+}
+
+function publicBrevoUrl(value) {
+  try {
+    const url = new URL(value)
+    if (url.protocol === 'https:' && url.hostname.endsWith('.sibforms.com') && url.pathname.startsWith('/serve/') && !url.username && !url.password) return url.href
+  } catch {
+    // The existing public signup link remains available when no Brevo form is configured.
+  }
+  return ''
 }
 
 function testimonial(quote, name = '') {
@@ -349,7 +383,8 @@ function privacyPage() {
     `<section class="content-row"><h2>Formulaires de contact</h2><div>
     <p>Ton prénom, ton adresse e-mail, ton message et les renseignements facultatifs que tu choisis de donner sont transmis via Cloudflare Email Sending à la messagerie de JossMoz. La page d’origine et l’heure d’envoi accompagnent le message. Le site ne conserve pas de copie des demandes dans une base de données. Les messages sont conservés dans la messagerie le temps nécessaire au suivi de l’échange.</p>
     <p>Cloudflare Turnstile vérifie que les envois proviennent de personnes. Les formulaires ne t’inscrivent pas à la newsletter.</p>
-    </div></section><section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
+    </div></section><section class="content-row"><h2>Newsletter</h2><p>L’inscription est volontaire. L’adresse e-mail que tu saisis dans le formulaire d’inscription sert à te transmettre les prochaines rencontres et les nouvelles de JossMoz. Tu peux demander à te désinscrire en écrivant à l’adresse de contact ci-dessous.</p></section>
+    <section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
 function musicPage() {
@@ -388,7 +423,7 @@ function cookiesPage() {
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion }) {
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, brevoUrl }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title)
   const [label, description, photo, alt] = meta
   const pageTitle = path === '/' ? label : label + ' | JossMoz'
@@ -417,8 +452,8 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   ${promotion ? `<aside class="retreat-banner" aria-label="Prochaine retraite"><a href="${event?.id === promotion.id ? '#inscription' : eventPath(promotion)}"><span>Voice Temple Retreat</span><span>${escape(dateLabel(promotion))} · Luberon</span><strong>${event?.id === promotion.id ? 'S’inscrire' : 'Découvrir'} <span aria-hidden="true">→</span></strong></a></aside>` : ''}
   <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav></div></header>
   <main tabindex="-1" class="${path === '/' ? 'home' : 'wrap inner-page'}" id="contenu">${body}</main>
-  ${status === 200 ? newsletterSection() : ''}
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/">JossMoz<span>.</span></a><div class="footer-links"><a href="/agenda">Agenda</a><a href="/voice-temple">Voice Temple</a><a href="/contact">Contact</a><a href="${instagram}">Instagram</a><a href="https://www.facebook.com/p/JossMoz-Music-100058285717175/">Facebook</a><a href="https://www.youtube.com/@jossmozmusic">YouTube</a><a href="${spotify}">Spotify</a>${tagManagerEnabled ? '<button type="button" class="cookie-settings" data-cookie-settings hidden>Gérer les cookies</button>' : ''}</div></div></footer>
+  ${status === 200 ? newsletterSection(brevoUrl) : ''}
+  ${siteFooter(tagManagerEnabled)}
   ${tagManagerEnabled ? cookieBanner : ''}
   </body></html>`
 }
@@ -441,7 +476,7 @@ export default {
     }
     if (path === '/sitemap.xml') {
       const { list } = await eventsFor(env)
-      const urls = [...Object.keys(pages).filter(route => route !== '/cookies' || tagManagerEnabled), ...list.map(eventPath)]
+      const urls = [...Object.keys(pages).filter(route => route !== '/mentions-legales' && (route !== '/cookies' || tagManagerEnabled)), ...list.map(eventPath)]
       const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(route => `<url><loc>${site}${route}</loc></url>`).join('')}</urlset>`
       return new Response(head ? null : xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
     }
@@ -456,6 +491,13 @@ export default {
     const siteKey = env.TURNSTILE_SECRET && env.EMAIL?.send && env.CONTACT_LIMIT?.limit ? env.TURNSTILE_SITE_KEY : ''
     switch (path === '/cookies' && !tagManagerEnabled ? '' : path) {
       case '/contact': title = 'Contact'; body = contactForm('general', path, siteKey); break
+      case '/mentions-legales':
+        title = 'Mentions légales'
+        body = heading(title, 'Informations relatives au site jossmoz.com.') +
+          `<section class="content-row"><h2>Publication</h2><div><p>JossMoz · Site artistique.</p><p>Contact : <a href="mailto:${email}">${email}</a></p></div></section>
+          <section class="content-row"><h2>Hébergement technique</h2><p>Le site utilise Cloudflare Workers.</p></section>
+          <section class="content-row"><h2>Données personnelles</h2><p><a href="/confidentialite">Consulter la politique de confidentialité</a>.</p></section>`
+        break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
       case '/': body = home(list); break
@@ -526,8 +568,8 @@ export default {
       }
     }
     const headings = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }
-    const noindex = preview || status === 404 || archivedPage || (path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format')))
+    const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || (path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format')))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    return new Response(head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion }), { status, headers: headings })
+    return new Response(head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, brevoUrl: publicBrevoUrl(env.BREVO_NEWSLETTER_URL) }), { status, headers: headings })
   }
 }

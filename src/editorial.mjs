@@ -1,5 +1,4 @@
 export const newsletterUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfp0sUwL228BmMdCyw25-pbC1-cIzRsY8gg-k2EfoFgvwDxWw/viewform'
-export const newsletterEmailField = 'entry.669399337'
 export const videoChannel = 'https://www.youtube.com/@jossmozmusic'
 
 export const album = {
