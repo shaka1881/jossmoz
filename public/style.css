@@ -525,3 +525,19 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .other-formats h3 { font-size: clamp(2rem, 4vw, 3.75rem); }
 .other-formats h3 a { text-decoration: none; }
 .home .artist-intro { border-top: 1px solid var(--line); }
+
+.music-lead.album-listening {
+  grid-template-areas: "artwork player" "notes player";
+  row-gap: 0;
+}
+.music-lead .album-artwork { grid-area: artwork; }
+.music-lead .release-listening { grid-area: player; }
+.music-lead .album-notes { grid-area: notes; }
+@media (max-width: 800px) {
+  .music-lead.album-listening {
+    grid-template-areas: "artwork" "player" "notes";
+    row-gap: 1.25rem;
+  }
+  .music-lead .album-cover { width: min(100%, 220px); }
+  .music-lead .album-artwork p { margin-bottom: 0; }
+}

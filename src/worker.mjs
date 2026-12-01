@@ -354,9 +354,11 @@ function privacyPage() {
 
 function musicPage() {
   return heading('Musique', identity.music.subtitle) +
-    `<section class="feature music-feature music-lead album-listening"><div>${photo(album.image, { priority: true, className: 'album-cover' })}<h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
-    <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p>
-    </div>${releasePlayer(album)}</section>
+    `<section class="feature music-feature music-lead album-listening">
+    <div class="album-artwork">${photo(album.image, { priority: true, className: 'album-cover' })}<h2>${album.title}</h2><p>Album · ${album.releaseDate}</p></div>
+    ${releasePlayer(album)}
+    <div class="album-notes"><p>${album.description}</p>
+    <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p></div></section>
     <section class="section"><h2>Les morceaux de l’album</h2><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol>
     <div class="actions">${button(souffle, 'Souffle Éternel sur Apple Music', true)}</div></section>
     ${identity.music.sections.map(section => editorialSection(section)).join('')}
