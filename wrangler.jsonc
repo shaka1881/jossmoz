@@ -19,7 +19,7 @@
       {
         "name": "EMAIL",
         "allowed_destination_addresses": [
-          "jossmusic@gmail.com"
+          "jossmoz.music@gmail.com"
         ],
         "allowed_sender_addresses": [
           "formulaires@jossmoz.com"

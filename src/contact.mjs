@@ -1,4 +1,4 @@
-const recipient = 'jossmusic@gmail.com'
+const recipient = 'jossmoz.music@gmail.com'
 const sender = 'formulaires@jossmoz.com'
 
 const studioTypes = { studio: 'Projet musical', production: 'Enregistrement et production', arrangements: 'Composition et arrangements' }
