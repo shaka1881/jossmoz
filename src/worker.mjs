@@ -422,7 +422,7 @@ export default {
       case '/musique': title = 'Musique'; body = musicPage() + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos':
         title = 'À propos'
-        body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-guitare') +
+        body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil') +
           identity.about.sections.map((section, index) => {
             if (index === 2) return editorialSection(section, `<div class="actions">${button(voice, 'Découvrir Voice Temple', true)}${button('/musique', 'Écouter The Sound of Yoga', true)}</div>`)
             if (index === 3) return editorialSection(section, button('https://labasthus.com/', 'Découvrir La Basthus', true))

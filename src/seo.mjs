@@ -12,7 +12,7 @@ export const pages = {
   '/studio': ['Voice Temple Studio · Création musicale à La Basthus', 'Développe ton projet musical avec JossMoz dans les Hautes-Alpes, de la composition à l’enregistrement. Découvre aussi les résidences créatives.', 'guitare', 'JossMoz chante et joue de la guitare'],
   '/accompagnements': ['Accompagnement vocal et musical · JossMoz', 'Des rencontres individuelles pour explorer ta voix, pratiquer un instrument, composer, t’enregistrer ou devenir autonome en live.', 'instruments', 'JossMoz joue et chante sur scène'],
   '/musique': ['Musique de JossMoz · Discographie et sessions live', 'Du métal aux mantras, les influences de JossMoz dialoguent dans ses compositions. Écoute The Sound of Yoga, Souffle Éternel et Sita Ram.', 'the-sound-of-yoga', 'Pochette de The Sound of Yoga, album de JossMoz'],
-  '/a-propos': ['JossMoz · De la guitare électrique au temple de la voix', 'Le parcours de JossMoz, multi-instrumentiste autodidacte, du métal et de l’électronique aux chants sacrés, à Voice Temple et à La Basthus.', 'portrait-guitare', 'Portrait de JossMoz avec sa guitare']
+  '/a-propos': ['JossMoz · De la guitare électrique au temple de la voix', 'Le parcours de JossMoz, multi-instrumentiste autodidacte, du métal et de l’électronique aux chants sacrés, à Voice Temple et à La Basthus.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant']
 }
 
 const eventPhotos = {
