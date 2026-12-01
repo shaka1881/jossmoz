@@ -27,7 +27,7 @@ export const album = {
 
 export const liveSessions = [
   { id: '29HuiPK-4YM', title: 'Opening (Live in Nature)', image: 'coquelicots' },
-  { id: 'LxCuHoAqP1Q', title: 'Sita Ram · Cercle de chants', image: 'cercle-chant-collectif' }
+  { id: 'LxCuHoAqP1Q', title: 'L’Appel du divin (chant inédit)', image: 'cercle-chant-collectif' }
 ]
 
 export const retreatQuotes = [

@@ -136,10 +136,11 @@ function testimonial(quote, name = '') {
   return `<blockquote><p>« ${escape(quote)} »</p>${name ? `<footer>${escape(name)}</footer>` : ''}</blockquote>`
 }
 
-function youtubeFilm(video, image, sizes = '(max-width: 800px) 90vw, 840px') {
+function youtubeFilm(video, image, sizes = '(max-width: 800px) 90vw, 840px', playIcon = false) {
   return `<div class="feedback-video" data-video="${escape(video.id)}" data-video-title="${escape(video.title)}">
       ${photo(image, { sizes })}
-      <button class="button" type="button" data-play-video hidden>Charger la vidéo YouTube</button>
+      ${playIcon ? `<button class="youtube-play" type="button" aria-label="Lire sur YouTube · ${escape(video.title)}" data-play-video hidden><span aria-hidden="true"></span></button>` :
+        '<button class="button" type="button" data-play-video hidden>Charger la vidéo YouTube</button>'}
     </div>
     <p>La vidéo se charge avec YouTube si tu choisis de la lire. <a href="https://youtu.be/${escape(video.id)}">Voir sur YouTube</a>.</p>`
 }
@@ -323,7 +324,7 @@ function musicPage() {
     <div class="actions">${button(souffle, 'Souffle Éternel sur Apple Music', true)}</div></section>
     <section class="section closing-section"><h2>Vidéos et sessions live</h2>
     <div class="live-video-grid">${liveSessions.map(video => `<article><h3>${escape(video.title)}</h3>
-      ${youtubeFilm(video, video.image, '(max-width: 800px) 90vw, 44vw')}</article>`).join('')}</div>
+      ${youtubeFilm(video, video.image, '(max-width: 800px) 90vw, 44vw', true)}</article>`).join('')}</div>
     ${button(videoChannel, 'Voir les vidéos sur YouTube', true)}</section>`
 }
 

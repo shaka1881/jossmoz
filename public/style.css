@@ -421,3 +421,25 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 @media (max-width: 800px) {
   .live-video-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.feedback-video .youtube-play {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: #e0002d;
+  color: #fff;
+  box-shadow: 0 2px 12px #0005;
+  cursor: pointer;
+}
+.youtube-play:hover { background: #ba0027; }
+.youtube-play span {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-block: 9px solid transparent;
+  border-left: 15px solid currentColor;
+}
