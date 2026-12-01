@@ -16,9 +16,9 @@ const aprilRetreatId = '109179669'
 const navigation = [['/agenda', 'Agenda'], [voice, 'Voice Temple'], ['/studio', 'Studio'], ['/accompagnements', 'Accompagnements'], ['/musique', 'Musique'], ['/a-propos', 'À propos']]
 
 const formats = [
-  { title: 'Voice Temple Retreats', type: 'Retraite', href: retreat, id: 'retraites', text: 'Trois jours pour explorer le vide et l’amour à travers la voix, le silence et la vibration.' },
-  { title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '/cercles-de-chant', id: 'cercles', image: 'cercle-chant-collectif', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
-  { title: 'Voyages sensoriels', type: 'Voyage sensoriel', href: voice + '/voyages-sonores', id: 'voyages', image: 'bougie-retraite', text: 'Une écoute allongée, portée par les instruments, les guidances vocales et les chants improvisés.' }
+  { intention: 'S’immerger', title: 'Voice Temple Retreats', type: 'Retraite', href: retreat, id: 'retraites', text: 'Trois jours pour explorer le vide et l’amour à travers la voix, le silence et la vibration.' },
+  { intention: 'Chanter', title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '/cercles-de-chant', id: 'cercles', image: 'cercle-chant-collectif', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
+  { intention: 'Écouter', title: 'Voyages sensoriels', type: 'Voyage sensoriel', href: voice + '/voyages-sonores', id: 'voyages', image: 'bougie-retraite', text: 'Une écoute allongée, portée par les instruments, les guidances vocales et les chants improvisés.' }
 ]
 
 function escape(value) {
@@ -71,6 +71,9 @@ function heading(title, text, image) {
     ${image ? `<figure class="page-photo">${photo(image, { priority: true })}</figure>` : ''}
   </header>`
 }
+
+const templeStatement = 'Un temple sans murs, dont le collectif dessine l’architecture.'
+const artistStatement = 'L’artiste. Le facilitateur. Le créateur. L’être humain.'
 
 function editorialSection([title, paragraphs], actions = '') {
   return `<section class="content-row editorial-section"><h2>${escape(title)}</h2>
@@ -166,14 +169,13 @@ function home(list) {
     <section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('retraite-rencontre')}</section>
     <section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${eventRows(list.slice(0, 3), true)}</div></section>
-    <section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p>J’écris des chants, je compose et je joue de plusieurs instruments. Sur scène, en studio ou dans un cercle, j’aime ce qui se passe quand on prend le temps de s’écouter.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>
     <section class="home-dark home-band" id="voice-temple"><div class="wrap">
     <div class="retreat-spread" data-reveal>
-    <div><h2>Voice Temple</h2><p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
+    <div><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p><p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
     <div class="actions">${button(voice, 'Découvrir Voice Temple')}</div></div>
     ${photo('handpan-retraite')}
     </div>
-    <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<h2><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h2><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
+    <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
     ${photoBand('cercle-panoramique')}
     ${homeTestimonials()}
@@ -182,12 +184,13 @@ function home(list) {
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnements</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     ${welcomeSection()}</div></div>
-    <div class="wrap home-band">${gallery()}</div>`
+    <div class="wrap home-band">${gallery()}</div>
+    <section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p>J’écris des chants, je compose et je joue de plusieurs instruments. Sur scène, en studio ou dans un cercle, j’aime ce qui se passe quand on prend le temps de s’écouter.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>`
 }
 
 function homeTestimonials() {
   return `<section class="home-band home-dark" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
-    <div class="section-top"><h2 id="home-quotes-title">Après une retraite</h2><div class="quote-controls" hidden>
+    <div class="section-top"><h2 id="home-quotes-title">Paroles de participants</h2><div class="quote-controls" hidden>
       <button type="button" class="button secondary" data-quote-previous aria-controls="home-quotes" aria-label="Témoignage précédent">←</button>
       <button type="button" class="button secondary" data-quote-next aria-controls="home-quotes" aria-label="Témoignage suivant">→</button>
     </div></div>
@@ -227,8 +230,9 @@ function experienceInvitations(kind) {
 
 function voicePage(list) {
   return heading('Voice Temple', identity.voice.subtitle, 'retraite') +
+    `<section class="editorial-statement"><h2>${templeStatement}</h2></section>` +
     identity.voice.sections.map(section => editorialSection(section)).join('') +
-    formats.map(format => `<section class="content-row" id="${format.id}"><h2>${format.title}</h2><div>${format.image ? photo(format.image, { className: 'format-detail-image' }) : ''}<p>${format.text}</p>${format.href === retreat ? upcomingRetreat(list, '') : ''} ${button(format.href, 'Découvrir le format', true)}</div></section>`).join('') +
+    formats.map(format => `<section class="content-row" id="${format.id}"><div><p class="format-intention">${format.intention}</p><h2>${format.title}</h2></div><div>${photo(format.image || 'retraite-rencontre', { className: 'format-detail-image' })}<p>${format.text}</p>${format.href === retreat ? upcomingRetreat(list, '') : ''} ${button(format.href, 'Découvrir le format', true)}</div></section>`).join('') +
     photoBand('retraite-pratique-vocale') +
     `<section class="section"><h2>Les prochaines rencontres</h2>${eventRows(list.filter(event => formats.some(format => format.type === event.type)).slice(0, 4))}${button('/agenda', 'Tout l’agenda', true)}</section>` +
     experienceInvitations('voice')
@@ -238,10 +242,11 @@ function retreatPage(list) {
   const [intro, space, practice] = identity.retreat.sections
   return heading('Voice Temple Retreats', identity.retreat.subtitle, 'retraite') +
     `<section class="content-row retreat-feature" id="dates-retraite"><h2>La prochaine retraite</h2><div>${upcomingRetreat(list, '<p>La prochaine date sera annoncée dans l’agenda.</p>')}</div></section>
+    <section class="editorial-statement"><h2>${escape(practice[0])}</h2></section>
     ${editorialSection(intro)}
     ${photoBand('retraite-rencontre')}
     ${editorialSection(space)}
-    ${editorialSection(practice, button(agendaFor('Retraite'), 'Voir les dates de retraite', true))}
+    ${editorialSection(['Trois jours à ton rythme', practice[1]], button(agendaFor('Retraite'), 'Voir les dates de retraite', true))}
     ${retreatFeedback()}
     <section class="section"><h2>Explorer Voice Temple</h2><div class="actions">${button(formats[1].href, 'Cercles de chant', true)}${button(formats[2].href, 'Voyages sonores et sensoriels', true)}</div></section>` + experienceInvitations('retreat')
 }
@@ -333,8 +338,8 @@ function retreatFaq() {
   ).join('')}</section>`
 }
 
-function services(title, intro, items, image) {
-  return heading(title, intro.subtitle, image) + intro.sections.map(section => editorialSection(section)).join('') +
+function services(title, intro, items, image, lead = '') {
+  return heading(title, intro.subtitle, image) + lead + intro.sections.map(section => editorialSection(section)).join('') +
     items.map(([name, text, project]) => `<section class="content-row"><h2>${name}</h2><div><p>${text}</p>
       ${project ? button('/studio?projet=' + project + '#contact-form', project === 'production' ? 'Parler d’un enregistrement' : 'Parler de ma composition', true) : ''}</div></section>`).join('')
 }
@@ -349,12 +354,12 @@ function privacyPage() {
 
 function musicPage() {
   return heading('Musique', identity.music.subtitle) +
-    identity.music.sections.map(section => editorialSection(section)).join('') +
     `<section class="feature music-feature music-lead album-listening"><div>${photo(album.image, { priority: true, className: 'album-cover' })}<h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
     <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p>
     </div>${releasePlayer(album)}</section>
     <section class="section"><h2>Les morceaux de l’album</h2><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol>
     <div class="actions">${button(souffle, 'Souffle Éternel sur Apple Music', true)}</div></section>
+    ${identity.music.sections.map(section => editorialSection(section)).join('')}
     <section class="section closing-section"><h2>Vidéos et sessions live</h2>
     <div class="live-video-grid">${liveSessions.map(video => `<article><h3>${escape(video.title)}</h3>
       ${youtubeFilm(video, video.image, '(max-width: 800px) 90vw, 44vw', true)}</article>`).join('')}</div>
@@ -472,31 +477,31 @@ export default {
       case '/studio':
         title = 'Voice Temple Studio'
         body = services(title, identity.studio, [
-          ['Enregistrement', 'Selon le projet, travailler ensemble les prises de voix et d’instruments, du premier essai à l’enregistrement.', 'production'],
-          ['Direction artistique et préproduction', 'Écouter tes maquettes et trouver le fil du projet avant de passer à l’enregistrement.'],
-          ['Composition et arrangements', 'Travailler la structure, les instruments et les textures pour développer les morceaux.', 'arrangements'],
-          ['Mixage', 'Trouver l’équilibre, la profondeur et la place de chaque élément.'],
-          ['Mastering', 'Finaliser le son et préparer les fichiers pour la diffusion, selon les besoins du projet.'],
-          ['Résidences créatives', 'Plusieurs jours à La Basthus pour avancer sur un single, un EP ou un album. Parlons ensemble du format qui correspond à ton projet.']
-        ], 'harmonium-scene') + contactForm(
+          ['Imaginer', 'Écouter tes maquettes et trouver le fil du projet. C’est le temps de la direction artistique et de la préproduction.'],
+          ['Créer', 'Travailler la composition, les arrangements et l’instrumentation pour donner au morceau sa forme et ses textures.', 'arrangements'],
+          ['Enregistrer', 'Préparer les prises de voix et d’instruments, du premier essai à l’enregistrement, puis travailler la production du morceau.', 'production'],
+          ['Finaliser', 'Éditer les prises, trouver l’équilibre et la profondeur au mixage, puis préparer les fichiers pour la diffusion au mastering.'],
+          ['Résidences créatives à La Basthus', 'Dans les Hautes-Alpes, prendre plusieurs jours pour avancer sur un single, un EP ou un album. Parlons ensemble du format qui correspond à ton projet.']
+        ], 'harmonium-scene', `<div class="editorial-bridge"><p class="editorial-lead">Une mélodie, un chant à enregistrer, une composition inachevée ? Un single, un EP ou un album en tête ?</p>${button('#contact-form', 'Parlons de ton projet')}</div>`) + contactForm(
           ['production', 'arrangements'].includes(url.searchParams.get('projet')) ? url.searchParams.get('projet') : 'studio', path, siteKey
         ) + button('/accompagnements', 'Découvrir les accompagnements', true)
         break
       case '/accompagnements':
         title = 'Accompagnements'
         body = services(title, identity.coaching, [
-          ['Voix et expression', 'Explorer ta voix et trouver des appuis pour l’exprimer.'],
-          ['Instruments et création', 'Pratiquer un instrument, improviser, structurer un morceau ou travailler un arrangement.'],
-          ['Son et production', 'Apprendre à enregistrer chez toi et choisir tes microphones, ton interface et ton logiciel selon ta pratique.'],
-          ['Technique et live', 'Préparer un dispositif, une session ou une performance pour jouer en public.']
-        ], 'instruments') + contactForm('coaching', path, siteKey) + button('/studio', 'Découvrir le studio', true)
+          ['Voix et expression', 'Tu aimerais chanter avec plus d’aisance ou oser faire entendre ta voix ? On travaille le souffle, l’écoute et les appuis qui te conviennent.'],
+          ['Instruments et création', 'Tu as quelques accords ou une idée de morceau ? On peut partir de là pour improviser, construire une composition ou travailler un arrangement.'],
+          ['Son et production', 'Tu veux t’enregistrer chez toi ? Apprends à choisir ton micro, ton interface et ton logiciel, puis à préparer une prise que tu peux refaire seul.'],
+          ['Technique et live', 'Tu prépares une première scène ou un nouveau set ? On organise ton matériel et on répète les gestes dont tu auras besoin en public.']
+        ], 'instruments', `<div class="editorial-bridge"><p class="editorial-lead">Au studio, on donne forme à ton projet. En accompagnement, tu développes les compétences pour avancer à ton rythme et gagner en autonomie.</p>${button('#contact-form', 'Parle-moi de ton besoin', true)}</div>`) + contactForm('coaching', path, siteKey) + button('/studio', 'Découvrir le studio', true)
         break
       case '/musique': title = 'Musique'; body = musicPage() + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos':
         title = 'À propos'
         body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil') +
+          `<section class="editorial-statement artist-statement"><h2>${artistStatement}</h2></section>` +
           identity.about.sections.map((section, index) => {
-            if (index === 2) return editorialSection(section, `<div class="actions">${button(voice, 'Découvrir Voice Temple', true)}${button('/musique', 'Écouter The Sound of Yoga', true)}</div>`)
+            if (index === 2) return editorialSection(section, `<div class="actions">${button(voice, 'Découvrir Voice Temple', true)}${button('/musique', 'Écouter The Sound of Yoga', true)}</div>`) + photoBand('retraite-mains')
             if (index === 3) return editorialSection(section, button('https://labasthus.com/', 'Découvrir La Basthus', true))
             return editorialSection(section) + (index === 1 ? photoBand('guitare-cascade') : '')
           }).join('') +

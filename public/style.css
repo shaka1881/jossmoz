@@ -102,8 +102,6 @@ main { min-height: 66vh; }
 .retreat-spread h2 { font-size: clamp(3.1rem, 7.3vw, 6rem); }
 .other-formats, .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 7vw, 8rem); margin-top: clamp(2.75rem, 6vw, 5.5rem); }
 .other-formats section, .work-grid > div { border-top: 1px solid var(--line); padding-top: 1.25rem; }
-.other-formats h2 { font-size: clamp(2rem, 4vw, 3.75rem); }
-.other-formats h2 a { text-decoration: none; }
 .other-formats p { margin-bottom: .2rem; }
 .section, .work-grid { margin-top: var(--section); }
 .section-top { display: flex; flex-wrap: wrap; gap: .55rem 2rem; align-items: baseline; justify-content: space-between; }
@@ -497,3 +495,33 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 @media (max-width: 520px) {
   .contact-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+.editorial-lead {
+  font: 400 clamp(1.75rem, 3.2vw, 3rem)/1.16 var(--serif);
+  color: inherit;
+  max-width: 24em;
+  text-wrap: balance;
+}
+.inner-page > .editorial-statement {
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+.editorial-statement h2 {
+  max-width: 19ch;
+  margin: 0;
+  font-size: clamp(2.55rem, 7vw, 6rem);
+}
+.artist-statement h2 { max-width: 24ch; }
+.editorial-bridge {
+  border-block-start: 1px solid var(--line);
+  padding-block: clamp(1.75rem, 5vw, 4rem);
+}
+.format-intention {
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin: 0 0 .45rem;
+}
+.other-formats h3 { font-size: clamp(2rem, 4vw, 3.75rem); }
+.other-formats h3 a { text-decoration: none; }
+.home .artist-intro { border-top: 1px solid var(--line); }

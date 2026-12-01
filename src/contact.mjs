@@ -38,6 +38,7 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;
 
 export function contactForm(context, page, siteKey, selectedFormat) {
   const [, , title, intro] = contexts[context]
+  const heading = page === '/contact' ? 'h1' : 'h2'
   const studio = Object.hasOwn(studioTypes, context)
   const hosting = organiser.includes(context)
   const selected = Object.hasOwn(experienceFormats, selectedFormat) ? selectedFormat : { circle: 'circle', sound: 'sound', retreat: 'three-days' }[context]
@@ -45,7 +46,7 @@ export function contactForm(context, page, siteKey, selectedFormat) {
   const formatLabel = hosting ? 'Expérience à accueillir' : 'Type d’accompagnement'
   const input = (name, label, options = '') => `<label>${label}<input name="${name}" maxlength="${limits[name]}" ${options}></label>`
   return `<section class="section contact-section" id="contact-form" aria-labelledby="contact-title">
-    <div><h2 id="contact-title">${escape(title)}</h2><p>${escape(intro)}</p></div>
+    <div><${heading} id="contact-title">${escape(title)}</${heading}><p>${escape(intro)}</p></div>
     <form class="contact-form" data-contact-form data-sitekey="${escape(siteKey || '')}" action="/api/contact" method="post">
       <input type="hidden" name="page" value="${escape(page)}">
       ${studio ? `<label>Type de projet<select name="context">${Object.entries(studioTypes).map(([key, label]) => `<option value="${key}"${key === context ? ' selected' : ''}>${label}</option>`).join('')}</select></label>` : `<input type="hidden" name="context" value="${context}">`}
