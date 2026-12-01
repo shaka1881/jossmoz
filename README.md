@@ -50,8 +50,6 @@ Dans Cloudflare Turnstile, créer un widget **Managed** autorisé sur `jossmoz.c
 
 Une fois la configuration publiée, utiliser le [formulaire public](https://jossmoz.com/contact) pour vérifier la confirmation d’envoi, la réception dans Gmail et l’adresse obtenue en cliquant sur **Répondre**. Le formulaire désactive l’envoi si la configuration requise est absente.
 
-## Newsletter du footer
-
-Pour afficher le formulaire Brevo, renseigner l’URL publique de partage `https://…sibforms.com/serve/…` dans `BREVO_NEWSLETTER_URL` sur le Worker cible. L’adresse publique ne nécessite aucune clé API. La config accepte les liens HTTPS directs du formulaire hébergé. Tant que l’URL Brevo est absente, le bouton garde l’accès au formulaire d’inscription existant.
+## Mentions légales
 
 Avant la mise en production des mentions légales, compléter l’identité et les coordonnées de l’éditeur, le responsable de publication, les informations d’identification liées au statut et les coordonnées de l’hébergeur, à partir de données confirmées. La page provisoire est exclue du sitemap et porte `noindex`.

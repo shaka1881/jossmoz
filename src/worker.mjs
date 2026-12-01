@@ -1,6 +1,6 @@
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
-import { album, circleQuote, featuredAnnouncement, liveSessions, musicQuote, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
+import { album, circleQuote, featuredAnnouncement, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
 import { metadata, pages, shareImage, site, structuredData } from './seo.mjs'
 import { photo, photoBand } from './photos.mjs'
 import { artistUrl, eventsFor } from './events.mjs'
@@ -119,11 +119,16 @@ function welcomeSection() {
     ${button(voice + '#organiser', 'Proposer un lieu ou une rencontre')}</section>`
 }
 
-function newsletterSection(brevoUrl) {
+function newsletterSection() {
   return `<section class="newsletter" id="newsletter"><div class="wrap newsletter-inner">
     <div><h2>Gardons le lien</h2><p>Les prochaines rencontres, les nouvelles créations musicales et quelques mots au fil du chemin.</p></div>
-    <div class="newsletter-signup">${button(brevoUrl || newsletterUrl, 'M’inscrire à la newsletter', false, 'newsletter')}</div>
-    </div></section>`
+    <form action="${newsletterUrl}" method="get" data-action="newsletter">
+      <input type="hidden" name="usp" value="pp_url">
+      <label for="newsletter-email">Ton adresse email</label>
+      <div class="newsletter-fields"><input id="newsletter-email" name="${newsletterEmailField}" type="email" autocomplete="email" required>
+      <button class="button" type="submit">Continuer l’inscription</button></div>
+      <p>Tu confirmeras ton inscription dans le formulaire.</p>
+    </form></div></section>`
 }
 
 function siteFooter(tagManagerEnabled) {
@@ -148,21 +153,11 @@ function siteFooter(tagManagerEnabled) {
         `<li><a href="${escape(href)}" aria-label="${label}"><img src="/images/plateformes/${icon}.svg" width="18" height="18" alt="" loading="lazy"></a></li>`
       ).join('')}</ul>
     </div>
-    <div class="footer-bottom"><small>© ${year} JossMoz</small><nav class="footer-legal" aria-label="Informations légales">
+    <div class="footer-bottom"><small>© ${year} JossMoz. Tous droits réservés.</small><nav class="footer-legal" aria-label="Informations légales">
       <a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Politique de confidentialité</a>
       ${tagManagerEnabled ? '<button type="button" class="cookie-settings" data-cookie-settings hidden>Gérer les cookies</button>' : ''}
     </nav></div>
   </div></footer>`
-}
-
-function publicBrevoUrl(value) {
-  try {
-    const url = new URL(value)
-    if (url.protocol === 'https:' && url.hostname.endsWith('.sibforms.com') && url.pathname.startsWith('/serve/') && !url.username && !url.password) return url.href
-  } catch {
-    // The existing public signup link remains available when no Brevo form is configured.
-  }
-  return ''
 }
 
 function testimonial(quote, name = '') {
@@ -423,7 +418,7 @@ function cookiesPage() {
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, brevoUrl }) {
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title)
   const [label, description, photo, alt] = meta
   const pageTitle = path === '/' ? label : label + ' | JossMoz'
@@ -452,7 +447,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   ${promotion ? `<aside class="retreat-banner" aria-label="Prochaine retraite"><a href="${event?.id === promotion.id ? '#inscription' : eventPath(promotion)}"><span>Voice Temple Retreat</span><span>${escape(dateLabel(promotion))} · Luberon</span><strong>${event?.id === promotion.id ? 'S’inscrire' : 'Découvrir'} <span aria-hidden="true">→</span></strong></a></aside>` : ''}
   <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav></div></header>
   <main tabindex="-1" class="${path === '/' ? 'home' : 'wrap inner-page'}" id="contenu">${body}</main>
-  ${status === 200 ? newsletterSection(brevoUrl) : ''}
+  ${status === 200 ? newsletterSection() : ''}
   ${siteFooter(tagManagerEnabled)}
   ${tagManagerEnabled ? cookieBanner : ''}
   </body></html>`
@@ -570,6 +565,6 @@ export default {
     const headings = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || (path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format')))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    return new Response(head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, brevoUrl: publicBrevoUrl(env.BREVO_NEWSLETTER_URL) }), { status, headers: headings })
+    return new Response(head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion }), { status, headers: headings })
   }
 }
