@@ -38,8 +38,10 @@ const month = Object.keys(months).join('|')
 const range = new RegExp(`Du (\\d+)(?:er)?(?: (${month}))? au (\\d+)(?:er)? (${month}) (\\d{4})`, 'g')
 const date = new RegExp(`(\\d+)(?:er)? (${month}) (\\d{4})`, 'g')
 
+const normalize = value => value.trim().replace(/\s+/gu, ' ')
+
 export function translate(value) {
-  const clean = value.trim().replace(/\s+/gu, ' ')
+  const clean = normalize(value)
   if (Object.hasOwn(translations, clean)) return value.replace(/\S(?:[\s\S]*\S)?/u, () => translations[clean])
   if (clean.includes(' avec JossMoz. ') && clean.endsWith('Découvre les informations pratiques et les options de réservation.')) {
     const [format, details] = clean.split(' avec JossMoz. ')
@@ -109,7 +111,9 @@ export function englishDocument(html, site) {
       if (node.name === 'style') return
       if (attributes['data-source-language'] === 'fr') {
         const original = node.children[0]
-        if (original?.type === 'text' && original.data.trim() && translate(original.data) === original.data) attributes.lang = 'fr'
+        if (original?.type === 'text' && normalize(original.data) && !Object.hasOwn(translations, normalize(original.data))) {
+          attributes.lang = 'fr'
+        }
         delete attributes['data-source-language']
       }
     }
