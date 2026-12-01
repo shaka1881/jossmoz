@@ -16,7 +16,7 @@ const navigation = [['/agenda', 'Agenda'], [voice, 'Voice Temple'], ['/studio', 
 
 const formats = [
   { title: 'Voice Temple Retreats', type: 'Retraite', href: retreat, id: 'retraites', text: 'Trois jours pour explorer le vide et l’amour à travers la voix, le silence et la vibration.' },
-  { title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '/cercles-de-chant', id: 'cercles', image: 'cercle-panoramique', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
+  { title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '/cercles-de-chant', id: 'cercles', image: 'cercle-chant-collectif', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
   { title: 'Voyages sensoriels', type: 'Voyage sensoriel', href: voice + '/voyages-sonores', id: 'voyages', image: 'bougie-retraite', text: 'Une écoute allongée, portée par les instruments, les guidances vocales et les chants improvisés.' }
 ]
 
@@ -167,7 +167,7 @@ function home(list) {
 }
 
 function gallery() {
-  const images = ['retraite-mouvement', 'retraite-mains', 'coquelicots']
+  const images = ['retraite-partage', 'retraite-ecoute-collective', 'coquelicots']
   return `<section class="section"><h2>En images</h2><div class="photo-gallery">${images.map(name =>
     `<a href="/images/${name}-${name === 'coquelicots' ? '1300' : '1600'}.webp" aria-label="Agrandir la photographie : ${name.replaceAll('-', ' ')}">${photo(name, { sizes: '(max-width: 700px) 90vw, 35vw' })}</a>`
   ).join('')}</div></section>`
@@ -185,7 +185,7 @@ function voicePage(list) {
   return heading('Voice Temple', identity.voice.subtitle, 'retraite') +
     identity.voice.sections.map(section => editorialSection(section)).join('') +
     formats.map(format => `<section class="content-row" id="${format.id}"><h2>${format.title}</h2><div>${format.image ? photo(format.image, { className: 'format-detail-image' }) : ''}<p>${format.text}</p>${format.href === retreat ? upcomingRetreat(list, '') : ''} ${button(format.href, 'Découvrir le format', true)}</div></section>`).join('') +
-    photoBand('retraite-mains') +
+    photoBand('retraite-pratique-vocale') +
     `<section class="section"><h2>Les prochaines rencontres</h2>${eventRows(list.filter(event => formats.some(format => format.type === event.type)).slice(0, 4))}${button('/agenda', 'Tout l’agenda', true)}</section>` +
     welcomeSection()
 }
@@ -262,7 +262,7 @@ function eventPage(event, shareUrl, archived) {
     ${event.id === aprilRetreatId && available && event.ticket ? `<div class="actions">${button('#inscription', 'Informations et inscription')}${button('#programme', 'Voir le programme', true)}</div>` : ''}
     ${event.id === aprilRetreatId && retreatTeaser ? `<section class="event-section"><h2>La retraite en images</h2>${retreatFilm(retreatTeaser, 'retraite-mouvement')}</section>` : ''}
     ${event.sections?.map(section).join('') || ''}
-    ${event.id === aprilRetreatId ? photoBand('retraite-mouvement') + retreatFaq() : ''}
+    ${event.id === aprilRetreatId ? photoBand('retraite-pratique-vocale') + retreatFaq() : ''}
     ${event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
     <div id="inscription">${available && event.prices ? section(['Tarifs et réservation', event.prices]) : ''}
     <div class="actions">${available && event.ticket ? button(event.ticket, 'Choisir mon billet', false, 'billetterie') : button(event.link, 'Voir sur Bandsintown')}

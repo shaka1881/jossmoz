@@ -1,5 +1,9 @@
 const photos = {
   'the-sound-of-yoga': [800, 800, 'Pochette de The Sound of Yoga, album de JossMoz'],
+  'cercle-chant-collectif': [1600, 1067, 'JossMoz chante avec les participants d’un cercle de chant'],
+  'retraite-ecoute-collective': [1600, 1067, 'Les participants écoutent ensemble, assis près des fenêtres pendant une retraite Voice Temple'],
+  'retraite-partage': [1600, 1067, 'Des participantes se retrouvent et sourient pendant une retraite Voice Temple'],
+  'retraite-pratique-vocale': [1600, 1067, 'Les participants d’une retraite Voice Temple lèvent les bras pendant une pratique collective'],
   'portrait-yeux-fermes': [1073, 1080, 'Portrait de JossMoz, les yeux fermés dans une lumière dorée'],
   'guitare-cascade': [1600, 1067, 'JossMoz joue de la guitare devant une cascade'],
   'cercle-panoramique': [1600, 1067, 'Les participants assis en cercle autour de JossMoz lors d’une retraite Voice Temple'],
