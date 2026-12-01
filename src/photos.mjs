@@ -1,4 +1,5 @@
 const photos = {
+  'appel-du-divin': [480, 270, 'JossMoz à la guitare sur la miniature de L’Appel du divin'],
   'the-sound-of-yoga': [800, 800, 'Pochette de The Sound of Yoga, album de JossMoz'],
   'cercle-chant-collectif': [1600, 1067, 'JossMoz chante avec les participants d’un cercle de chant'],
   'retraite-ecoute-collective': [1600, 1067, 'Les participants écoutent ensemble, assis près des fenêtres pendant une retraite Voice Temple'],
