@@ -370,3 +370,9 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .event-list .event-row-visual time { grid-column: 2 / -1; }
   .newsletter-inner { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 }
+
+.hero-copy p + p { margin-top: -.85rem; }
+.editorial-section p { max-width: 62ch; }
+.editorial-section p:last-child { margin-bottom: 0; }
+.editorial-section p + .actions { margin-top: 1.25rem; }
+.editorial-dates { margin-bottom: 1.5rem; }
