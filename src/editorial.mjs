@@ -9,6 +9,9 @@ export const album = {
   image: 'the-sound-of-yoga',
   spotify: 'https://open.spotify.com/album/1JoOEfj1b1povvveWBRJTm',
   deezer: 'https://www.deezer.com/fr/album/898084432',
+  spotifyEmbed: 'https://open.spotify.com/embed/album/1JoOEfj1b1povvveWBRJTm',
+  appleMusic: 'https://music.apple.com/fr/album/the-sound-of-yoga/1869396040',
+  youtubeMusic: 'https://music.youtube.com/playlist?list=OLAK5uy_njRsibeeWV-ecOYrrbwnTSa_S5uyzOxk0',
   bandcamp: 'https://jossmoz.bandcamp.com/album/the-sound-of-yoga',
   description: 'Des mantras, des chants médecine et des compositions nés de rencontres entre les voix et les instruments.',
   tracks: [

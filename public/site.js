@@ -63,3 +63,17 @@ for (const video of document.querySelectorAll('[data-video]')) {
     frame.focus()
   }, { once: true })
 }
+
+for (const player of document.querySelectorAll('[data-release-player]')) {
+  const toggle = player.querySelector('[data-player-load]')
+  const slot = player.querySelector('[data-player-frame]')
+  const template = player.querySelector('template')
+  toggle.hidden = false
+  toggle.addEventListener('click', () => {
+    const active = toggle.getAttribute('aria-expanded') === 'true'
+    if (active) slot.replaceChildren()
+    else slot.append(template.content.cloneNode(true))
+    toggle.setAttribute('aria-expanded', String(!active))
+    toggle.textContent = active ? 'Activer le lecteur' : 'Désactiver le lecteur'
+  })
+}

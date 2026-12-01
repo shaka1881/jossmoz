@@ -80,16 +80,38 @@ function editorialSection([title, paragraphs], actions = '') {
     <div>${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}${actions}</div></section>`
 }
 
-function albumLinks(onHome = false) {
-  return `<div class="actions">${button(album.spotify, 'Écouter sur Spotify')}${onHome ? button('/musique', 'Explorer ma musique', true) : ''}</div>
-    <div class="actions">${button(album.deezer, 'Deezer', true)}${button(album.bandcamp, 'Bandcamp', true)}${button(musicLinks, 'Autres plateformes sur Linktree', true)}</div>`
+function releasePlayer(release) {
+  const platforms = [
+    ['Spotify', 'spotify', release.spotify],
+    ['Deezer', 'deezer', release.deezer],
+    ['Apple Music', 'applemusic', release.appleMusic],
+    ['YouTube Music', 'youtubemusic', release.youtubeMusic],
+    ['Bandcamp', 'bandcamp', release.bandcamp]
+  ]
+  return `<div class="release-listening">
+    ${release.spotifyEmbed ? `<div class="release-player" data-release-player>
+      <div class="release-player-prompt">
+        <h3>Écouter sur Spotify</h3>
+        <p>En activant le lecteur, tu autorises le chargement de Spotify sur cette page. Spotify peut utiliser ses propres cookies.</p>
+        <button class="button" type="button" data-player-load aria-expanded="false" hidden>Activer le lecteur</button>
+      </div>
+      <div data-player-frame></div>
+      <template><iframe src="${escape(release.spotifyEmbed)}" title="Spotify · ${escape(release.title)}" width="100%" height="352" loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template>
+    </div>` : ''}
+    <div class="release-platforms" role="group" aria-label="Plateformes d’écoute">${platforms.filter(([, , url]) => url).map(([name, icon, url]) =>
+      `<a class="release-platform${icon === 'bandcamp' ? ' release-platform-support' : ''}" href="${escape(url)}">
+        <img src="/images/plateformes/${icon}.svg" alt="" width="18" height="18" loading="lazy">${icon === 'bandcamp' ? 'Soutenir sur Bandcamp' : icon === 'spotify' ? 'Ouvrir sur Spotify' : name}</a>`
+    ).join('')}</div>
+  </div>`
 }
 
 function albumFeature() {
   return `<section class="music-band"><div class="wrap feature music-feature" data-reveal>
     ${photo(album.image)}
     <div><h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
-    ${albumLinks(true)}</div></div></section>`
+    <div class="actions">${button(album.spotify, 'Écouter sur Spotify')}${button('/musique', 'Explorer ma musique', true)}</div>
+    <div class="actions">${button(album.deezer, 'Deezer', true)}${button(album.bandcamp, 'Bandcamp', true)}${button(musicLinks, 'Autres plateformes sur Linktree', true)}</div></div></div></section>`
 }
 
 function welcomeSection() {
@@ -294,9 +316,9 @@ function services(title, intro, items, subject, label, photo, contactTitle = 'On
 function musicPage() {
   return heading('Musique', identity.music.subtitle) +
     identity.music.sections.map(section => editorialSection(section)).join('') +
-    `<section class="feature music-feature music-lead">${photo(album.image, { priority: true })}<div><h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
+    `<section class="feature music-feature music-lead album-listening"><div>${photo(album.image, { priority: true, className: 'album-cover' })}<h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
     <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p>
-    ${albumLinks()}</div></section>
+    </div>${releasePlayer(album)}</section>
     <section class="section"><h2>Les morceaux de l’album</h2><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol>
     <div class="actions">${button(souffle, 'Souffle Éternel sur Apple Music', true)}</div></section>
     <section class="section closing-section"><h2>Vidéos et sessions live</h2><ul class="releases">${liveSessions.map(([title, url]) => `<li><a href="${url}"><strong>${title}</strong><span>Regarder</span></a></li>`).join('')}
