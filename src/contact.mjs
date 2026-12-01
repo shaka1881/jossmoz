@@ -1,0 +1,126 @@
+const recipient = 'jossmusic@gmail.com'
+const sender = 'formulaires@jossmoz.com'
+
+const studioTypes = { studio: 'Projet musical', production: 'Enregistrement et production', arrangements: 'Composition et arrangements' }
+const retreatFormats = ['Une journée immersive', 'Un week-end de retraite', 'Une retraite de plusieurs jours', 'À imaginer ensemble']
+
+export const contexts = {
+  general: ['Contact', 'Nouveau message', 'Écris-moi.', 'Une question, une envie, une rencontre, quelque chose à partager ?'],
+  studio: ['Studio', 'Nouveau projet musical', 'Un projet musical en tête ?', 'Même encore flou, raconte-moi. C’est souvent comme ça que commencent les belles créations.'],
+  production: ['Production', 'Nouveau projet', 'Donnons vie à ta musique.', 'Tu as un chant, une composition ou un projet que tu aimerais enregistrer ? Parlons ensemble de ce que tu imagines.'],
+  arrangements: ['Arrangements', 'Nouvelle demande', 'De l’intuition à la création.', 'Une mélodie, quelques mots, une idée musicale… Explorons ensemble les chemins que pourrait prendre ta création.'],
+  coaching: ['Accompagnement', 'Nouvelle demande', 'Et si tu explorais ta voix ?', 'Que tu chantes déjà ou que tu souhaites simplement découvrir ta voix autrement, raconte-moi ce qui t’amène.'],
+  circle: ['Cercle de chants', 'Proposition d’événement', 'Et si on chantait ensemble chez toi ?', 'Tu as un lieu, un groupe ou l’envie de réunir des voix ? Imaginons ensemble une rencontre.'],
+  sound: ['Voyage sonore', 'Proposition d’événement', 'Accueillir un voyage sonore.', 'Tu souhaites proposer un espace d’écoute, de présence et d’immersion sonore dans ton lieu ? Parlons-en ensemble.'],
+  retreat: ['Retraite Voice Temple', "Proposition d'organisation", 'Et si le Voice Temple prenait vie chez toi ?', 'Tu disposes d’un lieu, tu organises des retraites ou tu souhaites réunir un groupe autour de la voix, du chant et du son ? Imaginons ensemble une retraite, un temps d’immersion et de reconnexion, dans un lieu qui s’y prête.']
+}
+
+const organiser = ['circle', 'sound', 'retreat']
+const limits = { firstName: 80, email: 254, venue: 160, location: 160, format: 64, message: 4000, page: 180, token: 2048 }
+const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
+
+export function contactForm(context, page, siteKey) {
+  const [, , title, intro] = contexts[context]
+  const studio = Object.hasOwn(studioTypes, context)
+  const input = (name, label, options = '') => `<label>${label}<input name="${name}" maxlength="${limits[name]}" ${options}></label>`
+  return `<section class="section contact-section" id="contact-form" aria-labelledby="contact-title">
+    <div><h2 id="contact-title">${escape(title)}</h2><p>${escape(intro)}</p></div>
+    <form class="contact-form" data-contact-form data-sitekey="${escape(siteKey || '')}" action="/api/contact" method="post">
+      <input type="hidden" name="page" value="${escape(page)}">
+      ${studio ? `<label>Type de projet<select name="context">${Object.entries(studioTypes).map(([key, label]) => `<option value="${key}"${key === context ? ' selected' : ''}>${label}</option>`).join('')}</select></label>` : `<input type="hidden" name="context" value="${context}">`}
+      <div class="contact-fields">${input('firstName', 'Prénom (obligatoire)', 'required autocomplete="given-name"')}${input('email', 'Adresse e-mail (obligatoire)', 'required type="email" autocomplete="email"')}</div>
+      ${organiser.includes(context) ? `<div class="contact-fields">${input('venue', 'Nom du lieu ou de la structure (facultatif)', 'autocomplete="organization"')}${input('location', 'Ville, région ou pays (facultatif)')}</div>` : ''}
+      ${context === 'retreat' ? `<label>Format envisagé (facultatif)<select name="format"><option value="">Choisir un format</option>${retreatFormats.map(format => `<option>${format}</option>`).join('')}</select></label>` : ''}
+      <label>Message (obligatoire)<textarea name="message" rows="6" required maxlength="${limits.message}"${context === 'retreat' ? ' placeholder="Parle-moi de ton idée, de ton lieu, de tes envies, de la période envisagée… Même si ton projet est encore flou."' : ''}></textarea></label>
+      <div data-contact-challenge></div>
+      <p class="contact-privacy">Les informations transmises seront uniquement utilisées pour répondre à ta demande. La vérification utilise Cloudflare Turnstile. <a href="/confidentialite">Politique de confidentialité</a>.</p>
+      <button class="button" type="submit" disabled>${context === 'retreat' ? 'Imaginons une retraite ensemble' : 'Envoyer mon message'}</button>
+      <p data-contact-status role="status">${siteKey ? '' : 'L’envoi est momentanément indisponible.'}</p>
+      <noscript><p>Active JavaScript pour vérifier et envoyer ce formulaire.</p></noscript>
+    </form></section>`
+}
+
+const json = (status, message) => Response.json({ message }, { status, headers: { 'Cache-Control': 'no-store' } })
+const unavailable = () => json(503, 'Le formulaire est momentanément indisponible. Ton message reste dans le formulaire.')
+const invalid = () => json(400, 'Vérifie les champs du formulaire et réessaie.')
+
+async function readBody(request) {
+  const reader = request.body.getReader()
+  const decoder = new TextDecoder()
+  let size = 0
+  let body = ''
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) return JSON.parse(body + decoder.decode())
+    size += value.byteLength
+    if (size > 20000) {
+      await reader.cancel()
+      throw new Error('Invalid request size')
+    }
+    body += decoder.decode(value, { stream: true })
+  }
+}
+
+export async function receiveContact(request, env) {
+  const url = new URL(request.url)
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } })
+  if (request.headers.get('Origin') !== url.origin) return json(403, 'Envoie ton message depuis le formulaire du site.')
+  if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') || '') || !request.body) return invalid()
+  if (!env.TURNSTILE_SECRET || !env.TURNSTILE_SITE_KEY || !env.EMAIL?.send || !env.CONTACT_LIMIT?.limit) return unavailable()
+
+  try {
+    const ip = request.headers.get('CF-Connecting-IP')
+    const { success: permitted } = await env.CONTACT_LIMIT.limit({ key: ip || 'unknown' })
+    if (!permitted) return json(429, 'Tu as fait plusieurs tentatives. Attends une minute avant de réessayer.')
+
+    let payload
+    try { payload = await readBody(request) } catch { return invalid() }
+    if (!payload || typeof payload.context !== 'string' || !Object.hasOwn(contexts, payload.context)) return invalid()
+    const { context } = payload
+    const values = {}
+    for (const [field, limit] of Object.entries(limits)) {
+      const value = payload[field] ?? ''
+      if (typeof value !== 'string' || value.length > limit || /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(value)) return invalid()
+      values[field] = value.trim()
+    }
+    const { firstName, email, venue, location, format, message, page, token } = values
+    if (!firstName || /[\r\n]/.test(firstName) || !/^[^\s<>,;@"()\[\]\\:]+@[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(email) || !message ||
+        !/^\/[a-z\d/-]*$/i.test(page) || (format && (context !== 'retreat' || !retreatFormats.includes(format))) ||
+        (!organiser.includes(context) && (venue || location))) return invalid()
+    if (!token) return json(400, 'Termine la vérification antispam avant d’envoyer ton message.')
+
+    const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, ...(ip ? { remoteip: ip } : {}) }),
+      signal: AbortSignal.timeout(8000)
+    })
+    if (!verify.ok) return unavailable()
+    const check = await verify.json()
+    if (!check.success || check.hostname !== url.hostname || check.action !== 'contact') {
+      return json(422, 'La vérification antispam a expiré ou échoué. Recommence-la, puis réessaie.')
+    }
+
+    const [label, subject] = contexts[context]
+    const rows = [
+      ['Contexte', label], ['Prénom', firstName], ['E-mail', email],
+      ['Type de projet', studioTypes[context] || format || label], ['Lieu ou structure', venue],
+      ['Localisation', location], ['Page d’origine', url.origin + page], ['Envoyé à', new Date().toISOString()]
+    ].filter(([, value]) => value)
+    const result = await env.EMAIL.send({
+      to: recipient,
+      from: sender,
+      replyTo: email,
+      subject: `[JossMoz · ${label}] ${subject} — ${firstName}`,
+      text: rows.map(([name, value]) => `${name} : ${value}`).join('\n') + '\n\n' + message,
+      html: '<div style="font:16px/1.5 system-ui;color:#251b16"><h1>Nouveau message · JossMoz</h1><dl>' +
+        rows.map(([name, value]) => `<dt><strong>${escape(name)}</strong></dt><dd>${escape(value)}</dd>`).join('') +
+        `</dl><h2>Message</h2><p>${escape(message).replace(/\r?\n/g, '<br>')}</p></div>`
+    })
+    if (!result?.messageId) return unavailable()
+    return json(200, context === 'retreat'
+      ? 'Merci pour ton message et ton envie de faire voyager le Voice Temple. Je reviendrai vers toi dès que possible pour en parler ensemble.'
+      : 'Merci pour ton message ! Je reviendrai vers toi dès que possible.')
+  } catch {
+    return unavailable()
+  }
+}

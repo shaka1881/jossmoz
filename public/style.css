@@ -472,3 +472,28 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 @media (max-width: 800px) {
   .retreat-quotes.quote-strip { grid-auto-columns: 90%; }
 }
+
+.contact-section, .experience-invitation-grid, .contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.contact-form { min-width: 0; display: grid; gap: .85rem; }
+.contact-form label { display: grid; gap: .3rem; font-weight: 700; }
+.contact-form :is(input, select, textarea) {
+  width: 100%; min-width: 0; font: inherit; font-weight: 400;
+  padding: .65rem .8rem; color: #171511; background: var(--paper); border: 1px solid var(--line);
+}
+.contact-form textarea { resize: vertical; }
+.contact-form p { margin: 0; }
+.contact-form .button { justify-self: start; }
+.contact-form .button:disabled { opacity: .55; cursor: default; }
+.contact-form [data-contact-status]:empty, [data-contact-challenge]:empty { display: none; }
+.contact-form .contact-privacy { font-size: .9rem; }
+.experience-invitation-grid h3 { font-size: clamp(1.7rem, 3vw, 2.65rem); }
+@media (max-width: 800px) {
+  .contact-section, .experience-invitation-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .contact-fields { grid-template-columns: minmax(0, 1fr); }
+}

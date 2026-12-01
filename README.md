@@ -29,3 +29,15 @@ Créer la billetterie sur HelloAsso ou Billetweb, puis ajouter l’événement e
 L’agenda et les archives lisent Bandsintown. Pour corriger une divergence confirmée, `src/event-updates.mjs` permet de corriger un événement par son identifiant sur toutes ses pages. L’instantané `src/snapshot.mjs` sert de secours si l’API est indisponible.
 
 La discographie, les sessions live et la mise en avant de l’accueil sont dans `src/editorial.mjs`. Une annonce vérifiée peut remplacer la mise en avant de la prochaine retraite avec `featuredAnnouncement`. Pour un festival, le lien peut mener vers son site dédié.
+
+## Formulaires sur la Preview dev
+
+Le formulaire commun utilise `POST /api/contact`, Cloudflare Turnstile et le binding `EMAIL`. La limite est de cinq requêtes par minute et par adresse IP au point de présence Cloudflare. Turnstile n’accepte chaque jeton qu’une fois. L’adresse technique autorisée est `formulaires@jossmoz.com` et le destinataire unique est `jossmusic@gmail.com`. Le `Reply-To` est l’adresse saisie dans le formulaire.
+
+1. Dans le tableau de bord Cloudflare, ouvre **Turnstile → Add widget**. Crée un widget **Managed** nommé « JossMoz dev », avec le seul nom d’hôte `dev-jossmoz.jocelyn-abela.workers.dev` (sans protocole ni chemin).
+2. Depuis le dépôt et une session Wrangler connectée au compte Cloudflare, ajoute la clé du widget à la Preview `dev` avec `npx wrangler preview secret put TURNSTILE_SITE_KEY --name dev --worker-name jossmoz`. À l’invite, colle la **site key**.
+3. Ajoute la clé secrète avec `npx wrangler preview secret put TURNSTILE_SECRET --name dev --worker-name jossmoz`. Colle la **secret key** à l’invite Wrangler. Ces commandes ciblent la Preview ; les clés sont saisies hors Git.
+4. Dans Email Sending, confirme que le domaine autorise `formulaires@jossmoz.com` et que `jossmusic@gmail.com` est accepté. Les bindings Email Sending et Rate Limiting sont déclarés dans `previews` de Wrangler.
+5. Ouvre la [page Contact de dev](https://dev-jossmoz.jocelyn-abela.workers.dev/contact), remplis un message de test et vérifie dans Gmail la réception, l’objet préfixé et l’adresse obtenue en cliquant sur **Répondre**. Le formulaire de retraite a sa propre confirmation.
+
+Sans ces clés et bindings, la Preview affiche le formulaire avec l’envoi indisponible. Les tests simulés ne transmettent aucun e-mail réel.

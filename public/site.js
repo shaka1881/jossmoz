@@ -106,3 +106,85 @@ for (const carousel of document.querySelectorAll('[data-quote-carousel]')) {
   updateControls()
   controls.hidden = false
 }
+
+let turnstileScript
+function loadTurnstile() {
+  if (!turnstileScript) {
+    turnstileScript = new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      script.async = true
+      script.onload = () => window.turnstile ? resolve(window.turnstile) : reject()
+      script.onerror = () => { script.remove(); reject() }
+      document.head.append(script)
+    }).catch(error => { turnstileScript = undefined; throw error })
+  }
+  return turnstileScript
+}
+
+for (const form of document.querySelectorAll('[data-contact-form]')) {
+  const send = form.querySelector('button[type="submit"]')
+  const status = form.querySelector('[data-contact-status]')
+  let challenge
+  let token = ''
+  let sending = false
+  let widget
+  async function prepareChallenge() {
+    if (!challenge) {
+      challenge = loadTurnstile().then(api => {
+        widget = api.render(form.querySelector('[data-contact-challenge]'), {
+          sitekey: form.dataset.sitekey,
+          action: 'contact',
+          size: form.clientWidth < 300 ? 'compact' : 'flexible',
+          'response-field': false,
+          callback: value => { token = value },
+          'expired-callback': () => { token = '' },
+          'error-callback': () => {
+            token = ''
+            status.textContent = 'La vérification antispam est momentanément indisponible. Réessaie dans un instant.'
+          }
+        })
+      }).catch(() => {
+        challenge = undefined
+        status.textContent = 'La vérification antispam n’a pas pu se charger. Réessaie dans un instant.'
+      })
+    }
+    await challenge
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault()
+    if (sending || !form.dataset.sitekey) return
+    if (!token) {
+      status.textContent = 'Termine la vérification antispam avant d’envoyer ton message.'
+      await prepareChallenge()
+      return
+    }
+    sending = true
+    send.disabled = true
+    form.setAttribute('aria-busy', 'true')
+    status.textContent = 'Envoi en cours…'
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), token })
+      })
+      const { message } = await response.json()
+      status.textContent = message
+      if (response.ok) form.reset()
+    } catch {
+      status.textContent = 'Le site n’a pas pu confirmer l’envoi. Ton message reste dans le formulaire.'
+    } finally {
+      token = ''
+      sending = false
+      send.disabled = false
+      form.removeAttribute('aria-busy')
+      if (widget !== undefined) window.turnstile.reset(widget)
+    }
+  })
+  if (form.dataset.sitekey) {
+    send.disabled = false
+    form.addEventListener('focusin', prepareChallenge, { once: true })
+  }
+}

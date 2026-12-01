@@ -2,6 +2,8 @@ import { album } from './editorial.mjs'
 
 export const site = 'https://jossmoz.com'
 export const pages = {
+  '/contact': ['Contact', 'Écris à JossMoz pour une question ou une collaboration.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
+  '/confidentialite': ['Politique de confidentialité', 'Comment JossMoz traite les informations transmises par les formulaires.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
   '/cookies': ['Cookies et préférences', 'Comprendre les traceurs de mesure d’audience et de mesure publicitaire de JossMoz, et gérer tes choix.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
   '/': ['JossMoz · Chanter, écouter, vibrer ensemble', 'Musicien, chanteur et compositeur, JossMoz crée des espaces de rencontre par la voix. Découvre sa musique, les retraites Voice Temple et les prochaines dates.', 'portrait-yeux-fermes', 'Portrait de JossMoz, les yeux fermés dans une lumière dorée'],
   '/voice-temple': ['Voice Temple · Le temple itinérant de la voix', 'Un temple sans murs pour explorer la voix, le son et la présence. Découvre les retraites vocales, les cercles de chants et les voyages sensoriels.', 'retraite', 'Participants à une retraite Voice Temple'],
