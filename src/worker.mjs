@@ -80,11 +80,16 @@ function editorialSection([title, paragraphs], actions = '') {
     <div>${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}${actions}</div></section>`
 }
 
+function albumLinks(onHome = false) {
+  return `<div class="actions">${button(album.spotify, 'Écouter sur Spotify')}${onHome ? button('/musique', 'Explorer ma musique', true) : ''}</div>
+    <div class="actions">${button(album.deezer, 'Deezer', true)}${button(album.bandcamp, 'Bandcamp', true)}${button(musicLinks, 'Autres plateformes sur Linktree', true)}</div>`
+}
+
 function albumFeature() {
   return `<section class="music-band"><div class="wrap feature music-feature" data-reveal>
     ${photo(album.image)}
     <div><h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
-    <div class="actions">${button(album.bandcamp, 'Écouter sur Bandcamp')}${button('/musique', 'Explorer ma musique', true)}</div></div></div></section>`
+    ${albumLinks(true)}</div></div></section>`
 }
 
 function welcomeSection() {
@@ -287,9 +292,9 @@ function musicPage() {
     identity.music.sections.map(section => editorialSection(section)).join('') +
     `<section class="feature music-feature music-lead">${photo(album.image, { priority: true })}<div><h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
     <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p>
-    ${button(album.bandcamp, 'Écouter et soutenir sur Bandcamp')}</div></section>
+    ${albumLinks()}</div></section>
     <section class="section"><h2>Les morceaux de l’album</h2><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol>
-    <div class="actions">${button(spotify, 'Spotify', true)}${button('https://www.deezer.com/us/album/898084432', 'Deezer', true)}${button(souffle, 'Souffle Éternel sur Apple Music', true)}${button(musicLinks, 'Autres liens d’écoute', true)}</div></section>
+    <div class="actions">${button(souffle, 'Souffle Éternel sur Apple Music', true)}</div></section>
     <section class="section closing-section"><h2>Vidéos et sessions live</h2><ul class="releases">${liveSessions.map(([title, url]) => `<li><a href="${url}"><strong>${title}</strong><span>Regarder</span></a></li>`).join('')}
     <li><a href="${musicLinks}"><strong>Opening (Live in Nature)</strong><span>Retrouver l’enregistrement</span></a></li></ul>${button(videoChannel, 'Voir les vidéos sur YouTube', true)}</section>`
 }

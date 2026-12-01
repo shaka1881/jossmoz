@@ -7,6 +7,8 @@ export const album = {
   releaseDate: '6 février 2026',
   isoDate: '2026-02-06',
   image: 'the-sound-of-yoga',
+  spotify: 'https://open.spotify.com/album/1JoOEfj1b1povvveWBRJTm',
+  deezer: 'https://www.deezer.com/fr/album/898084432',
   bandcamp: 'https://jossmoz.bandcamp.com/album/the-sound-of-yoga',
   description: 'Des mantras, des chants médecine et des compositions nés de rencontres entre les voix et les instruments.',
   tracks: [
