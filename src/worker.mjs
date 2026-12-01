@@ -107,11 +107,10 @@ function releasePlayer(release) {
 }
 
 function albumFeature() {
-  return `<section class="music-band"><div class="wrap feature music-feature" data-reveal>
-    ${photo(album.image)}
-    <div><h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
-    <div class="actions">${button(album.spotify, 'Écouter sur Spotify')}${button('/musique', 'Explorer ma musique', true)}</div>
-    <div class="actions">${button(album.deezer, 'Deezer', true)}${button(album.bandcamp, 'Bandcamp', true)}${button(musicLinks, 'Autres plateformes sur Linktree', true)}</div></div></div></section>`
+  return `<section class="music-band"><div class="wrap feature music-feature album-listening">
+    <div>${photo(album.image, { className: 'album-cover' })}<h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
+    ${button('/musique', 'Explorer ma musique', true)}</div>
+    ${releasePlayer(album)}</div></section>`
 }
 
 function welcomeSection() {
@@ -174,25 +173,35 @@ function home(list) {
     <section class="home-dark home-band" id="voice-temple"><div class="wrap">
     <div class="retreat-spread" data-reveal>
     <div><h2>Voice Temple</h2><p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
-    <div class="actions">${button(voice, 'Découvrir Voice Temple')}${button(retreat, 'Les retraites Voice Temple', true)}</div></div>
+    <div class="actions">${button(voice, 'Découvrir Voice Temple')}</div></div>
     ${photo('handpan-retraite')}
     </div>
-    <div class="other-formats" data-reveal>${formats.slice(1).map(format => `<section>${photo(format.image, { className: 'format-image' })}<h2><a href="${format.href}">${format.title}</a></h2><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
+    <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<h2><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h2><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
     ${photoBand('cercle-panoramique')}
+    ${homeTestimonials()}
     ${albumFeature()}
     <div class="home-band home-dark"><div class="wrap home-end">
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnements</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     ${welcomeSection()}</div></div>
-    <div class="wrap home-band">${gallery()}</div>
-    <section class="home-band home-dark"><div class="wrap retreat-feedback"><h2>Après une retraite</h2><div class="retreat-quotes">${testimonial(...retreatQuotes[0])}</div></div></section>`
+    <div class="wrap home-band">${gallery()}</div>`
+}
+
+function homeTestimonials() {
+  return `<section class="home-band home-dark" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
+    <div class="section-top"><h2 id="home-quotes-title">Après une retraite</h2><div class="quote-controls" hidden>
+      <button type="button" class="button secondary" data-quote-previous aria-controls="home-quotes" aria-label="Témoignage précédent">←</button>
+      <button type="button" class="button secondary" data-quote-next aria-controls="home-quotes" aria-label="Témoignage suivant">→</button>
+    </div></div>
+    <div id="home-quotes" class="retreat-quotes quote-strip" tabindex="0" aria-label="Témoignages de la retraite">${retreatQuotes.map(([quote, name]) => testimonial(quote, name)).join('')}</div>
+  </div></section>`
 }
 
 function gallery() {
-  const images = ['retraite-partage', 'retraite-ecoute-collective', 'coquelicots']
+  const images = ['retraite-partage', 'retraite-ecoute-collective', 'retraite-pratique-vocale', 'retraite-rencontre', 'retraite-mains', 'retraite-mouvement']
   return `<section class="section"><h2>En images</h2><div class="photo-gallery">${images.map(name =>
-    `<a href="/images/${name}-${name === 'coquelicots' ? '1300' : '1600'}.webp" aria-label="Agrandir la photographie : ${name.replaceAll('-', ' ')}">${photo(name, { sizes: '(max-width: 700px) 90vw, 35vw' })}</a>`
+    `<a href="/images/${name}-1600.webp">${photo(name, { sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}</a>`
   ).join('')}</div></section>`
 }
 
@@ -273,7 +282,9 @@ function eventPage(event, shareUrl, archived) {
   const section = ([label, content]) => `<section class="event-section"${label === 'Au programme' ? ' id="programme"' : ''}><h2>${escape(label)}</h2>${
     Array.isArray(content) ? `<ul>${content.map(item => `<li>${escape(item)}</li>`).join('')}</ul>` : paragraphs(content)
   }</section>`
-  const visual = event.size
+  const visual = event.id === aprilRetreatId
+    ? photo('cercle-panoramique', { className: 'event-visual', sizes: '(max-width: 1490px) 90vw, 1320px', priority: true })
+    : event.size
     ? `<img class="event-visual" src="/images/evenements/${event.id}.webp" width="${event.size[0]}" height="${event.size[1]}" alt="${escape('Visuel officiel : ' + event.title)}" fetchpriority="high">`
     : photo(format?.image || 'retraite', { priority: true })
   return `<p class="back-link"><a href="/agenda">Toutes les dates</a></p>` +
@@ -373,8 +384,9 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   ${tagManagerEnabled ? '<script src="/cookie-consent.js" defer></script>' : ''}
   <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body${path === '/' ? ' class="home-page"' : ''}>
   <a class="skip" href="#contenu">Aller au contenu</a>
-  ${promotion ? `<aside class="retreat-banner" aria-label="Prochaine retraite"><a href="${eventPath(promotion)}"><span>Voice Temple Retreat</span><span>${escape(dateLabel(promotion))} · Luberon</span><strong>Découvrir <span aria-hidden="true">→</span></strong></a></aside>` : ''}
-  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav></div></header>
+  <header class="site-header">
+  ${promotion ? `<aside class="retreat-banner" aria-label="Prochaine retraite"><a href="${event?.id === promotion.id ? '#inscription' : eventPath(promotion)}"><span>Voice Temple Retreat</span><span>${escape(dateLabel(promotion))} · Luberon</span><strong>${event?.id === promotion.id ? 'S’inscrire' : 'Découvrir'} <span aria-hidden="true">→</span></strong></a></aside>` : ''}
+  <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav></div></header>
   <main tabindex="-1" class="${path === '/' ? 'home' : 'wrap inner-page'}" id="contenu">${body}</main>
   ${status === 200 ? newsletterSection() : ''}
   <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/">JossMoz<span>.</span></a><div class="footer-links"><a href="/agenda">Agenda</a><a href="/voice-temple">Voice Temple</a><a href="mailto:${email}">Contact</a><a href="${instagram}">Instagram</a><a href="https://www.facebook.com/p/JossMoz-Music-100058285717175/">Facebook</a><a href="https://www.youtube.com/@jossmozmusic">YouTube</a><a href="${spotify}">Spotify</a>${tagManagerEnabled ? '<button type="button" class="cookie-settings" data-cookie-settings hidden>Gérer les cookies</button>' : ''}</div></div></footer>

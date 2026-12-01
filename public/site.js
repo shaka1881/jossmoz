@@ -77,3 +77,32 @@ for (const player of document.querySelectorAll('[data-release-player]')) {
     toggle.textContent = active ? 'Activer le lecteur' : 'Désactiver le lecteur'
   })
 }
+
+if (header && window.ResizeObserver) {
+  const observer = new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header-offset', (header.offsetHeight + 10) + 'px')
+  })
+  observer.observe(header)
+}
+
+for (const carousel of document.querySelectorAll('[data-quote-carousel]')) {
+  const strip = carousel.querySelector('.quote-strip')
+  const controls = carousel.querySelector('.quote-controls')
+  const previous = carousel.querySelector('[data-quote-previous]')
+  const next = carousel.querySelector('[data-quote-next]')
+  const updateControls = () => {
+    previous.disabled = strip.scrollLeft < 1
+    next.disabled = strip.scrollWidth - strip.clientWidth - strip.scrollLeft < 2
+  }
+  const move = direction => {
+    const [first, second] = strip.children
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left
+    strip.scrollBy({ left: direction * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+  previous.addEventListener('click', () => move(-1))
+  next.addEventListener('click', () => move(1))
+  strip.addEventListener('scroll', updateControls, { passive: true })
+  window.addEventListener('resize', updateControls)
+  updateControls()
+  controls.hidden = false
+}
