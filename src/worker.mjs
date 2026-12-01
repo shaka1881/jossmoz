@@ -1,3 +1,4 @@
+import { englishDocument, englishPath, frenchPath, languageAlternates } from './i18n.mjs'
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
 import { album, circleQuote, featuredAnnouncement, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
@@ -325,7 +326,7 @@ function eventPage(event, shareUrl, archived) {
   const place = [...new Set([event.venue, event.street, event.city].filter(Boolean))].join(' · ')
   const cancelled = /cancel|postpon/i.test(event.status)
   const available = !cancelled && !archived
-  const paragraphs = text => text.split(/\n\s*\n/).map(line => `<p>${escape(line.trim())}</p>`).join('')
+  const paragraphs = (text, sourced = false) => text.split(/\n\s*\n/).map(line => `<p${sourced ? ' data-source-language="fr"' : ''}>${escape(line.trim())}</p>`).join('')
   const section = ([label, content]) => `<section class="event-section"${label === 'Au programme' ? ' id="programme"' : ''}><h2>${escape(label)}</h2>${
     Array.isArray(content) ? `<ul>${content.map(item => `<li>${escape(item)}</li>`).join('')}</ul>` : paragraphs(content)
   }</section>`
@@ -339,7 +340,7 @@ function eventPage(event, shareUrl, archived) {
     `${visual}<section class="event-detail"><p class="event-type">${escape(event.type)}${archived ? ' · Rencontre passée' : cancelled ? ' · Date annulée ou reportée' : ''}</p>
     ${hours ? `<p><strong>Horaires</strong> · ${escape(hours)}</p>` : ''}
     ${guests ? `<p><strong>Avec</strong> · ${escape(guests)}</p>` : ''}
-    <div class="event-intro">${paragraphs(event.intro || event.description || '')}</div>
+    <div class="event-intro">${paragraphs(event.intro || event.description || '', true)}</div>
     ${event.id === aprilRetreatId && available && event.ticket ? `<div class="actions">${button('#inscription', 'Informations et inscription')}${button('#programme', 'Voir le programme', true)}${button('#contact-form', 'Accueillir une retraite chez toi', true)}</div>` : ''}
     ${event.id === aprilRetreatId && retreatTeaser ? `<section class="event-section"><h2>La retraite en images</h2>${youtubeFilm(retreatTeaser, 'retraite-mouvement')}</section>` : ''}
     ${event.sections?.map(section).join('') || ''}
@@ -418,20 +419,25 @@ function cookiesPage() {
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion }) {
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title)
   const [label, description, photo, alt] = meta
   const pageTitle = path === '/' ? label : label + ' | JossMoz'
-  const publicUrl = origin + path
+  const localizedPath = isEnglish ? (status === 200 ? englishPath(path) : url.pathname) : path
+  const publicUrl = origin + localizedPath
+  const alternate = status === 200 ? (isEnglish ? path : englishPath(path)) + url.search : isEnglish ? '/' : '/en/'
+  const language = isEnglish ? 'fr' : 'en'
+  const switcher = `<a class="language-switch" href="${escape(alternate)}" hreflang="${language}" lang="${language}" aria-label="${isEnglish ? 'Français' : 'English'}">${language.toUpperCase()}</a>`
   const image = shareImage(origin, photo)
 
   const nav = navigation.map(([href, label]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(pageTitle)}</title>
   <meta name="description" content="${escape(description)}">
-  ${status === 200 ? `<link rel="canonical" href="${escape(site + path)}">` : ''}
+  ${status === 200 ? `<link rel="canonical" href="${escape(site + localizedPath)}">` : ''}
+  ${status === 200 ? languageAlternates(path, site, 'link') : ''}
   ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="max-image-preview:large">'}
-  <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="website"><meta property="og:locale" content="${isEnglish ? 'en_GB' : 'fr_FR'}"><meta property="og:locale:alternate" content="${isEnglish ? 'fr_FR' : 'en_GB'}">
   <meta property="og:site_name" content="JossMoz"><meta property="og:title" content="${escape(pageTitle)}">
   <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${escape(publicUrl)}">
   <meta property="og:image" content="${escape(image)}"><meta property="og:image:type" content="image/jpeg">
@@ -445,7 +451,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-header">
   ${promotion ? `<aside class="retreat-banner" aria-label="Prochaine retraite"><a href="${event?.id === promotion.id ? '#inscription' : eventPath(promotion)}"><span>Voice Temple Retreat</span><span>${escape(dateLabel(promotion))} · Luberon</span><strong>${event?.id === promotion.id ? 'S’inscrire' : 'Découvrir'} <span aria-hidden="true">→</span></strong></a></aside>` : ''}
-  <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav></div></header>
+  <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav>${switcher}</div></header>
   <main tabindex="-1" class="${path === '/' ? 'home' : 'wrap inner-page'}" id="contenu">${body}</main>
   ${status === 200 ? newsletterSection() : ''}
   ${siteFooter(tagManagerEnabled)}
@@ -456,7 +462,9 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
-    const path = url.pathname.replace(/\/+$/, '') || '/'
+    const requestedPath = url.pathname.replace(/\/+$/, '') || '/'
+    const isEnglish = /^\/en(?:\/|$)/.test(requestedPath)
+    const path = isEnglish ? frenchPath(requestedPath) : requestedPath
     if (/^\/(images\/|fonts\/|style\.css$|site\.js$|cookie-consent\.js$)/.test(path)) return env.ASSETS.fetch(request)
     if (path === '/api/contact') return receiveContact(request, env)
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
@@ -472,7 +480,7 @@ export default {
     if (path === '/sitemap.xml') {
       const { list } = await eventsFor(env)
       const urls = [...Object.keys(pages).filter(route => route !== '/mentions-legales' && (route !== '/cookies' || tagManagerEnabled)), ...list.map(eventPath)]
-      const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(route => `<url><loc>${site}${route}</loc></url>`).join('')}</urlset>`
+      const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.flatMap(route => [route, englishPath(route)].map(local => `<url><loc>${site}${local}</loc>${languageAlternates(route, site, 'xhtml:link')}</url>`)).join('')}</urlset>`
       return new Response(head ? null : xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
     }
     const archivedPage = path === '/agenda/archives'
@@ -553,7 +561,7 @@ export default {
         if (archived) event = (await eventsFor(env, 'past')).list.find(item => item.id === id)
         if (event) {
           title = event.title
-          body = eventPage(event, origin + path, archived)
+          body = eventPage(event, origin + (isEnglish ? englishPath(path) : path), archived)
           if (event.type === 'Retraite') body += contactForm('retreat', path, siteKey)
         } else {
           status = 404
@@ -565,6 +573,7 @@ export default {
     const headings = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || (path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format')))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    return new Response(head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion }), { status, headers: headings })
+    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url })
+    return new Response(html && isEnglish ? englishDocument(html, site) : html, { status, headers: headings })
   }
 }

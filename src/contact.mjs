@@ -1,3 +1,4 @@
+import { translate } from './i18n.mjs'
 const recipient = 'jossmoz.music@gmail.com'
 const sender = 'welcome@jossmoz.com'
 
@@ -62,10 +63,6 @@ export function contactForm(context, page, siteKey, selectedFormat) {
     </form></section>`
 }
 
-const json = (status, message) => Response.json({ message }, { status, headers: { 'Cache-Control': 'no-store' } })
-const unavailable = () => json(503, 'Le formulaire est momentanément indisponible. Ton message reste dans le formulaire.')
-const invalid = () => json(400, 'Vérifie les champs du formulaire et réessaie.')
-
 async function readBody(request) {
   const reader = request.body.getReader()
   const decoder = new TextDecoder()
@@ -85,6 +82,11 @@ async function readBody(request) {
 
 export async function receiveContact(request, env) {
   const url = new URL(request.url)
+  const english = url.searchParams.get('lang') === 'en'
+  const json = (status, message) => Response.json({ message: english ? translate(message) : message }, { status, headers: { 'Cache-Control': 'no-store' } })
+  const unavailable = () => json(503, 'Le formulaire est momentanément indisponible. Ton message reste dans le formulaire.')
+  const invalid = () => json(400, 'Vérifie les champs du formulaire et réessaie.')
+
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } })
   if (request.headers.get('Origin') !== url.origin) return json(403, 'Envoie ton message depuis le formulaire du site.')
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') || '') || !request.body) return invalid()

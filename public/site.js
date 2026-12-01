@@ -1,3 +1,5 @@
+const local = (fr, en) => document.documentElement.lang === 'en' ? en : fr
+
 const share = document.querySelector('[data-share]')
 if (share && navigator.clipboard) {
   share.hidden = false
@@ -5,9 +7,9 @@ if (share && navigator.clipboard) {
     const status = document.querySelector('[data-share-status]')
     try {
       await navigator.clipboard.writeText(location.origin + location.pathname)
-      status.textContent = 'Lien copié.'
+      status.textContent = local("Lien copié.", "Link copied.")
     } catch {
-      status.textContent = 'Tu peux copier l’adresse depuis la barre du navigateur.'
+      status.textContent = local("Tu peux copier l’adresse depuis la barre du navigateur.", "You can copy the address from your browser’s address bar.")
     }
   })
 }
@@ -74,7 +76,7 @@ for (const player of document.querySelectorAll('[data-release-player]')) {
     if (active) slot.replaceChildren()
     else slot.append(template.content.cloneNode(true))
     toggle.setAttribute('aria-expanded', String(!active))
-    toggle.textContent = active ? 'Activer le lecteur' : 'Désactiver le lecteur'
+    toggle.textContent = active ? local("Activer le lecteur", "Load player") : local("Désactiver le lecteur", "Turn off player")
   })
 }
 
@@ -135,18 +137,19 @@ for (const form of document.querySelectorAll('[data-contact-form]')) {
         widget = api.render(form.querySelector('[data-contact-challenge]'), {
           sitekey: form.dataset.sitekey,
           action: 'contact',
+          language: document.documentElement.lang,
           size: form.clientWidth < 300 ? 'compact' : 'flexible',
           'response-field': false,
           callback: value => { token = value },
           'expired-callback': () => { token = '' },
           'error-callback': () => {
             token = ''
-            status.textContent = 'La vérification antispam est momentanément indisponible. Réessaie dans un instant.'
+            status.textContent = local("La vérification antispam est momentanément indisponible. Réessaie dans un instant.", "The spam check is temporarily unavailable. Try again in a moment.")
           }
         })
       }).catch(() => {
         challenge = undefined
-        status.textContent = 'La vérification antispam n’a pas pu se charger. Réessaie dans un instant.'
+        status.textContent = local("La vérification antispam n’a pas pu se charger. Réessaie dans un instant.", "The spam check couldn’t load. Try again in a moment.")
       })
     }
     await challenge
@@ -156,14 +159,14 @@ for (const form of document.querySelectorAll('[data-contact-form]')) {
     event.preventDefault()
     if (sending || !form.dataset.sitekey) return
     if (!token) {
-      status.textContent = 'Termine la vérification antispam avant d’envoyer ton message.'
+      status.textContent = local("Termine la vérification antispam avant d’envoyer ton message.", "Complete the spam check before sending your message.")
       await prepareChallenge()
       return
     }
     sending = true
     send.disabled = true
     form.setAttribute('aria-busy', 'true')
-    status.textContent = 'Envoi en cours…'
+    status.textContent = local("Envoi en cours…", "Sending…")
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -174,7 +177,7 @@ for (const form of document.querySelectorAll('[data-contact-form]')) {
       status.textContent = message
       if (response.ok) form.reset()
     } catch {
-      status.textContent = 'Le site n’a pas pu confirmer l’envoi. Ton message reste dans le formulaire.'
+      status.textContent = local("Le site n’a pas pu confirmer l’envoi. Ton message reste dans le formulaire.", "We couldn’t confirm that your message was sent. It’s still here in the form.")
     } finally {
       token = ''
       sending = false

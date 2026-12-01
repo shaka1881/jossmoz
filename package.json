@@ -9,5 +9,9 @@
   },
   "devDependencies": {
     "wrangler": "^4.169.1"
+  },
+  "dependencies": {
+    "dom-serializer": "^2.0.0",
+    "htmlparser2": "^10.1.0"
   }
 }
