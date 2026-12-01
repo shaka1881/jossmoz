@@ -136,9 +136,9 @@ function testimonial(quote, name = '') {
   return `<blockquote><p>« ${escape(quote)} »</p>${name ? `<footer>${escape(name)}</footer>` : ''}</blockquote>`
 }
 
-function retreatFilm(video, image) {
+function youtubeFilm(video, image, sizes = '(max-width: 800px) 90vw, 840px') {
   return `<div class="feedback-video" data-video="${escape(video.id)}" data-video-title="${escape(video.title)}">
-      ${photo(image, { sizes: '(max-width: 800px) 90vw, 840px' })}
+      ${photo(image, { sizes })}
       <button class="button" type="button" data-play-video hidden>Charger la vidéo YouTube</button>
     </div>
     <p>La vidéo se charge avec YouTube si tu choisis de la lire. <a href="https://youtu.be/${escape(video.id)}">Voir sur YouTube</a>.</p>`
@@ -147,7 +147,7 @@ function retreatFilm(video, image) {
 function retreatFeedback() {
   return `<section class="section retreat-feedback"><h2>Après une retraite</h2>
     <div class="retreat-quotes">${retreatQuotes.map(([quote, name]) => testimonial(quote, name)).join('')}</div>
-    ${retreatFilm(retreatVideo, 'retraite-rencontre')}</section>`
+    ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
 function home(list) {
@@ -282,7 +282,7 @@ function eventPage(event, shareUrl, archived) {
     ${guests ? `<p><strong>Avec</strong> · ${escape(guests)}</p>` : ''}
     <div class="event-intro">${paragraphs(event.intro || event.description || '')}</div>
     ${event.id === aprilRetreatId && available && event.ticket ? `<div class="actions">${button('#inscription', 'Informations et inscription')}${button('#programme', 'Voir le programme', true)}</div>` : ''}
-    ${event.id === aprilRetreatId && retreatTeaser ? `<section class="event-section"><h2>La retraite en images</h2>${retreatFilm(retreatTeaser, 'retraite-mouvement')}</section>` : ''}
+    ${event.id === aprilRetreatId && retreatTeaser ? `<section class="event-section"><h2>La retraite en images</h2>${youtubeFilm(retreatTeaser, 'retraite-mouvement')}</section>` : ''}
     ${event.sections?.map(section).join('') || ''}
     ${event.id === aprilRetreatId ? photoBand('retraite-pratique-vocale') + retreatFaq() : ''}
     ${event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
@@ -321,8 +321,10 @@ function musicPage() {
     </div>${releasePlayer(album)}</section>
     <section class="section"><h2>Les morceaux de l’album</h2><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol>
     <div class="actions">${button(souffle, 'Souffle Éternel sur Apple Music', true)}</div></section>
-    <section class="section closing-section"><h2>Vidéos et sessions live</h2><ul class="releases">${liveSessions.map(([title, url]) => `<li><a href="${url}"><strong>${title}</strong><span>Regarder</span></a></li>`).join('')}
-    <li><a href="${musicLinks}"><strong>Opening (Live in Nature)</strong><span>Retrouver l’enregistrement</span></a></li></ul>${button(videoChannel, 'Voir les vidéos sur YouTube', true)}</section>`
+    <section class="section closing-section"><h2>Vidéos et sessions live</h2>
+    <div class="live-video-grid">${liveSessions.map(video => `<article><h3>${escape(video.title)}</h3>
+      ${youtubeFilm(video, video.image, '(max-width: 800px) 90vw, 44vw')}</article>`).join('')}</div>
+    ${button(videoChannel, 'Voir les vidéos sur YouTube', true)}</section>`
 }
 
 const cookieBanner = `<section class="cookie-banner" aria-labelledby="cookie-title" data-cookie-banner data-gtm="GTM-TQDQ4K3V" data-analytics="G-TFFXHPQ2P6" data-pixel="895026107004635" hidden>

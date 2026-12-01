@@ -414,3 +414,10 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .release-platform img { width: 18px; height: 18px; object-fit: contain; }
 .release-platform:hover { color: #85512e; }
 .release-platform-support { background: #e9cda6; }
+
+.live-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+.live-video-grid h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.live-video-grid .feedback-video img { aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 800px) {
+  .live-video-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -26,7 +26,8 @@ export const album = {
 }
 
 export const liveSessions = [
-  ['Sita Ram · Cercle de chants', 'https://youtu.be/LxCuHoAqP1Q']
+  { id: '29HuiPK-4YM', title: 'Opening (Live in Nature)', image: 'coquelicots' },
+  { id: 'LxCuHoAqP1Q', title: 'Sita Ram · Cercle de chants', image: 'cercle-chant-collectif' }
 ]
 
 export const retreatQuotes = [
