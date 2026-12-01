@@ -41,3 +41,11 @@ Le formulaire commun utilise `POST /api/contact`, Cloudflare Turnstile et le bin
 5. Ouvre la [page Contact de dev](https://dev-jossmoz.jocelyn-abela.workers.dev/contact), remplis un message de test et vérifie dans Gmail la réception, l’objet préfixé et l’adresse obtenue en cliquant sur **Répondre**. Le formulaire de retraite a sa propre confirmation.
 
 Sans ces clés et bindings, la Preview affiche le formulaire avec l’envoi indisponible. Les tests simulés ne transmettent aucun e-mail réel.
+
+## Activer les formulaires en production
+
+Le déploiement depuis `main` configure les bindings `EMAIL` et `CONTACT_LIMIT` pour la production. Le binding Email Sending autorise uniquement `welcome@jossmoz.com` vers `jossmoz.music@gmail.com`.
+
+Dans Cloudflare Turnstile, créer un widget **Managed** autorisé sur `jossmoz.com` et `www.jossmoz.com`. Sur le Worker **jossmoz**, environnement **Production**, ajouter la clé du widget sous `TURNSTILE_SITE_KEY` et sa clé secrète sous `TURNSTILE_SECRET`, comme secrets du Worker. Une session Wrangler authentifiée peut les ajouter avec `npx wrangler secret put TURNSTILE_SITE_KEY` et `npx wrangler secret put TURNSTILE_SECRET`. Coller les valeurs aux invites. Les clés de la Preview peuvent rester distinctes.
+
+Une fois la configuration publiée, utiliser le [formulaire public](https://jossmoz.com/contact) pour vérifier la confirmation d’envoi, la réception dans Gmail et l’adresse obtenue en cliquant sur **Répondre**. Le formulaire désactive l’envoi si la configuration requise est absente.
