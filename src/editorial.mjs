@@ -1,4 +1,5 @@
-export const newsletterUrl = 'https://forms.gle/ZecibWyp1HivB5bk6'
+export const newsletterUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfp0sUwL228BmMdCyw25-pbC1-cIzRsY8gg-k2EfoFgvwDxWw/viewform'
+export const newsletterEmailField = 'entry.669399337'
 export const videoChannel = 'https://www.youtube.com/@jossmozmusic'
 
 export const album = {
@@ -24,12 +25,20 @@ export const liveSessions = [
 ]
 
 export const retreatQuotes = [
-  'C’est une parenthèse de douceur qui invite au ralentissement et à la connexion au vivant en nous et autour de nous.',
-  'J’ai voyagé sans prendre l’avion.',
-  'Ce que j’ai ressenti était plus profond et plus doux, comme si je me nourrissais avec ces sons, ces mantras et ces chansons.'
+  ['C’est une parenthèse de douceur qui invite au ralentissement et à la connexion au vivant en nous et autour de nous.', 'Maud'],
+  ['J’ai voyagé sans prendre l’avion.', 'Françoise'],
+  ['Ce que j’ai ressenti était plus profond et plus doux, comme si je me nourrissais avec ces sons, ces mantras et ces chansons.', 'Sylvie'],
+  ['De la sérénité, du lâcher-prise, de belles rencontres.', '']
 ]
 
+export const circleQuote = 'Je suis déjà venue à plusieurs de tes cercles. Avant, je ne chantais jamais. Grâce à toi, j’ose et je me découvre.'
+export const sensoryQuote = 'Ces moments musicaux et vibratoires sont des bulles d’oxygène, de sérénité et d’unité pour moi.'
+export const musicQuote = 'Ta musique est un cadeau pour les oreilles, le cœur et l’âme.'
+
 export const retreatVideo = { id: 'kqomsEgK4_I', title: 'Retour d’expérience sur une retraite Voice Temple' }
+
+// Set to { id, title } when the April retreat teaser is ready to publish.
+export const retreatTeaser = null
 
 // A verified announcement can take precedence over the next scheduled date.
 // Fields when publishing: title, text, href, label.
