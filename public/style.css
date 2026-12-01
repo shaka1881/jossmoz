@@ -84,7 +84,7 @@ main { min-height: 66vh; }
 .hero-image, .page-photo { margin: 0; overflow: hidden; }
 .hero-portrait { width: 100%; aspect-ratio: 1.12; object-fit: cover; object-position: center 44%; }
 .hero h1 { font-size: clamp(3rem, 5.6vw, 6rem); margin-bottom: .42em; text-wrap: initial; }
-.hero em { color: var(--gold); }
+.hero em { color: var(--gold); font-style: italic; }
 .hero p { color: #f4e3d4; max-width: 39ch; font-size: clamp(1rem, 1.8vw, 1.17rem); margin-bottom: 1.75rem; }
 .button, .text-link { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; text-align: center; font-size: .94rem; font-weight: 700; cursor: pointer; }
 .button { padding: .65rem 1.4rem; border: 1px solid var(--night); border-radius: 999px; background: var(--night); color: var(--white); text-decoration: none; transition: background-color .25s, color .25s, border-color .25s; }

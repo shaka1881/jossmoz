@@ -146,7 +146,7 @@ function siteFooter(tagManagerEnabled) {
   const year = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric' }).format(new Date())
   return `<footer class="site-footer"><div class="wrap">
     <div class="footer-inner">
-      <div class="footer-identity"><a class="brand" href="/">JossMoz<span>.</span></a><p>Chanter, écouter, vibrer ensemble.</p>
+      <div class="footer-identity"><a class="brand" href="/">JossMoz<span>.</span></a><p>Chanter l’unité.</p>
         <a class="footer-email" href="mailto:${email}">${email}</a></div>
       <nav class="footer-links" aria-label="Navigation de pied de page">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav>
       <ul class="footer-socials" aria-label="Réseaux et plateformes musicales">${socials.map(([label, icon, href]) =>
@@ -185,7 +185,7 @@ function home(list) {
     : `<h2>Voice Temple Retreat</h2><p>Trois jours pour explorer ta voix, le chant collectif et le silence, et prendre le temps d’écouter ce qui se passe entre les deux.</p>${upcomingRetreat(list)}`
   return `<section class="hero" data-enter>
     <div class="wrap hero-inner">
-      <div class="hero-copy"><h1>Chanter, écouter,<br><em>vibrer ensemble.</em></h1>
+      <div class="hero-copy"><h1>Chanter <em>l’unité</em>.</h1>
       ${identity.home.map(text => `<p>${escape(text)}</p>`).join('')}
       <div class="actions">${button('/agenda', 'Voir les prochaines dates')}${button(voice, 'Découvrir Voice Temple', true)}</div></div>
       <figure class="hero-image"><picture>
