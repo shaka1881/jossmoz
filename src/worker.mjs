@@ -16,8 +16,8 @@ const navigation = [['/agenda', 'Agenda'], [voice, 'Voice Temple'], ['/studio', 
 
 const formats = [
   { title: 'Voice Temple Retreats', type: 'Retraite', href: retreat, id: 'retraites', text: 'Trois jours pour explorer le vide et l’amour à travers la voix, le silence et la vibration.' },
-  { title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '/cercles-de-chant', id: 'cercles', image: 'cercles', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
-  { title: 'Voyages sensoriels', type: 'Voyage sensoriel', href: voice + '/voyages-sonores', id: 'voyages', image: 'voyage', text: 'Une écoute allongée, portée par les instruments, les guidances vocales et les chants improvisés.' }
+  { title: 'Cercles de chant', type: 'Cercle de chant', href: voice + '/cercles-de-chant', id: 'cercles', image: 'cercle-panoramique', text: 'Un cercle pour chanter ensemble des mantras, des chants sacrés et des compositions originales.' },
+  { title: 'Voyages sensoriels', type: 'Voyage sensoriel', href: voice + '/voyages-sonores', id: 'voyages', image: 'bougie-retraite', text: 'Une écoute allongée, portée par les instruments, les guidances vocales et les chants improvisés.' }
 ]
 
 function escape(value) {
@@ -137,22 +137,26 @@ function home(list) {
       <div class="hero-copy"><h1>Chanter, écouter,<br><em>vibrer ensemble.</em></h1>
       ${identity.home.map(text => `<p>${escape(text)}</p>`).join('')}
       <div class="actions">${button('/agenda', 'Voir les prochaines dates')}${button(voice, 'Découvrir Voice Temple', true)}</div></div>
-      <figure class="hero-image">${photo('portrait-soleil', { className: 'hero-portrait', priority: true })}</figure>
+      <figure class="hero-image"><picture>
+        <source media="(min-width: 801px)" sizes="100vw" width="1920" height="1080"
+          srcset="/images/portrait-yeux-fermes-large-1200.webp 1200w, /images/portrait-yeux-fermes-large-1600.webp 1600w, /images/portrait-yeux-fermes-large-1920.webp 1920w">
+        ${photo('portrait-yeux-fermes', { className: 'hero-portrait', sizes: '90vw', priority: true })}
+      </picture></figure>
     </div>
     </section>
     <section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('retraite-rencontre')}</section>
     <section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${eventRows(list.slice(0, 3), true)}</div></section>
-    <section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p>J’écris des chants, je compose et je joue de plusieurs instruments. Sur scène, en studio ou dans un cercle, j’aime ce qui se passe quand on prend le temps de s’écouter.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-guitare')}</section>
+    <section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p>J’écris des chants, je compose et je joue de plusieurs instruments. Sur scène, en studio ou dans un cercle, j’aime ce qui se passe quand on prend le temps de s’écouter.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>
     <section class="home-dark home-band" id="voice-temple"><div class="wrap">
     <div class="retreat-spread" data-reveal>
     <div><h2>Voice Temple</h2><p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
     <div class="actions">${button(voice, 'Découvrir Voice Temple')}${button(retreat, 'Les retraites Voice Temple', true)}</div></div>
-    ${photo('retraite')}
+    ${photo('handpan-retraite')}
     </div>
     <div class="other-formats" data-reveal>${formats.slice(1).map(format => `<section>${photo(format.image, { className: 'format-image' })}<h2><a href="${format.href}">${format.title}</a></h2><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
-    ${photoBand('retraite-mouvement')}
+    ${photoBand('cercle-panoramique')}
     ${albumFeature()}
     <div class="home-band home-dark"><div class="wrap home-end">
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
@@ -408,7 +412,7 @@ export default {
           ['Mixage', 'Trouver l’équilibre, la profondeur et la place de chaque élément.'],
           ['Mastering', 'Finaliser le son et préparer les fichiers pour la diffusion, selon les besoins du projet.'],
           ['Résidences créatives', 'Plusieurs jours à La Basthus pour avancer sur un single, un EP ou un album. Parlons ensemble du format qui correspond à ton projet.']
-        ], 'Parler de mon projet studio', 'Parlons de ton projet', 'guitare') + button('/accompagnements', 'Découvrir les accompagnements', true)
+        ], 'Parler de mon projet studio', 'Parlons de ton projet', 'harmonium-scene') + button('/accompagnements', 'Découvrir les accompagnements', true)
         break
       case '/accompagnements':
         title = 'Accompagnements'
@@ -426,7 +430,7 @@ export default {
           identity.about.sections.map((section, index) => {
             if (index === 2) return editorialSection(section, `<div class="actions">${button(voice, 'Découvrir Voice Temple', true)}${button('/musique', 'Écouter The Sound of Yoga', true)}</div>`)
             if (index === 3) return editorialSection(section, button('https://labasthus.com/', 'Découvrir La Basthus', true))
-            return editorialSection(section) + (index === 1 ? photoBand('coquelicots') : '')
+            return editorialSection(section) + (index === 1 ? photoBand('guitare-cascade') : '')
           }).join('') +
           `<div class="actions editorial-dates">${button('mailto:' + email, 'Contacter JossMoz', true)}</div>`
         break
