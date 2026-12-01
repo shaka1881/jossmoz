@@ -1,4 +1,4 @@
-import { contactForm, contexts, receiveContact } from './contact.mjs'
+import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
 import { album, circleQuote, featuredAnnouncement, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
 import { metadata, pages, shareImage, site, structuredData } from './seo.mjs'
@@ -212,7 +212,7 @@ function retreatInvitation(list) {
 
 function experienceInvitations(kind) {
   const options = {
-    voice: ['/agenda', 'Voir les prochaines dates', 'Rejoins-moi lors d’une prochaine rencontre.', 'Tu as un lieu, un groupe, une envie ? Faisons voyager le Voice Temple ensemble.', 'Accueillir le Voice Temple', retreat + '#contact-form'],
+    voice: ['/agenda', 'Voir les prochaines dates', 'Rejoins-moi lors d’une prochaine rencontre.', 'Tu as un lieu, un groupe, une envie ? Faisons voyager le Voice Temple ensemble.', 'Accueillir le Voice Temple', '/agenda?experience=three-days#contact-form'],
     circle: ['#prochaines-dates', 'Voir les prochains cercles', 'Rejoins-nous pour un prochain cercle de chants.', 'Et si on chantait ensemble chez toi ?', 'Organiser un cercle de chants'],
     sound: ['#prochaines-dates', 'Voir les prochains voyages', 'Offre-toi un temps d’écoute et d’immersion sonore.', 'Accueille un voyage sonore dans ton lieu.', 'Organiser un voyage sonore'],
     retreat: ['#dates-retraite', 'Découvrir les prochaines retraites', 'Prends le temps de plonger plus profondément dans l’exploration de la voix, du chant et du son.', 'Et si le Voice Temple prenait vie chez toi ?', 'Organiser une retraite']
@@ -221,8 +221,7 @@ function experienceInvitations(kind) {
   return `<section class="section closing-section experience-invitations" id="organiser"><h2>Faisons vibrer les voix.</h2>
     <div class="experience-invitation-grid">
       <div><h3>Vivre l’expérience</h3><p>${invitation}</p>${button(dates, datesLabel, true)}</div>
-      <div><h3>Accueillir l’expérience</h3><p>${hostText}</p>${button(form, hostLabel, true)}
-      ${kind === 'voice' ? `<p>${escape(contexts.retreat[3])}</p><div class="actions">${button(formats[1].href + '#contact-form', 'Accueillir un cercle', true)}${button(formats[2].href + '#contact-form', 'Accueillir un voyage sonore', true)}</div>` : ''}</div>
+      <div><h3>Accueillir l’expérience</h3><p>${hostText}</p>${kind === 'voice' ? `<div class="actions">${button(form, 'Accueillir une retraite', true)}${button('/agenda?experience=circle#contact-form', 'Accueillir un cercle de chants', true)}${button('/agenda?experience=sound#contact-form', 'Accueillir un voyage sensoriel', true)}</div>` : button(form, hostLabel, true)}</div>
     </div></section>`
 }
 
@@ -266,7 +265,8 @@ function agendaPage(url, list, live) {
   const options = (values, selected) => values.map(value => `<option value="${escape(value)}"${value === selected ? ' selected' : ''}>${escape(value)}</option>`).join('')
   const filtered = list.filter(event => (!city || event.city === city) && (!type || event.type === type))
   return heading('Agenda', 'Les prochaines retraites, les cercles de chant, les voyages sensoriels et les concerts de JossMoz.') +
-    `<section class="agenda-section" aria-label="Dates et filtres"><form class="filters" action="/agenda" method="get">
+    `<div class="actions editorial-dates">${button('#contact-form', 'Organiser une expérience', true)}</div>
+    <section class="agenda-section" aria-label="Dates et filtres"><form class="filters" action="/agenda" method="get">
     <label>Ville<select name="ville"><option value="">Toutes les villes</option>${options(cities, city)}</select></label>
     <label>Format<select name="format"><option value="">Tous les formats</option>${options(types, type)}</select></label>
     <button class="button" type="submit">Filtrer</button>${city || type ? '<a href="/agenda">Réinitialiser</a>' : ''}</form>
@@ -306,7 +306,7 @@ function eventPage(event, shareUrl, archived) {
     ${hours ? `<p><strong>Horaires</strong> · ${escape(hours)}</p>` : ''}
     ${guests ? `<p><strong>Avec</strong> · ${escape(guests)}</p>` : ''}
     <div class="event-intro">${paragraphs(event.intro || event.description || '')}</div>
-    ${event.id === aprilRetreatId && available && event.ticket ? `<div class="actions">${button('#inscription', 'Informations et inscription')}${button('#programme', 'Voir le programme', true)}</div>` : ''}
+    ${event.id === aprilRetreatId && available && event.ticket ? `<div class="actions">${button('#inscription', 'Informations et inscription')}${button('#programme', 'Voir le programme', true)}${button('#contact-form', 'Accueillir une retraite chez toi', true)}</div>` : ''}
     ${event.id === aprilRetreatId && retreatTeaser ? `<section class="event-section"><h2>La retraite en images</h2>${youtubeFilm(retreatTeaser, 'retraite-mouvement')}</section>` : ''}
     ${event.sections?.map(section).join('') || ''}
     ${event.id === aprilRetreatId ? photoBand('retraite-pratique-vocale') + retreatFaq() : ''}
@@ -452,7 +452,10 @@ export default {
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
       case '/': body = home(list); break
-      case '/agenda': title = 'Agenda'; body = agendaPage(url, list, live); break
+      case '/agenda':
+        title = 'Agenda'
+        body = agendaPage(url, list, live) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
+        break
       case '/agenda/archives':
         title = 'Rencontres passées'
         body = heading(title, 'Les lieux où nous nous sommes retrouvés pour chanter et écouter ensemble.') + eventRows([...list].reverse()) + button('/agenda', 'Voir les prochaines dates', true)
@@ -507,6 +510,7 @@ export default {
         if (event) {
           title = event.title
           body = eventPage(event, origin + path, archived)
+          if (event.type === 'Retraite') body += contactForm('retreat', path, siteKey)
         } else {
           status = 404
           title = 'Page introuvable'

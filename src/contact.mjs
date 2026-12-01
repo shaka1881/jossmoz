@@ -2,26 +2,47 @@ const recipient = 'jossmusic@gmail.com'
 const sender = 'formulaires@jossmoz.com'
 
 const studioTypes = { studio: 'Projet musical', production: 'Enregistrement et production', arrangements: 'Composition et arrangements' }
-const retreatFormats = ['Une journée immersive', 'Un week-end de retraite', 'Une retraite de plusieurs jours', 'À imaginer ensemble']
+const experienceFormats = {
+  circle: ['Cercle de chants', 'circle'],
+  sound: ['Voyage sonore ou sensoriel', 'sound'],
+  day: ['Retraite · Une journée immersive', 'retreat'],
+  weekend: ['Retraite · Un week-end', 'retreat'],
+  'three-days': ['Retraite · Trois jours', 'retreat'],
+  'several-days': ['Retraite · Plusieurs jours', 'retreat'],
+  undecided: ['À imaginer ensemble', 'host']
+}
+const coachingTypes = {
+  voice: 'Voix et expression',
+  instruments: 'Instruments et création',
+  production: 'Son et production',
+  live: 'Technique et live',
+  undecided: 'À définir ensemble'
+}
+
 
 export const contexts = {
+  host: ['Voice Temple', 'Proposition d’organisation', 'Accueillir une expérience', 'Tu as un lieu ou un groupe ? Dis-moi ce que tu aimerais faire vivre chez toi.'],
   general: ['Contact', 'Nouveau message', 'Écris-moi.', 'Une question, une envie, une rencontre, quelque chose à partager ?'],
   studio: ['Studio', 'Nouveau projet musical', 'Un projet musical en tête ?', 'Même encore flou, raconte-moi. C’est souvent comme ça que commencent les belles créations.'],
   production: ['Production', 'Nouveau projet', 'Donnons vie à ta musique.', 'Tu as un chant, une composition ou un projet que tu aimerais enregistrer ? Parlons ensemble de ce que tu imagines.'],
   arrangements: ['Arrangements', 'Nouvelle demande', 'De l’intuition à la création.', 'Une mélodie, quelques mots, une idée musicale… Explorons ensemble les chemins que pourrait prendre ta création.'],
-  coaching: ['Accompagnement', 'Nouvelle demande', 'Et si tu explorais ta voix ?', 'Que tu chantes déjà ou que tu souhaites simplement découvrir ta voix autrement, raconte-moi ce qui t’amène.'],
+  coaching: ['Accompagnement', 'Nouvelle demande', 'Parle-moi de ton besoin.', 'Explorer ta voix, créer, produire ou préparer le live… Dis-moi où tu en es et ce que tu aimerais travailler ensemble.'],
   circle: ['Cercle de chants', 'Proposition d’événement', 'Et si on chantait ensemble chez toi ?', 'Tu as un lieu, un groupe ou l’envie de réunir des voix ? Imaginons ensemble une rencontre.'],
   sound: ['Voyage sonore', 'Proposition d’événement', 'Accueillir un voyage sonore.', 'Tu souhaites proposer un espace d’écoute, de présence et d’immersion sonore dans ton lieu ? Parlons-en ensemble.'],
   retreat: ['Retraite Voice Temple', "Proposition d'organisation", 'Et si le Voice Temple prenait vie chez toi ?', 'Tu disposes d’un lieu, tu organises des retraites ou tu souhaites réunir un groupe autour de la voix, du chant et du son ? Imaginons ensemble une retraite, un temps d’immersion et de reconnexion, dans un lieu qui s’y prête.']
 }
 
-const organiser = ['circle', 'sound', 'retreat']
+const organiser = ['host', 'circle', 'sound', 'retreat']
 const limits = { firstName: 80, email: 254, venue: 160, location: 160, format: 64, message: 4000, page: 180, token: 2048 }
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 
-export function contactForm(context, page, siteKey) {
+export function contactForm(context, page, siteKey, selectedFormat) {
   const [, , title, intro] = contexts[context]
   const studio = Object.hasOwn(studioTypes, context)
+  const hosting = organiser.includes(context)
+  const selected = Object.hasOwn(experienceFormats, selectedFormat) ? selectedFormat : { circle: 'circle', sound: 'sound', retreat: 'three-days' }[context]
+  const choices = hosting ? experienceFormats : coachingTypes
+  const formatLabel = hosting ? 'Expérience à accueillir' : 'Type d’accompagnement'
   const input = (name, label, options = '') => `<label>${label}<input name="${name}" maxlength="${limits[name]}" ${options}></label>`
   return `<section class="section contact-section" id="contact-form" aria-labelledby="contact-title">
     <div><h2 id="contact-title">${escape(title)}</h2><p>${escape(intro)}</p></div>
@@ -30,7 +51,7 @@ export function contactForm(context, page, siteKey) {
       ${studio ? `<label>Type de projet<select name="context">${Object.entries(studioTypes).map(([key, label]) => `<option value="${key}"${key === context ? ' selected' : ''}>${label}</option>`).join('')}</select></label>` : `<input type="hidden" name="context" value="${context}">`}
       <div class="contact-fields">${input('firstName', 'Prénom (obligatoire)', 'required autocomplete="given-name"')}${input('email', 'Adresse e-mail (obligatoire)', 'required type="email" autocomplete="email"')}</div>
       ${organiser.includes(context) ? `<div class="contact-fields">${input('venue', 'Nom du lieu ou de la structure (facultatif)', 'autocomplete="organization"')}${input('location', 'Ville, région ou pays (facultatif)')}</div>` : ''}
-      ${context === 'retreat' ? `<label>Format envisagé (facultatif)<select name="format"><option value="">Choisir un format</option>${retreatFormats.map(format => `<option>${format}</option>`).join('')}</select></label>` : ''}
+      ${hosting || context === 'coaching' ? `<label>${formatLabel} (obligatoire)<select name="format" required><option value="">Choisir un format</option>${Object.entries(choices).map(([key, value]) => `<option value="${key}"${key === selected ? ' selected' : ''}>${escape(hosting ? value[0] : value)}</option>`).join('')}</select></label>` : ''}
       <label>Message (obligatoire)<textarea name="message" rows="6" required maxlength="${limits.message}"${context === 'retreat' ? ' placeholder="Parle-moi de ton idée, de ton lieu, de tes envies, de la période envisagée… Même si ton projet est encore flou."' : ''}></textarea></label>
       <div data-contact-challenge></div>
       <p class="contact-privacy">Les informations transmises seront uniquement utilisées pour répondre à ta demande. La vérification utilise Cloudflare Turnstile. <a href="/confidentialite">Politique de confidentialité</a>.</p>
@@ -84,9 +105,12 @@ export async function receiveContact(request, env) {
       values[field] = value.trim()
     }
     const { firstName, email, venue, location, format, message, page, token } = values
+    const hosting = organiser.includes(context)
+    const experience = hosting && Object.hasOwn(experienceFormats, format) ? experienceFormats[format] : null
+    const coaching = context === 'coaching' && Object.hasOwn(coachingTypes, format) ? coachingTypes[format] : null
     if (!firstName || /[\r\n]/.test(firstName) || !/^[^\s<>,;@"()\[\]\\:]+@[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(email) || !message ||
-        !/^\/[a-z\d/-]*$/i.test(page) || (format && (context !== 'retreat' || !retreatFormats.includes(format))) ||
-        (!organiser.includes(context) && (venue || location))) return invalid()
+        !/^\/[a-z\d/-]*$/i.test(page) || (hosting && !experience) || (context === 'coaching' && !coaching) ||
+        (!hosting && (venue || location || (context !== 'coaching' && format)))) return invalid()
     if (!token) return json(400, 'Termine la vérification antispam avant d’envoyer ton message.')
 
     const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -100,10 +124,11 @@ export async function receiveContact(request, env) {
       return json(422, 'La vérification antispam a expiré ou échoué. Recommence-la, puis réessaie.')
     }
 
-    const [label, subject] = contexts[context]
+    const destinationContext = experience?.[1] || context
+    const [label, subject] = contexts[destinationContext]
     const rows = [
       ['Contexte', label], ['Prénom', firstName], ['E-mail', email],
-      ['Type de projet', studioTypes[context] || format || label], ['Lieu ou structure', venue],
+      ['Type de projet', studioTypes[context] || experience?.[0] || coaching || label], ['Lieu ou structure', venue],
       ['Localisation', location], ['Page d’origine', url.origin + page], ['Envoyé à', new Date().toISOString()]
     ].filter(([, value]) => value)
     const result = await env.EMAIL.send({
@@ -117,7 +142,7 @@ export async function receiveContact(request, env) {
         `</dl><h2>Message</h2><p>${escape(message).replace(/\r?\n/g, '<br>')}</p></div>`
     })
     if (!result?.messageId) return unavailable()
-    return json(200, context === 'retreat'
+    return json(200, destinationContext === 'retreat'
       ? 'Merci pour ton message et ton envie de faire voyager le Voice Temple. Je reviendrai vers toi dès que possible pour en parler ensemble.'
       : 'Merci pour ton message ! Je reviendrai vers toi dès que possible.')
   } catch {
