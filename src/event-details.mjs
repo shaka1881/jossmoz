@@ -16,7 +16,7 @@ export const eventDetails = {
     street: '11 chemin de Lauris',
     country: 'France',
     size: [1080, 607],
-    intro: "Et si la voix n’était pas seulement faite pour chanter… mais pour te ramener à toi ?" + "\n\n" + "Pendant trois jours à La Fontaine de l’Aube, on explore la voix comme un chemin vers le corps, le souffle, l’écoute intérieure et le lien à l’autre. Les sons, les mantras, le silence et le chant collectif nous accompagnent. Les débutants sont bienvenus.",
+    intro: 'Et si la voix n’était pas seulement faite pour chanter… mais pour te ramener à toi ?\n\nPendant trois jours au cœur du Luberon, on prend le temps de ralentir, de respirer et d’explorer sa voix. Les mantras, les chants collectifs, les vibrations et le silence nous invitent à écouter ce qui se passe en soi et à se relier aux autres.\n\nLa retraite est ouverte à toutes et à tous. Tu peux venir même si tu n’as jamais pratiqué le chant collectif ou le yoga du son.',
     ticketQuotes,
     venueUrl: "https://www.associationlepetitprince.fr/fontaine/",
     sections: [
@@ -32,8 +32,8 @@ export const eventDetails = {
         'Dimanche 11 avril : clôture de la pratique vers 13 h, puis repas partagé pour celles et ceux qui souhaitent rester avant le départ.'
       ]],
       ['Le lieu', 'La Fontaine de l’Aube est un lieu de ressourcement du Sud Luberon. La pratique se déroule dans une salle octogonale en bois, conçue dans un esprit bioclimatique. La gare la plus proche indiquée par l’organisation est Aix-en-Provence TGV.'],
-      ['Repas et hébergement', [
-        'Deux dîners végétariens préparés par une cheffe sont obligatoires (50 € à régler avant la retraite ou sur place). Les autres repas sont libres.',
+      ['Les repas', 'Deux dîners végétariens préparés par une cheffe font partie de la retraite. Ils sont obligatoires et coûtent 50 € au total, à régler avant la retraite ou sur place. Pour les autres repas, tu es libre de t’organiser.'],
+      ['Hébergement facultatif', [
         'Sur place, selon les disponibilités : chambre de 3 ou 4 lits à 25 € par personne et par nuit, chambre double à 35 € par personne et par nuit.',
         'Location de draps et taie d’oreiller : 10 €. Tu peux aussi te loger à proximité.'
       ]],

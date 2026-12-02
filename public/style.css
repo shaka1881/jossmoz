@@ -256,11 +256,11 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 /* Keep the content aligned to the page grid and extend each band to the viewport edges. */
 .inner-page:has(> :is(section, .event-detail):last-child) { padding-bottom: 0; }
 .inner-page > section,
-.event-detail > :is(section, details, .retreat-ticket-copy) {
+.event-detail > section {
   margin-block: 0;
   padding-block: clamp(2.4rem, 6vw, 5.5rem);
 }
-.event-detail > :is(section, details, .retreat-ticket-copy) { max-width: none; }
+.event-detail > section { max-width: none; }
 .event-detail > :is(.event-section, #inscription) :is(p, li) { max-width: 68ch; }
 .event-detail .photo-band { margin-block: 0; }
 .event-detail #inscription > .event-section { margin: 0 0 1.25rem; }
@@ -269,10 +269,10 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 :is(
   .home-dark,
   .inner-page > section:nth-of-type(odd),
-  .event-detail > :nth-child(odd of section, details, .retreat-ticket-copy),
+  .event-detail > :nth-child(odd of section),
   .home + .newsletter,
   .inner-page:has(> section:nth-last-of-type(1):nth-of-type(even)) + .newsletter,
-  .inner-page:has(.event-detail > :nth-last-child(1 of section, details, .retreat-ticket-copy):nth-child(even of section, details, .retreat-ticket-copy)) + .newsletter
+  .inner-page:has(.event-detail > :nth-last-child(1 of section):nth-child(even of section)) + .newsletter
 ) {
   --ink: var(--white);
   --muted: #decdb9;

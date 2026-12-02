@@ -564,7 +564,6 @@ export const translations = {
   "Les options et leurs tarifs sont indiqués sur Billetweb. Le bain de gong est facultatif.": "See Billetweb for ticket options and prices. The gong bath is optional.",
   "Ils ont vécu l’expérience": "In their own words",
   "Autres événements": "Other events",
-  "Texte original de la billetterie (en français)": "Original ticketing page text (in French)",
   "Découvrir les retraites Voice Temple": "Discover the Voice Temple retreats",
   "« Une première pour moi… et certainement pas la dernière ! Une connexion et une énergie magnifiques que tu as initiées. Gratitude et Namasté. »": "“A first for me… and certainly not the last! You brought about such a beautiful connection and energy. Gratitude and Namasté.”",
   "« Un cercle magnifique… un cœur grand ouvert et une voix qui transporte. Merci pour ce moment sacré plein d’amour et de partage. »": "“A beautiful circle… a wide-open heart and a voice that carries you away. Thank you for this sacred moment of love and sharing.”",
@@ -584,5 +583,10 @@ export const translations = {
   "Aujourd’hui, j’ai envie de mettre cette expérience au service de mes propres créations, mais aussi de celles des autres. C’est dans cet esprit qu’est né Voice Temple Studio, un espace pour explorer, créer, enregistrer et donner vie à des projets musicaux et sonores.": "I now want to bring that experience to my own work and to other people’s projects. That’s how Voice Temple Studio began, a space to explore, create, record and bring music and sound projects to life.",
   "Les Rencontres du Vivant sont nées après huit éditions d’Automne & Printemps Alchimique. Ce nouveau rendez-vous, plus intime et régulier, fait place au mouvement, à la voix et à la joie d’être vivant.": "Les Rencontres du Vivant grew out of eight editions of Automne & Printemps Alchimique. The new gatherings are smaller and more frequent, with room for movement, the voice and the joy of being alive.",
   "Puja Prema et JossMoz se retrouvent autour d’une même intention : ouvrir, par la vibration et le chant, un chemin vers le cœur.": "Puja Prema and JossMoz share an intention: to open a path to the heart through vibration and singing.",
-  "L’album The Sound of Yoga permet de prolonger l’écoute chez soi.": "The album The Sound of Yoga is a way to keep listening at home."
+  "L’album The Sound of Yoga permet de prolonger l’écoute chez soi.": "The album The Sound of Yoga is a way to keep listening at home.",
+  "Pendant trois jours au cœur du Luberon, on prend le temps de ralentir, de respirer et d’explorer sa voix. Les mantras, les chants collectifs, les vibrations et le silence nous invitent à écouter ce qui se passe en soi et à se relier aux autres.": "For three days in the heart of the Luberon, we take time to slow down, breathe and explore the voice. Mantras, group singing, vibration and silence invite us to listen inward and connect with others.",
+  "La retraite est ouverte à toutes et à tous. Tu peux venir même si tu n’as jamais pratiqué le chant collectif ou le yoga du son.": "The retreat is open to everyone, including those new to group singing or sound yoga.",
+  "Deux dîners végétariens préparés par une cheffe font partie de la retraite. Ils sont obligatoires et coûtent 50 € au total, à régler avant la retraite ou sur place. Pour les autres repas, tu es libre de t’organiser.": "Two vegetarian dinners prepared by a chef are part of the retreat. They’re required and cost €50 in total, payable before the retreat or on site. You can make your own arrangements for the other meals.",
+  "Les repas": "Meals",
+  "Hébergement facultatif": "Optional accommodation"
 }

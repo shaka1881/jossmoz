@@ -1,4 +1,3 @@
-import { retreatTicket } from './retreat-ticket.fr.mjs'
 import { englishDocument, englishPath, frenchPath, languageAlternates } from './i18n.mjs'
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
@@ -176,9 +175,9 @@ function youtubeFilm(video, image, sizes = '(max-width: 800px) 90vw, 840px', pla
     <p>La vidéo se charge avec YouTube si tu choisis de la lire. <a href="https://youtu.be/${escape(video.id)}">Voir sur YouTube</a>.</p>`
 }
 
-function retreatFeedback() {
-  return `<section class="section retreat-feedback"><h2>Après une retraite</h2>
-    <div class="retreat-quotes">${retreatQuotes.map(([quote, name]) => testimonial(quote, name)).join('')}</div>
+function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') {
+  return `<section class="section retreat-feedback"><h2>${escape(title)}</h2>
+    <div class="retreat-quotes">${quotes.map(([quote, name]) => testimonial(quote, name)).join('')}</div>
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
@@ -322,15 +321,8 @@ function relatedEvents(event, upcoming) {
   </section>`
 }
 
-function eventPage(event, shareUrl, archived, isEnglish, followingSections) {
-  const hasRetreatTicket = event.id === aprilRetreatId
-  const showExactCopy = hasRetreatTicket && !isEnglish
-  const { tier } = retreatTicket
-  const ticketBody = (anchor = true) => `<div class="event-section retreat-ticket-copy">${anchor ? retreatTicket.body : retreatTicket.body.replace(' id="programme"', '')}</div>`
-  const ticketPrice = `<section class="event-section"><h2>Tarifs et réservation</h2>
-    <p><strong>${escape(tier.label)}</strong></p>${tier.description.split(/\n\s*\n/).map(text => `<p>${escape(text.trim()).replaceAll('\n', '<br>')}</p>`).join('')}
-    <p>${escape(tier.price)}</p></section>`
-
+function eventPage(event, shareUrl, archived, followingSections) {
+  const isAprilRetreat = event.id === aprilRetreatId
   const time = value => {
     const parts = value?.match(/T(\d{2}):(\d{2})/)
     return parts ? `${Number(parts[1])} h${parts[2] === '00' ? '' : ' ' + parts[2]}` : ''
@@ -360,20 +352,18 @@ function eventPage(event, shareUrl, archived, isEnglish, followingSections) {
     `${visual}<div class="event-detail"><section class="event-overview"><p class="event-type">${escape(event.type)}${archived ? ' · Rencontre passée' : cancelled ? ' · Date annulée ou reportée' : ''}</p>
     ${hours ? `<p><strong>Horaires</strong> · ${escape(hours)}</p>` : ''}
     ${guests ? `<p><strong>Avec</strong> · ${escape(guests)}</p>` : ''}
-    <div class="event-intro">${showExactCopy ? `<p>${retreatTicket.lead}</p>` : paragraphs(event.intro || event.description || '', true)}</div>
+    <div class="event-intro">${paragraphs(event.intro || event.description || '', true)}</div>
     ${available && event.ticket ? `<div class="actions">${button('#inscription', event.id === aprilRetreatId ? 'Informations et inscription' : 'Voir les tarifs et réserver')}${event.id === aprilRetreatId ? button('#programme', 'Voir le programme', true) + button('#contact-form', 'Accueillir une retraite chez toi', true) : ''}</div>` : ''}
     </section>
     ${event.id === aprilRetreatId && retreatTeaser ? `<section class="event-section"><h2>La retraite en images</h2>${youtubeFilm(retreatTeaser, 'retraite-mouvement')}</section>` : ''}
-    ${showExactCopy ? ticketBody() : (event.sections?.map(section).join('') || '')}
+    ${event.sections?.map(section).join('') || ''}
     ${event.id === aprilRetreatId ? photoBand('retraite-pratique-vocale') + retreatFaq() : ''}
-    ${event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
-    <section id="inscription">${available ? (showExactCopy ? ticketPrice : (event.prices ? section(['Tarifs et réservation', event.prices]) : '')) : ''}
+    ${isAprilRetreat ? retreatFeedback(event.ticketQuotes.map(quote => [quote]), 'Ils ont vécu l’expérience') : event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
+    <section id="inscription">${available && event.prices ? section(['Tarifs et réservation', event.prices]) : ''}
     <div class="actions">${available && event.ticket ? button(event.ticket, 'Réserver', false, 'billetterie') : button(event.link, 'Voir sur Bandsintown')}
     ${available && event.ticketContact ? button(event.ticketContact, 'Contacter l’organisation', true) : ''}
     </div></section>
-    ${!showExactCopy && event.ticketQuotes?.length ? `<section class="event-section event-ticket-quotes"><h2>Ils ont vécu l’expérience</h2><div class="retreat-quotes">${event.ticketQuotes.map(quote => testimonial(quote)).join('')}</div></section>` : ''}
-    ${hasRetreatTicket && isEnglish ? `<details class="event-section"><summary>Texte original de la billetterie (en français)</summary>
-      <div lang="fr" data-ticket-original><p>${retreatTicket.lead}</p>${ticketBody(false)}${available ? ticketPrice : ''}</div></details>` : ''}
+    ${!isAprilRetreat && event.ticketQuotes?.length ? `<section class="event-section event-ticket-quotes"><h2>Ils ont vécu l’expérience</h2><div class="retreat-quotes">${event.ticketQuotes.map(quote => testimonial(quote)).join('')}</div></section>` : ''}
     <section class="event-sharing"><div class="actions event-share">
     <button class="button secondary" type="button" data-share hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copier le lien</button>
     <a class="button secondary" href="https://www.facebook.com/sharer/sharer.php?u=${share}"><img src="/images/plateformes/facebook.svg" alt="" width="15" height="15">Partager sur Facebook</a>
@@ -589,7 +579,7 @@ export default {
         if (event) {
           title = event.title
           const form = event.type === 'Retraite' ? contactForm('retreat', path, siteKey) : ''
-          body = eventPage(event, origin + (isEnglish ? englishPath(path) : path), archived, isEnglish, form + relatedEvents(event, upcoming))
+          body = eventPage(event, origin + (isEnglish ? englishPath(path) : path), archived, form + relatedEvents(event, upcoming))
         } else {
           status = 404
           title = 'Page introuvable'
