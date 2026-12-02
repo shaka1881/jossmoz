@@ -759,3 +759,75 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .studio-steps, .coaching-topics article { grid-template-columns: minmax(0, 1fr); }
   .service-album { width: min(64vw, 13rem); justify-self: start; }
 }
+
+/* French design preview. Keep the existing type, palette and section order. */
+.preview-fr {
+  --gutter: clamp(1.05rem, 4.5vw, 4.75rem);
+  --section: clamp(2.6rem, 5.2vw, 5rem);
+  --band-space: clamp(2rem, 4.4vw, 4.25rem);
+}
+.preview-fr main { min-height: 0; }
+.preview-fr :is(.home-band, .inner-page > section, .event-detail > section, .newsletter-inner) {
+  padding-block: var(--band-space);
+}
+.preview-fr .page-heading {
+  padding-block: clamp(1.65rem, 4.2vw, 4rem);
+  gap: clamp(1.15rem, 3.75vw, 3.75rem);
+}
+.preview-fr .page-heading h1 { font-size: clamp(2.55rem, 5.35vw, 5.3rem); }
+.preview-fr .page-heading h1.long-title { font-size: clamp(2.05rem, 4.25vw, 4.5rem); }
+.preview-fr .page-heading .lede + p { margin: .55rem 0 0; }
+.preview-fr :is(.inner-page, .home) p:last-child { margin-bottom: 0; }
+.preview-fr .inner-page > .photo-band { margin-block: 0; }
+.preview-fr .photo-band img { height: clamp(14rem, 36vw, 37rem); }
+.preview-fr .page-photo img { max-height: 27rem; }
+.preview-fr .home :is(.feature, .work-grid, .retreat-spread) {
+  gap: clamp(1.25rem, 4.2vw, 4rem);
+}
+.preview-fr .home-retreat img { object-position: center 36%; }
+.preview-fr .other-formats { margin-top: clamp(1.5rem, 3vw, 2.8rem); }
+.preview-fr .home .artist-intro img { justify-self: center; }
+.preview-fr .event-list a { padding-block: clamp(.85rem, 1.6vw, 1.2rem); }
+.preview-fr .event-list time { font-variant-numeric: tabular-nums; }
+.preview-fr .event-name span { display: block; line-height: 1.45; }
+.preview-fr .music-album {
+  --ink: var(--white);
+  --muted: #decdb9;
+  --accent: var(--gold);
+  --line: #80705d;
+  --button-fill: var(--gold);
+  --button-text: var(--night);
+  --button-hover: var(--white);
+}
+.preview-fr .contact-form :is(input, select, textarea):focus-visible {
+  outline-color: var(--accent);
+  outline-offset: 3px;
+}
+.preview-fr .site-footer { padding-block-start: var(--band-space); }
+
+@media (min-width: 801px) {
+  .preview-fr .hero { min-height: clamp(31rem, 74svh, 44rem); }
+  .preview-fr .hero-image::after {
+    background: linear-gradient(90deg, #000b 0%, #0008 33%, #0002 58%, transparent 76%);
+  }
+}
+@media (801px <= width <= 1180px) {
+  .preview-fr .header-inner { gap: .5rem .85rem; }
+  .preview-fr .site-header nav { gap: 0 .8rem; }
+  .preview-fr .site-header nav a { letter-spacing: .075em; }
+}
+@media (max-width: 800px) {
+  .preview-fr .hero-inner { gap: 1.1rem; padding-block-end: 1.85rem; }
+  .preview-fr .hero-portrait { aspect-ratio: 1.55; object-position: right 28%; }
+  .preview-fr .page-photo img { aspect-ratio: 1.6; }
+  .preview-fr .artist-intro img { justify-self: start; }
+  .preview-fr .photo-band--guitare-cascade img,
+  .preview-fr .service-residency-photo img { object-position: 31% 42%; }
+  .preview-fr .single-cover { width: min(65vw, 15rem); justify-self: start; }
+  .preview-fr .contact-section { gap: 1.1rem; }
+  .preview-fr .footer-bottom { margin-top: 1.35rem; }
+}
+@media (max-width: 510px) {
+  .preview-fr .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .preview-fr .photo-gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
+}

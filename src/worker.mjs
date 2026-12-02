@@ -555,7 +555,7 @@ function cookiesPage() {
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired }) {
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, preview }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title, { isEnglish, archived })
   const [pageTitle, description, photo, alt] = meta
   const [french, english] = event ? eventPaths(event) : [path, englishPath(path)]
@@ -568,6 +568,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   const image = shareImage(origin, photo)
 
   const nav = navigation.map(([href, label]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')
+  const bodyClasses = [path === '/' && 'home-page', preview && !isEnglish && 'preview-fr'].filter(Boolean).join(' ')
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(pageTitle)}</title>
   <meta name="description" content="${escape(description)}">
@@ -587,7 +588,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   ${tagManagerEnabled ? '<script src="/cookie-consent.js" defer></script>' : ''}
   <link rel="preload" href="/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body${path === '/' ? ' class="home-page"' : ''}>
+  <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body${bodyClasses ? ` class="${bodyClasses}"` : ''}>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-header">
   ${promotion ? `<aside class="retreat-banner" aria-label="Prochaine retraite"><a href="${event?.id === promotion.id ? '#inscription' : eventPath(promotion)}"><span>Voice Temple Retreat</span><span>${escape(dateLabel(promotion))} · Luberon</span><strong>${event?.id === promotion.id ? 'S’inscrire' : 'Découvrir'} <span aria-hidden="true">→</span></strong></a></aside>` : ''}
@@ -741,7 +742,7 @@ export default {
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired })
+    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, preview })
     const localizedRoutes = html && isEnglish ? new Map([...list, ...upcoming, ...(event ? [event] : [])].map(eventPaths)) : null
     return new Response(localizedRoutes ? englishDocument(html, localizedRoutes) : html, { status, headers: headings })
   }
