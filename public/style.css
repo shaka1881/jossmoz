@@ -689,3 +689,66 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .music-page-fr .album-notes { order: 1; margin-block-start: 0; }
   .music-page-fr .music-tracks { order: 2; margin-block-start: 0; }
 }
+
+.service-page-fr > :is(.page-heading, section) {
+  padding-block: clamp(2.15rem, 5vw, 4.65rem);
+}
+.service-page-fr .page-heading .lede {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.85rem);
+  line-height: 1.15;
+}
+.service-page-fr .page-photo img {
+  max-height: 29rem;
+}
+.service-page-fr :is(.service-chapter, .service-reference) {
+  gap: clamp(1.15rem, 5vw, 5rem);
+}
+.service-page-fr :is(.service-chapter, .service-invitation) p:not(.format-intention) {
+  max-width: 58ch;
+}
+.studio-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.75rem, 5vw, 5rem);
+  list-style: none;
+  padding: 0;
+  margin: clamp(1.5rem, 4vw, 3.5rem) 0 0;
+}
+.studio-steps li,
+.coaching-topics article {
+  border-top: 1px solid var(--line);
+  padding-block-start: 1.15rem;
+}
+.studio-steps h3,
+.coaching-topics h3 {
+  font-size: clamp(1.75rem, 3.35vw, 3.25rem);
+}
+.service-album {
+  width: min(100%, 19rem);
+  justify-self: center;
+}
+.coaching-topics {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+.coaching-topics article {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.15rem, 5vw, 5rem);
+}
+.coaching-topics article img {
+  width: 100%;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+}
+@media (min-width: 801px) {
+  .coaching-topics article:nth-child(even) img { grid-area: 1 / 1; }
+  .coaching-topics article:nth-child(even) > div { grid-area: 1 / 2; }
+}
+@media (max-width: 800px) {
+  .studio-steps, .coaching-topics article { grid-template-columns: minmax(0, 1fr); }
+  .service-album { width: min(64vw, 13rem); justify-self: start; }
+}

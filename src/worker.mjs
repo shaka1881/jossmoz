@@ -64,9 +64,9 @@ function upcomingRetreat(list, fallback = button(retreat, 'Découvrir les retrai
   return event ? `<p class="highlight-date"><time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event))}</time> · ${escape(event.city)}</p>${button(eventPath(event), 'Voir cette retraite')}` : fallback
 }
 
-function heading(title, text, image) {
+function heading(title, text, image, eyebrow) {
   return `<header class="page-heading${image ? ' page-heading-photo' : ''}" data-enter>
-    <div><h1${title === 'Accompagnements' ? ' class="long-title"' : ''}>${title}</h1><p class="lede">${text}</p></div>
+    <div>${eyebrow ? `<p class="format-intention">${escape(eyebrow)}</p>` : ''}<h1${title === 'Accompagnements' ? ' class="long-title"' : ''}>${title}</h1><p class="lede">${text}</p></div>
     ${image ? `<figure class="page-photo">${photo(image, { priority: true })}</figure>` : ''}
   </header>`
 }
@@ -390,6 +390,91 @@ function retreatFaq() {
   ).join('')}</section>`
 }
 
+function serviceChapter(label, title, paragraphs, extra = '') {
+  return `<section class="content-row service-chapter">
+    <div><p class="format-intention">${escape(label)}</p><h2>${escape(title)}</h2></div>
+    <div>${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}${extra}</div>
+  </section>`
+}
+
+const creationSteps = [
+  ['01 · Imaginer', 'Direction artistique', 'Écouter tes idées, trouver ta couleur musicale et définir ensemble la direction du projet.'],
+  ['02 · Construire', 'Composition & arrangements', 'Donner corps à tes morceaux, explorer les instruments, les harmonies et les textures.', 'arrangements', 'Parler de ma composition'],
+  ['03 · Donner vie', 'Enregistrement & production', 'Capturer les voix, les instruments, les nuances et l’émotion de ta musique.', 'production', 'Parler d’un enregistrement'],
+  ['04 · Finaliser', 'Mixage & mastering', 'Travailler l’équilibre, la profondeur et la cohérence sonore de ton projet.']
+]
+
+function studioPageFr() {
+  return heading('Voice Temple Studio', 'Et si on donnait vie à ta musique ?', 'harmonium-scene', 'Création · Enregistrement · Résidence') +
+    serviceChapter('01 — L’intention', 'De l’idée à la matière sonore.', [
+      'Une mélodie qui t’accompagne, un chant que tu aimerais partager, des compositions encore inachevées ou un album que tu rêves de créer…',
+      'Ce qui me passionne dans la création musicale, c’est ce passage de l’intangible à la matière. Partir d’une émotion, d’une intention, d’une mélodie, et lui donner une forme sonore qui puisse être partagée.',
+      'C’est dans cet esprit que je développe Voice Temple Studio.'
+    ]) +
+    `<section class="section"><p class="format-intention">02 — L’offre</p><h2>Le chemin de ta musique</h2>
+      <ol class="studio-steps">${creationSteps.map(([stage, title, copy, project, label]) => `<li>
+        <p class="format-intention">${escape(stage)}</p><h3>${escape(title)}</h3><p>${escape(copy)}</p>
+        ${project ? button('/studio?projet=' + project + '#contact-form', label, true) : ''}
+      </li>`).join('')}</ol>
+    </section>` +
+    serviceChapter('03 — Le lieu', 'Prendre le temps de créer.', [
+      'À La Basthus, au cœur des Hautes-Alpes, je souhaite offrir un cadre propice à la création, loin de l’agitation du quotidien.',
+      'Une journée ou plusieurs jours en résidence pour composer, expérimenter, enregistrer et laisser émerger ta musique.'
+    ]) +
+    serviceChapter('04 — Mon approche', 'D’artiste à artiste.', [
+      'Mon approche mêle sensibilité artistique, pratique instrumentale et ingénierie du son.',
+      'J’aime t’aider à révéler ta propre couleur. On peut explorer les sonorités organiques, les voix, les instruments acoustiques, les textures et les espaces sonores qui donnent à ton projet son caractère.'
+    ]) +
+    `<section class="content-row service-reference"><div><p class="format-intention">05 — Découvrir mon univers sonore</p><h2>The Sound of Yoga</h2>
+      <p>Une invitation à découvrir mon travail de composition et de production musicale.</p>${button('/musique#album', 'Découvrir mes créations', true)}</div>
+      ${photo(album.image, { className: 'service-album', sizes: '(max-width: 800px) 65vw, 24vw' })}
+    </section>` +
+    `<section class="section service-invitation"><h2>Parlons de ta musique.</h2><p>Que ton projet soit déjà bien avancé ou encore à l’état d’idée, je serais heureux d’en échanger avec toi.</p>
+      ${button('#contact-form', 'Parler de mon projet')}</section>`
+}
+
+const coachingTopics = [
+  ['01 · Ressentir', 'Voix & expression', 'cercle-chant-collectif', [
+    'Explorer ta voix, apprivoiser ton souffle, développer ta confiance, oser chanter et improviser.',
+    'Trouver davantage de liberté dans ton expression vocale, au-delà de la seule recherche de performance.'
+  ]],
+  ['02 · Créer', 'Instruments & création musicale', 'guitare-cascade', [
+    'Apprendre à t’accompagner au chant, explorer l’harmonium, la guitare ou d’autres instruments.',
+    'Composer tes propres chants, développer des arrangements, improviser et enrichir ton langage musical.'
+  ]],
+  ['03 · Comprendre', 'Son & production musicale', 'appel-du-divin', [
+    'Apprendre à enregistrer tes créations, comprendre les microphones, les logiciels et les bases du mixage.',
+    'Construire un home studio adapté à tes besoins et devenir autonome dans ta production musicale.'
+  ]],
+  ['04 · Devenir autonome', 'Technique & live', 'instruments', [
+    'Comprendre et choisir ton matériel, sonoriser ta voix et tes instruments, construire ton setup live.',
+    'Gagner en autonomie pour animer tes propres cercles de chants, voyages sonores ou concerts.'
+  ]]
+]
+
+function coachingPageFr() {
+  return heading('Accompagnements', 'Explorer, créer et trouver ta propre liberté musicale.', 'portrait-guitare', 'Rencontres individuelles · Sur mesure') +
+    serviceChapter('01 — Ma démarche', 'Partir de là où tu en es.', [
+      'La musique a été pour moi un immense terrain d’exploration, d’apprentissage et de rencontres. J’ai appris en expérimentant, en écoutant, en jouant avec d’autres et en suivant ma curiosité.',
+      'Aujourd’hui, j’ai envie de transmettre ce que j’ai découvert au fil de ce chemin.',
+      'Que tu sois au début de ton exploration musicale ou que tu souhaites approfondir une pratique existante, je te propose un accompagnement individuel construit autour de tes envies et de tes besoins.'
+    ]) +
+    `<section class="section"><p class="format-intention">02 — Les univers</p><h2>Qu’aimerais-tu explorer ?</h2>
+      <div class="coaching-topics">${coachingTopics.map(([label, title, image, copy]) => `<article>
+        <div><p class="format-intention">${escape(label)}</p><h3>${escape(title)}</h3>
+        ${copy.map(text => `<p>${escape(text)}</p>`).join('')}</div>
+        ${photo(image)}
+      </article>`).join('')}</div>
+    </section>` +
+    serviceChapter('03 — Les rencontres', 'À ton rythme, selon tes besoins.', [
+      'Une rencontre ponctuelle pour répondre à une question précise, ou plusieurs séances pour approfondir une pratique.',
+      'En présentiel à La Basthus ou à distance, lorsque le sujet s’y prête.'
+    ]) +
+    `<section class="section service-invitation"><h2>Qu’aimerais-tu développer ?</h2>
+      <p>Raconte-moi où tu en es, ce qui t’anime et ce que tu aimerais explorer ensemble.</p>
+      ${button('#contact-form', 'Échanger sur mon accompagnement')}</section>`
+}
+
 function services(title, intro, items, image, lead = '') {
   return heading(title, intro.subtitle, image) + lead + intro.sections.map(section => editorialSection(section)).join('') +
     items.map(([name, text, project]) => `<section class="content-row"><h2>${name}</h2><div><p>${text}</p>
@@ -494,7 +579,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   <header class="site-header">
   ${promotion ? `<aside class="retreat-banner" aria-label="Prochaine retraite"><a href="${event?.id === promotion.id ? '#inscription' : eventPath(promotion)}"><span>Voice Temple Retreat</span><span>${escape(dateLabel(promotion))} · Luberon</span><strong>${event?.id === promotion.id ? 'S’inscrire' : 'Découvrir'} <span aria-hidden="true">→</span></strong></a></aside>` : ''}
   <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav>${switcher}</div></header>
-  <main tabindex="-1" class="${path === '/' ? 'home' : `wrap inner-page${path === '/musique' && !isEnglish ? ' music-page-fr' : ''}`}" id="contenu">${body}</main>
+  <main tabindex="-1" class="${path === '/' ? 'home' : `wrap inner-page${!isEnglish && path === '/musique' ? ' music-page-fr' : !isEnglish && ['/studio', '/accompagnements'].includes(path) ? ' service-page-fr' : ''}`}" id="contenu">${body}</main>
   ${status === 200 ? newsletterSection() : ''}
   ${siteFooter(tagManagerEnabled)}
   ${tagManagerEnabled ? cookieBanner : ''}
@@ -579,24 +664,24 @@ export default {
       }
       case '/studio':
         title = 'Voice Temple Studio'
-        body = services(title, identity.studio, [
+        body = (isEnglish ? services(title, identity.studio, [
           ['Imaginer', 'Écouter tes maquettes et trouver le fil du projet. C’est le temps de la direction artistique et de la préproduction.'],
           ['Créer', 'Travailler la composition, les arrangements et l’instrumentation pour donner au morceau sa forme et ses textures.', 'arrangements'],
           ['Enregistrer', 'Préparer les prises de voix et d’instruments, du premier essai à l’enregistrement, puis travailler la production du morceau.', 'production'],
           ['Finaliser', 'Éditer les prises, trouver l’équilibre et la profondeur au mixage, puis préparer les fichiers pour la diffusion au mastering.'],
           ['Résidences créatives à La Basthus', 'Dans les Hautes-Alpes, prendre plusieurs jours pour avancer sur un single, un EP ou un album. Parlons ensemble du format qui correspond à ton projet.']
-        ], 'harmonium-scene', `<div class="editorial-bridge"><p class="editorial-lead">Une mélodie, un chant à enregistrer, une composition inachevée ? Un single, un EP ou un album en tête ?</p>${button('#contact-form', 'Parlons de ton projet')}</div>`) + contactForm(
+        ], 'harmonium-scene', `<div class="editorial-bridge"><p class="editorial-lead">Une mélodie, un chant à enregistrer, une composition inachevée ? Un single, un EP ou un album en tête ?</p>${button('#contact-form', 'Parlons de ton projet')}</div>`) : studioPageFr()) + contactForm(
           ['production', 'arrangements'].includes(url.searchParams.get('projet')) ? url.searchParams.get('projet') : 'studio', path, siteKey
         ) + button('/accompagnements', 'Découvrir les accompagnements', true)
         break
       case '/accompagnements':
         title = 'Accompagnements'
-        body = services(title, identity.coaching, [
+        body = (isEnglish ? services(title, identity.coaching, [
           ['Voix et expression', 'Tu aimerais chanter avec plus d’aisance ou oser faire entendre ta voix ? On travaille le souffle, l’écoute et les appuis qui te conviennent.'],
           ['Instruments et création', 'Tu as quelques accords ou une idée de morceau ? On peut partir de là pour improviser, construire une composition ou travailler un arrangement.'],
           ['Son et production', 'Tu veux t’enregistrer chez toi ? Apprends à choisir ton micro, ton interface et ton logiciel, puis à préparer une prise que tu peux refaire seul.'],
           ['Technique et live', 'Tu prépares une première scène ou un nouveau set ? On organise ton matériel et on répète les gestes dont tu auras besoin en public.']
-        ], 'instruments', `<div class="editorial-bridge"><p class="editorial-lead">Au studio, on donne forme à ton projet. En accompagnement, tu développes les compétences pour avancer à ton rythme et gagner en autonomie.</p>${button('#contact-form', 'Parle-moi de ton besoin', true)}</div>`) + contactForm('coaching', path, siteKey) + button('/studio', 'Découvrir le studio', true)
+        ], 'instruments', `<div class="editorial-bridge"><p class="editorial-lead">Au studio, on donne forme à ton projet. En accompagnement, tu développes les compétences pour avancer à ton rythme et gagner en autonomie.</p>${button('#contact-form', 'Parle-moi de ton besoin', true)}</div>`) : coachingPageFr()) + contactForm('coaching', path, siteKey) + button('/studio', 'Découvrir le studio', true)
         break
       case '/musique': title = 'Musique'; body = musicPage(isEnglish) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos':
