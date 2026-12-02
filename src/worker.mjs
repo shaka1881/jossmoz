@@ -455,8 +455,7 @@ const coachingTopics = [
     'Configuration et utilisation d’un home studio'
   ]],
   ['04 · Devenir autonome', 'Technique & live', 'instruments', [
-    'Apprendre à maîtriser les outils techniques pour qu’ils deviennent des alliés de l’expression artistique plutôt que des obstacles.',
-    'Un accompagnement particulièrement adapté aux musiciens, facilitateurs de cercles de chants, professeurs de yoga et praticiens du son.'
+    'Apprendre à maîtriser les outils techniques pour qu’ils deviennent des alliés de l’expression artistique plutôt que des obstacles.'
   ], [
     'Choix du matériel adapté à ses besoins', 'Sonorisation de la voix et des instruments',
     'Utilisation des consoles de mixage et des effets',
@@ -482,7 +481,8 @@ function coachingPageFr() {
       </article>`).join('')}</div>
     </section>` +
     serviceChapter('03 — Les rencontres', 'À ton rythme, selon tes besoins.', [
-      'Que tu sois au début de ton exploration musicale ou que tu souhaites approfondir une pratique existante, chaque accompagnement se construit autour de tes besoins.',
+      "Ces accompagnements s'adressent à toute personne souhaitant explorer ou approfondir sa pratique musicale, quel que soit son niveau.",
+      "Ils s'adressent également aux musiciens, facilitateurs de cercles de chants, enseignants de yoga et praticiens du son qui souhaitent enrichir leur univers musical, développer de nouvelles compétences et gagner en autonomie.",
       'Les différentes dimensions peuvent naturellement se rencontrer : la voix, les instruments, la création et la technique.',
       'Les rencontres peuvent être ponctuelles ou s’inscrire dans un accompagnement plus régulier, en présentiel à La Basthus ou à distance selon la nature du travail.'
     ])
