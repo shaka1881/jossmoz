@@ -264,19 +264,10 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 
 :is(
   .home-dark,
-  .event-detail > :is(.event-overview, .related-events),
-  .home + .newsletter
-),
-:where(body:not(.fr-finition)) :is(
   .inner-page > section:nth-of-type(odd),
+  .event-detail > :is(.event-overview, .related-events),
+  .home + .newsletter,
   .inner-page:has(> section:nth-last-of-type(1):nth-of-type(even)) + .newsletter
-),
-.fr-finition :is(
-  .inner-page > .page-heading:not(.back-link + .page-heading),
-  .inner-page > .editorial-statement,
-  .inner-page > .retreat-feedback,
-  .inner-page > .single-feature,
-  .inner-page > .music-album
 ) {
   --ink: var(--white);
   --muted: #decdb9;
@@ -870,52 +861,4 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 
 @media (max-width: 600px) {
   .voice-hero > img { object-position: 34% center; }
-}
-
-/* French preview: dark editorial moments between coherent reading surfaces. */
-.fr-finition .inner-page > .page-heading + .editorial-dates {
-  margin-bottom: 0;
-  padding-block: .7rem;
-}
-.fr-finition .inner-page > .page-heading + .editorial-dates + section {
-  padding-block-start: clamp(1.35rem, 3vw, 2.5rem);
-}
-.fr-finition .voice-hero + .editorial-statement {
-  padding-block-start: clamp(1.15rem, 2.5vw, 2.25rem);
-}
-.fr-finition .editorial-statement h2 { text-wrap: balance; }
-.fr-finition .voice-intention {
-  padding-block: var(--band-space);
-}
-.fr-finition .voice-intention .editorial-lead { max-width: 32ch; }
-.fr-finition .voice-intention p + p { max-width: 65ch; }
-.fr-finition .inner-page > .retreat-feedback + .contact-section {
-  border-top: 1px solid var(--line);
-}
-.fr-finition :is(.button.secondary, .text-link) {
-  justify-content: flex-start;
-  text-align: start;
-  text-underline-offset: .3em;
-}
-.fr-finition .agenda-retreat {
-  background: var(--night);
-  color: var(--white);
-  --muted: #decdb9;
-  --accent: var(--gold);
-}
-.fr-finition .agenda-retreat > a { padding-inline: clamp(.85rem, 2vw, 1.65rem); }
-.fr-finition .agenda-retreat .event-name strong {
-  font: 400 clamp(1.45rem, 2.55vw, 2.1rem)/1.1 var(--serif);
-}
-.fr-finition .agenda-retreat .event-action { color: var(--gold); }
-.fr-finition .agenda-retreat a:focus-visible { outline-offset: -4px; }
-
-@media (max-width: 700px) {
-  .fr-finition .inner-page > .page-heading-photo .page-photo {
-    width: 100cqw;
-    margin-inline: calc((100% - 100cqw) / 2);
-  }
-  .fr-finition .inner-page > .page-heading-photo {
-    padding-block-end: 0;
-  }
 }
