@@ -46,9 +46,9 @@ function dateLabel(event) {
   return `Du ${format(start, options)} au ${format(end, full)}`
 }
 
-function eventRows(events, withPhotos = false) {
+function eventRows(events, withPhotos = false, highlightRetreat = false) {
   if (!events.length) return '<p>Aucune prochaine date pour cette sélection.</p>'
-  return `<ul class="event-list">${events.map(event => `<li><a href="${eventPath(event)}"${withPhotos && event.size ? ' class="event-row-visual"' : ''}>
+  return `<ul class="event-list">${events.map(event => `<li${highlightRetreat && event.type === 'Retraite' ? ' class="agenda-retreat"' : ''}><a href="${eventPath(event)}"${withPhotos && event.size ? ' class="event-row-visual"' : ''}>
     ${withPhotos && event.size ? `<img src="/images/evenements/${event.id}-320.webp" alt="" width="${event.size[0]}" height="${event.size[1]}" loading="lazy">` : ''}
     <time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event))}</time>
     <div class="event-name"><strong>${escape(event.title)}</strong><span>${escape([event.type, event.city, event.venue].filter(Boolean).join(' · '))}</span></div>
@@ -265,7 +265,8 @@ function experienceInvitations(kind) {
     </div></section>`
 }
 
-function voicePage(list) {
+function voicePage(list, frenchFinish) {
+  const [intention, ...sections] = identity.voice.sections
   return `<header class="voice-hero">
     ${photo('cercle-panoramique', { sizes: '100vw', priority: true })}
     <div class="wrap voice-hero-copy"><h1>Voice Temple</h1><p class="lede">${escape(identity.voice.subtitle)}</p></div>
@@ -278,9 +279,9 @@ function voicePage(list) {
     experienceInvitations('voice')
 }
 
-function retreatPage(list) {
+function retreatPage(list, frenchFinish) {
   const [intro, space, practice] = identity.retreat.sections
-  return heading('Voice Temple Retreats', identity.retreat.subtitle, 'retraite') +
+  return heading('Voice Temple Retreats', identity.retreat.subtitle, frenchFinish ? 'retraite-ecoute-collective' : 'retraite') +
     `<section class="content-row retreat-feature" id="dates-retraite"><h2>La prochaine retraite</h2><div>${upcomingRetreat(list, '<p>La prochaine date sera annoncée dans l’agenda.</p>')}</div></section>
     <section class="editorial-statement"><h2>${escape(practice[0])}</h2></section>
     ${editorialSection(intro)}
@@ -302,7 +303,7 @@ function formatPage(format, list) {
     ${button(agendaFor(format.type), 'Consulter l’agenda', true)}${button(voice, 'Explorer Voice Temple', true)}</div></section>${retreatInvitation(list)}` + experienceInvitations(circle ? 'circle' : 'sound')
 }
 
-function agendaPage(url, list, live) {
+function agendaPage(url, list, live, frenchFinish) {
   const cities = [...new Set(list.map(event => event.city).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'))
   const types = [...new Set([...formats.map(format => format.type), ...list.map(event => event.type)])]
   const city = cities.includes(url.searchParams.get('ville')) ? url.searchParams.get('ville') : ''
@@ -315,7 +316,7 @@ function agendaPage(url, list, live) {
     <label>Ville<select name="ville"><option value="">Toutes les villes</option>${options(cities, city)}</select></label>
     <label>Format<select name="format"><option value="">Tous les formats</option>${options(types, type)}</select></label>
     <button class="button" type="submit">Filtrer</button>${city || type ? '<a href="/agenda">Réinitialiser</a>' : ''}</form>
-    ${eventRows(filtered, true)}
+    ${eventRows(filtered, true, frenchFinish)}
     ${live ? '' : '<p class="notice">La synchronisation est indisponible. Retrouve les dernières mises à jour sur Bandsintown.</p>'}
     <p class="section-link"><a href="${artistUrl}">Voir le profil Bandsintown</a> · <a href="/agenda/archives">Rencontres passées</a></p></section>`
 }
@@ -544,7 +545,7 @@ function cookiesPage() {
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired }) {
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, frenchFinish }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title, { isEnglish, archived })
   const [pageTitle, description, photo, alt] = meta
   const [french, english] = event ? eventPaths(event) : [path, englishPath(path)]
@@ -557,7 +558,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   const image = shareImage(origin, photo)
 
   const nav = navigation.map(([href, label]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')
-  const bodyClass = path === '/' ? 'site-refined home-page' : 'site-refined'
+  const bodyClass = 'site-refined' + (path === '/' ? ' home-page' : '') + (frenchFinish ? ' fr-finition' : '')
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(pageTitle)}</title>
   <meta name="description" content="${escape(description)}">
@@ -601,6 +602,7 @@ export default {
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...transport, Allow: 'GET, HEAD' } })
     const productionHost = ['jossmoz.com', 'www.jossmoz.com'].includes(url.hostname)
     const preview = env.PREVIEW === 'true' || !productionHost
+    const frenchFinish = preview && !isEnglish
     const tagManagerEnabled = !preview && env.ENABLE_GTM === 'true'
     const origin = preview ? url.origin : site
     const head = request.method === 'HEAD'
@@ -650,14 +652,14 @@ export default {
       case '/': body = home(list); break
       case '/agenda':
         title = 'Agenda'
-        body = agendaPage(url, list, live) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
+        body = agendaPage(url, list, live, frenchFinish) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
         break
       case '/agenda/archives':
         title = 'Rencontres passées'
         body = heading(title, 'Les lieux où nous nous sommes retrouvés pour chanter et écouter ensemble.') + eventRows([...list].reverse()) + button('/agenda', 'Voir les prochaines dates', true)
         break
-      case voice: title = 'Voice Temple'; body = voicePage(list); break
-      case retreat: title = 'Voice Temple Retreats'; body = retreatPage(list) + contactForm('retreat', path, siteKey); break
+      case voice: title = 'Voice Temple'; body = voicePage(list, frenchFinish); break
+      case retreat: title = 'Voice Temple Retreats'; body = retreatPage(list, frenchFinish) + contactForm('retreat', path, siteKey); break
       case formats[1].href:
       case formats[2].href: {
         const format = formats.find(item => item.href === path)
@@ -720,7 +722,7 @@ export default {
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired })
+    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, frenchFinish })
     const localizedRoutes = html && isEnglish ? new Map([...list, ...upcoming, ...(event ? [event] : [])].map(eventPaths)) : null
     return new Response(localizedRoutes ? englishDocument(html, localizedRoutes) : html, { status, headers: headings })
   }
