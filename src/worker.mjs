@@ -184,7 +184,7 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list, isEnglish) {
+function home(list) {
   const feature = featuredAnnouncement
     ? `<h2>${escape(featuredAnnouncement.title)}</h2><p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
     : `<h2>Voice Temple Retreat</h2><p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence. Prendre le temps de s’écouter, de faire de la place et de goûter ensemble à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
@@ -202,7 +202,7 @@ function home(list, isEnglish) {
       </picture></figure>
     </div>
     </section>
-    ${isEnglish ? artistIntro : retreatFeature}
+    ${retreatFeature}
     <section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>
     ${souffleFeature(true)}
@@ -214,17 +214,15 @@ function home(list, isEnglish) {
     </div>
     <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
-    ${isEnglish ? '' : homeTestimonials()}
+    ${homeTestimonials()}
     ${photoBand('cercle-panoramique')}
-    ${isEnglish ? retreatFeature : ''}
     <div class="wrap home-band home-dark">${gallery()}</div>
     <div class="home-band"><div class="wrap">
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     </div></div>
     <div class="wrap home-band home-dark">${welcomeSection()}</div>
-    ${isEnglish ? '' : artistIntro}
-    ${isEnglish ? homeTestimonials() : ''}`
+    ${artistIntro}`
 }
 
 function homeTestimonials() {
@@ -405,7 +403,7 @@ const creationSteps = [
   ['04 · Finaliser', 'Mixage & mastering', 'Travailler l’équilibre, la profondeur, l’espace et la cohérence sonore pour donner à chaque morceau sa forme finale et le préparer à rencontrer ses auditeurs.']
 ]
 
-function studioPageFr() {
+function studioPage() {
   return heading('Voice Temple Studio', 'Et si on donnait vie à ta musique ?', 'harmonium-scene', 'Création · Enregistrement · Résidence') +
     serviceChapter('01 — L’intention', 'De l’idée à la matière sonore.', [
       'Ce qui me passionne dans la création musicale, c’est ce passage de l’invisible au tangible. Donner une forme sonore à une émotion, une intention, une mélodie.',
@@ -464,7 +462,7 @@ const coachingTopics = [
   ]]
 ]
 
-function coachingPageFr() {
+function coachingPage() {
   return heading('Accompagnements', 'Explorer, créer et trouver sa liberté musicale.', 'portrait-guitare', 'Rencontres individuelles · Sur mesure', 'Des accompagnements individuels pour explorer la voix, les instruments, la création musicale et les outils du son, à partir de tes envies et de là où tu en es.') +
     serviceChapter('01 — Ma démarche', 'Partir de là où tu en es.', [
       'J’ai beaucoup appris en expérimentant, en écoutant, en jouant avec d’autres musiciens et en explorant les multiples dimensions de la musique et du son.',
@@ -488,12 +486,6 @@ function coachingPageFr() {
     ])
 }
 
-function services(title, intro, items, image, lead = '') {
-  return heading(title, intro.subtitle, image) + lead + intro.sections.map(section => editorialSection(section)).join('') +
-    items.map(([name, text, project]) => `<section class="content-row"><h2>${name}</h2><div><p>${text}</p>
-      ${project ? button('/studio?projet=' + project + '#contact-form', project === 'production' ? 'Parler d’un enregistrement' : 'Parler de ma composition', true) : ''}</div></section>`).join('')
-}
-
 function privacyPage() {
   return heading('Politique de confidentialité', 'Les informations saisies dans les formulaires servent à traiter ta demande et à te répondre.') +
     `<section class="content-row"><h2>Formulaires de contact</h2><div>
@@ -503,20 +495,14 @@ function privacyPage() {
     <section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function musicPage(isEnglish) {
+function musicPage() {
   const [influences, voice] = identity.music.sections
   const artwork = `<div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>`
   const notes = `<div class="album-notes"><p>${album.description}</p>
     <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p></div>`
   const tracks = `<div id="morceaux" class="music-tracks"><h3>Les morceaux de l’album</h3><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol></div>`
   const player = releasePlayer(album)
-  const albumLayout = isEnglish
-    ? `<div class="feature music-feature music-lead album-listening">
-    ${artwork}
-    ${player}
-    ${notes}</div>
-    ${tracks}`
-    : `<div class="music-album-grid"><div>${artwork}${notes}</div><div>${player}${tracks}</div></div>`
+  const albumLayout = `<div class="music-album-grid"><div>${artwork}${notes}</div><div>${player}${tracks}</div></div>`
   return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade') +
     souffleFeature() +
     `<section class="content-row music-approach"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2>${photo('portrait-guitare', { sizes: '(max-width: 800px) 85vw, 35vw' })}</div>
@@ -555,7 +541,7 @@ function cookiesPage() {
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, preview }) {
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title, { isEnglish, archived })
   const [pageTitle, description, photo, alt] = meta
   const [french, english] = event ? eventPaths(event) : [path, englishPath(path)]
@@ -568,7 +554,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   const image = shareImage(origin, photo)
 
   const nav = navigation.map(([href, label]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')
-  const bodyClasses = [path === '/' && 'home-page', preview && !isEnglish && 'preview-fr'].filter(Boolean).join(' ')
+  const bodyClass = path === '/' ? 'site-refined home-page' : 'site-refined'
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(pageTitle)}</title>
   <meta name="description" content="${escape(description)}">
@@ -588,12 +574,12 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   ${tagManagerEnabled ? '<script src="/cookie-consent.js" defer></script>' : ''}
   <link rel="preload" href="/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body${bodyClasses ? ` class="${bodyClasses}"` : ''}>
+  <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body class="${bodyClass}">
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-header">
   ${promotion ? `<aside class="retreat-banner" aria-label="Prochaine retraite"><a href="${event?.id === promotion.id ? '#inscription' : eventPath(promotion)}"><span>Voice Temple Retreat</span><span>${escape(dateLabel(promotion))} · Luberon</span><strong>${event?.id === promotion.id ? 'S’inscrire' : 'Découvrir'} <span aria-hidden="true">→</span></strong></a></aside>` : ''}
   <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav>${switcher}</div></header>
-  <main tabindex="-1" class="${path === '/' ? 'home' : `wrap inner-page${!isEnglish && path === '/musique' ? ' music-page-fr' : !isEnglish && ['/studio', '/accompagnements'].includes(path) ? ' service-page-fr' : ''}`}" id="contenu">${body}</main>
+  <main tabindex="-1" class="${path === '/' ? 'home' : `wrap inner-page${path === '/musique' ? ' music-page' : ['/studio', '/accompagnements'].includes(path) ? ' service-page' : ''}`}" id="contenu">${body}</main>
   ${status === 200 ? newsletterSection() : ''}
   ${siteFooter(tagManagerEnabled)}
   ${tagManagerEnabled ? cookieBanner : ''}
@@ -658,7 +644,7 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list, isEnglish); break
+      case '/': body = home(list); break
       case '/agenda':
         title = 'Agenda'
         body = agendaPage(url, list, live) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
@@ -678,30 +664,19 @@ export default {
       }
       case '/studio':
         title = 'Voice Temple Studio'
-        body = (isEnglish ? services(title, identity.studio, [
-          ['Imaginer', 'Écouter tes maquettes et trouver le fil du projet. C’est le temps de la direction artistique et de la préproduction.'],
-          ['Créer', 'Travailler la composition, les arrangements et l’instrumentation pour donner au morceau sa forme et ses textures.', 'arrangements'],
-          ['Enregistrer', 'Préparer les prises de voix et d’instruments, du premier essai à l’enregistrement, puis travailler la production du morceau.', 'production'],
-          ['Finaliser', 'Éditer les prises, trouver l’équilibre et la profondeur au mixage, puis préparer les fichiers pour la diffusion au mastering.'],
-          ['Résidences créatives à La Basthus', 'Dans les Hautes-Alpes, prendre plusieurs jours pour avancer sur un single, un EP ou un album. Parlons ensemble du format qui correspond à ton projet.']
-        ], 'harmonium-scene', `<div class="editorial-bridge"><p class="editorial-lead">Une mélodie, un chant à enregistrer, une composition inachevée ? Un single, un EP ou un album en tête ?</p>${button('#contact-form', 'Parlons de ton projet')}</div>`) : studioPageFr()) + contactForm(
+        body = studioPage() + contactForm(
           ['production', 'arrangements'].includes(url.searchParams.get('projet')) ? url.searchParams.get('projet') : 'studio', path, siteKey, undefined,
-          isEnglish ? undefined : ['Parlons de ta musique', 'Une mélodie, quelques mots, une composition déjà aboutie ou simplement une envie de créer ? Raconte-moi où tu en es et imaginons ensemble la suite.']
+          ['Parlons de ta musique', 'Une mélodie, quelques mots, une composition déjà aboutie ou simplement une envie de créer ? Raconte-moi où tu en es et imaginons ensemble la suite.']
         ) + button('/accompagnements', 'Découvrir les accompagnements', true)
         break
       case '/accompagnements':
         title = 'Accompagnements'
-        body = (isEnglish ? services(title, identity.coaching, [
-          ['Voix et expression', 'Tu aimerais chanter avec plus d’aisance ou oser faire entendre ta voix ? On travaille le souffle, l’écoute et les appuis qui te conviennent.'],
-          ['Instruments et création', 'Tu as quelques accords ou une idée de morceau ? On peut partir de là pour improviser, construire une composition ou travailler un arrangement.'],
-          ['Son et production', 'Tu veux t’enregistrer chez toi ? Apprends à choisir ton micro, ton interface et ton logiciel, puis à préparer une prise que tu peux refaire seul.'],
-          ['Technique et live', 'Tu prépares une première scène ou un nouveau set ? On organise ton matériel et on répète les gestes dont tu auras besoin en public.']
-        ], 'instruments', `<div class="editorial-bridge"><p class="editorial-lead">Au studio, on donne forme à ton projet. En accompagnement, tu développes les compétences pour avancer à ton rythme et gagner en autonomie.</p>${button('#contact-form', 'Parle-moi de ton besoin', true)}</div>`) : coachingPageFr()) + contactForm(
+        body = coachingPage() + contactForm(
           'coaching', path, siteKey, undefined,
-          isEnglish ? undefined : ['Qu’aimerais-tu explorer ?', 'Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.']
+          ['Qu’aimerais-tu explorer ?', 'Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.']
         ) + button('/studio', 'Découvrir le studio', true)
         break
-      case '/musique': title = 'Musique'; body = musicPage(isEnglish) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
+      case '/musique': title = 'Musique'; body = musicPage() + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos':
         title = 'À propos'
         body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil') +
@@ -742,7 +717,7 @@ export default {
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, preview })
+    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired })
     const localizedRoutes = html && isEnglish ? new Map([...list, ...upcoming, ...(event ? [event] : [])].map(eventPaths)) : null
     return new Response(localizedRoutes ? englishDocument(html, localizedRoutes) : html, { status, headers: headings })
   }
