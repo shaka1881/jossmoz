@@ -95,6 +95,7 @@ export const translations = {
   "Cercle de Chants": "Chanting Circle",
   "Un temple sans murs, dont le collectif dessine l’architecture.": "A temple without walls, shaped by the people who gather.",
   "Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.": "A travelling temple of the voice. It comes alive when we gather to sing, listen and feel sound together. You don’t need to know how to sing to join.",
+  "Portrait de JossMoz souriant, en lumière chaude": "Portrait of JossMoz smiling in warm light",
   "JossMoz joue du handpan lors d’une retraite Voice Temple": "JossMoz playing handpan at a Voice Temple retreat",
   "Participants réunis pour une retraite Voice Temple": "Participants gathered for a Voice Temple retreat",
   "S’immerger": "Immerse",

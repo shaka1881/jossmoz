@@ -432,7 +432,7 @@ function studioPage() {
 }
 
 const coachingTopics = [
-  ['01 · Ressentir', 'Voix & expression', 'cercle-chant-collectif', [
+  ['01 · Ressentir', 'Voix & expression', 'portrait-souriant', [
     'Explorer sa voix, développer son aisance vocale, apprivoiser le souffle, oser improviser et chanter avec davantage de liberté.',
     'Au-delà de la technique, développer une relation plus intime avec sa voix, apprendre à l’écouter et à lui faire confiance.'
   ], [
@@ -445,7 +445,7 @@ const coachingTopics = [
     'Harmonium et guitare pour accompagner le chant', 'Accords, harmonies et rythmes',
     'Composition de chants et de mantras', 'Improvisation et arrangements musicaux'
   ]],
-  ['03 · Comprendre', 'Son & production musicale', 'appel-du-divin', [
+  ['03 · Comprendre', 'Son & production musicale', 'handpan-retraite', [
     'Comprendre comment donner vie à ses idées musicales, apprendre à s’enregistrer et devenir progressivement autonome dans ses créations.'
   ], [
     'Découverte des outils de production musicale', 'Enregistrement de la voix et des instruments',

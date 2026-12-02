@@ -11,6 +11,7 @@ const photos = {
   'handpan-retraite': [1600, 1067, 'JossMoz joue du handpan lors d’une retraite Voice Temple'],
   'bougie-retraite': [1600, 1067, 'Une bougie au premier plan pendant une rencontre Voice Temple'],
   'harmonium-scene': [1600, 1067, 'JossMoz chante en jouant de l’harmonium'],
+  'portrait-souriant': [1600, 1067, 'Portrait de JossMoz souriant, en lumière chaude'],
   'portrait-soleil': [1600, 1066, 'Portrait de JossMoz au soleil couchant'],
   'retraite': [1600, 1066, 'Participants réunis pour une retraite Voice Temple'],
   'guitare': [866, 1300, 'JossMoz chante avec sa guitare'],
