@@ -266,7 +266,10 @@ function experienceInvitations(kind) {
 }
 
 function voicePage(list) {
-  return heading('Voice Temple', identity.voice.subtitle, 'retraite') +
+  return `<header class="voice-hero">
+    ${photo('cercle-panoramique', { sizes: '100vw', priority: true })}
+    <div class="wrap voice-hero-copy"><h1>Voice Temple</h1><p class="lede">${escape(identity.voice.subtitle)}</p></div>
+  </header>` +
     `<section class="editorial-statement"><h2>${templeStatement}</h2></section>` +
     identity.voice.sections.map(section => editorialSection(section)).join('') +
     formats.map(format => `<section class="content-row" id="${format.id}"><div><p class="format-intention">${format.intention}</p><h2>${format.title}</h2></div><div>${photo(format.image || 'retraite-rencontre', { className: 'format-detail-image' })}<p>${format.text}</p>${format.href === retreat ? upcomingRetreat(list, '') : ''} ${button(format.href, 'Découvrir le format', true)}</div></section>`).join('') +
