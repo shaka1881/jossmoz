@@ -64,9 +64,12 @@ function upcomingRetreat(list, fallback = button(retreat, 'Découvrir les retrai
   return event ? `<p class="highlight-date"><time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event))}</time> · ${escape(event.city)}</p>${button(eventPath(event), 'Voir cette retraite')}` : fallback
 }
 
-function heading(title, text, image, eyebrow, subtitle) {
+function heading(title, text, image, eyebrow, subtitle, immersive = false) {
+  const copy = `<div${immersive ? ' class="wrap coaching-hero-copy"' : ''}>${eyebrow ? `<p class="format-intention">${escape(eyebrow)}</p>` : ''}<h1${title === 'Accompagnements' ? ' class="long-title"' : ''}>${title}</h1><p class="lede">${text}</p>${subtitle ? `<p>${escape(subtitle)}</p>` : ''}</div>`
+  if (immersive) return `<header class="coaching-hero">${photo(image, { sizes: '100vw', priority: true })}${copy}</header>`
+
   return `<header class="page-heading${image ? ' page-heading-photo' : ''}" data-enter>
-    <div>${eyebrow ? `<p class="format-intention">${escape(eyebrow)}</p>` : ''}<h1${title === 'Accompagnements' ? ' class="long-title"' : ''}>${title}</h1><p class="lede">${text}</p>${subtitle ? `<p>${escape(subtitle)}</p>` : ''}</div>
+    ${copy}
     ${image ? `<figure class="page-photo">${photo(image, { priority: true })}</figure>` : ''}
   </header>`
 }
@@ -464,8 +467,8 @@ const coachingTopics = [
   ]]
 ]
 
-function coachingPage() {
-  return heading('Accompagnements', 'Explorer, créer et trouver sa liberté musicale.', 'portrait-guitare', 'Rencontres individuelles · Sur mesure', 'Des accompagnements individuels pour explorer la voix, les instruments, la création musicale et les outils du son, à partir de tes envies et de là où tu en es.') +
+function coachingPage(immersive) {
+  return heading('Accompagnements', 'Explorer, créer et trouver sa liberté musicale.', immersive ? 'accompagnement-cercle' : 'portrait-guitare', 'Rencontres individuelles · Sur mesure', 'Des accompagnements individuels pour explorer la voix, les instruments, la création musicale et les outils du son, à partir de tes envies et de là où tu en es.', immersive) +
     serviceChapter('01 — Ma démarche', 'Partir de là où tu en es.', [
       'J’ai beaucoup appris en expérimentant, en écoutant, en jouant avec d’autres musiciens et en explorant les multiples dimensions de la musique et du son.',
       'Aujourd’hui, j’ai envie de transmettre ce que j’ai découvert au fil de ce chemin.',
@@ -673,7 +676,7 @@ export default {
         break
       case '/accompagnements':
         title = 'Accompagnements'
-        body = coachingPage() + contactForm(
+        body = coachingPage(!isEnglish) + contactForm(
           'coaching', path, siteKey, undefined,
           ['Qu’aimerais-tu explorer ?', 'Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.']
         ) + button('/studio', 'Découvrir le studio', true)
