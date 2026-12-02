@@ -939,3 +939,31 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .music-hero::before { background: linear-gradient(0deg, var(--night), transparent 28%); }
   .music-hero .coaching-hero-copy { padding-block-start: calc(var(--music-photo-height) - 1.65rem); }
 }
+
+.about-hero > img { object-position: center 35%; }
+.retreat-hero > img { object-position: center 47%; }
+.cercles-hero > img { object-position: center 44%; }
+.voyages-hero > img { object-position: center 68%; }
+:is(.about-hero, .retreat-hero, .cercles-hero, .voyages-hero) .lede { max-width: 46ch; }
+
+@media (max-width: 800px) {
+  :is(.about-hero, .retreat-hero, .cercles-hero, .voyages-hero) {
+    --editorial-photo-height: clamp(17rem, 102vw, 33rem);
+    min-height: min(78svh, calc(var(--editorial-photo-height) + 10rem));
+  }
+  :is(.about-hero, .retreat-hero, .cercles-hero, .voyages-hero) > img,
+  :is(.about-hero, .retreat-hero, .cercles-hero, .voyages-hero)::before {
+    height: var(--editorial-photo-height);
+  }
+  :is(.about-hero, .retreat-hero, .cercles-hero, .voyages-hero)::before {
+    background: linear-gradient(0deg, var(--night), transparent 30%);
+  }
+  :is(.about-hero, .retreat-hero, .cercles-hero, .voyages-hero) .coaching-hero-copy {
+    padding-block-start: calc(var(--editorial-photo-height) - 1.4rem);
+  }
+  .about-hero { --editorial-photo-height: clamp(17rem, 114vw, 33rem); }
+  .about-hero > img { object-position: 46% center; }
+  .retreat-hero > img { object-position: 55% center; }
+  .cercles-hero > img { object-position: 39% center; }
+  .voyages-hero > img { object-position: 40% center; }
+}

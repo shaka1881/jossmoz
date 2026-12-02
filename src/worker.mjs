@@ -283,9 +283,9 @@ function voicePage(list) {
     experienceInvitations('voice')
 }
 
-function retreatPage(list) {
+function retreatPage(list, immersive) {
   const [intro, space, practice] = identity.retreat.sections
-  return heading('Voice Temple Retreats', identity.retreat.subtitle, 'retraite') +
+  return heading('Voice Temple Retreats', identity.retreat.subtitle, 'retraite', undefined, undefined, immersive ? 'retreat' : false) +
     `<section class="content-row retreat-feature" id="dates-retraite"><h2>La prochaine retraite</h2><div>${upcomingRetreat(list, '<p>La prochaine date sera annoncée dans l’agenda.</p>')}</div></section>
     <section class="editorial-statement"><h2>${escape(practice[0])}</h2></section>
     ${editorialSection(intro)}
@@ -296,10 +296,10 @@ function retreatPage(list) {
     <section class="section"><h2>Explorer Voice Temple</h2><div class="actions">${button(formats[1].href, 'Cercles de chant', true)}${button(formats[2].href, 'Voyages sonores et sensoriels', true)}</div></section>` + experienceInvitations('retreat')
 }
 
-function formatPage(format, list) {
+function formatPage(format, list, immersive) {
   const circle = format.id === 'cercles'
   const content = circle ? identity.circles : identity.journeys
-  return heading(escape(content.title), content.subtitle, format.image) +
+  return heading(escape(content.title), content.subtitle, format.image, undefined, undefined, immersive ? format.id : false) +
     `<div class="actions editorial-dates">${button('#prochaines-dates', 'Voir les prochaines dates', true)}</div>
     ${content.sections.map(section => editorialSection(section)).join('')}
     <section class="section retreat-feedback"><h2>Un retour d’expérience</h2><div class="retreat-quotes">${testimonial(circle ? circleQuote : sensoryQuote)}</div></section>
@@ -665,12 +665,12 @@ export default {
         body = heading(title, 'Les lieux où nous nous sommes retrouvés pour chanter et écouter ensemble.') + eventRows([...list].reverse()) + button('/agenda', 'Voir les prochaines dates', true)
         break
       case voice: title = 'Voice Temple'; body = voicePage(list); break
-      case retreat: title = 'Voice Temple Retreats'; body = retreatPage(list) + contactForm('retreat', path, siteKey); break
+      case retreat: title = 'Voice Temple Retreats'; body = retreatPage(list, preview && !isEnglish) + contactForm('retreat', path, siteKey); break
       case formats[1].href:
       case formats[2].href: {
         const format = formats.find(item => item.href === path)
         title = format.title
-        body = formatPage(format, list) + contactForm(format.id === 'cercles' ? 'circle' : 'sound', path, siteKey)
+        body = formatPage(format, list, preview && !isEnglish) + contactForm(format.id === 'cercles' ? 'circle' : 'sound', path, siteKey)
         break
       }
       case '/studio':
@@ -690,7 +690,7 @@ export default {
       case '/musique': title = 'Musique'; body = musicPage(preview && !isEnglish) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos':
         title = 'À propos'
-        body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil') +
+        body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil', undefined, undefined, preview && !isEnglish ? 'about' : false) +
           `<section class="editorial-statement artist-statement"><h2>${artistStatement}</h2></section>` +
           identity.about.sections.map((section, index) => {
             if (index === 2) return editorialSection(section, `<div class="actions">${button(voice, 'Découvrir Voice Temple', true)}${button('/musique', 'Écouter The Sound of Yoga', true)}</div>`) + photoBand('retraite-mains') +
