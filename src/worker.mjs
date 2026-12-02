@@ -109,10 +109,9 @@ function souffleFeature(home = false) {
   return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature" id="souffle-eternel">
     <img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">
     <div><p class="format-intention">Une première immersion</p><h2>${souffle.title}</h2>
-    ${home ? '<p class="editorial-lead">Prendre le temps. Faire de l’espace. Se laisser traverser par le son.</p><p>Une invitation à entrer dans mon univers musical.</p>' : ''}
     <p>Un chant de gratitude pour la Terre, les éléments et la vie. Un hommage au vivant, à ce souffle qui nous traverse et nous relie.</p>
-    <p id="souffle-listen" class="single-caption">Prendre un instant pour écouter</p>
-    <audio controls preload="none" aria-labelledby="souffle-listen" src="${escape(souffle.preview)}"></audio>
+    ${home ? '<p>Prendre le temps. Faire de l’espace. Se laisser traverser par le son.</p>' : '<p id="souffle-listen" class="single-caption">Prendre un instant pour écouter</p>'}
+    <audio controls preload="none" ${home ? 'aria-label="Prendre un instant pour écouter"' : 'aria-labelledby="souffle-listen"'} src="${escape(souffle.preview)}"></audio>
     <p class="single-caption">Extrait de l’album The Sound of Yoga</p>
     ${home ? button('/musique', 'Découvrir mon univers musical', true) : button(souffle.appleMusic, 'Souffle Éternel sur Apple Music', true)}
     </div></section>`
@@ -120,7 +119,7 @@ function souffleFeature(home = false) {
 
 function welcomeSection() {
   return `<section class="section closing-section welcome-section"><h2>Et si on chantait ensemble chez toi ?</h2>
-    <p>Le Voice Temple est itinérant. Si tu as un lieu, un festival ou une association et l’envie de réunir des voix, écris-moi. On imaginera une rencontre qui a du sens pour ton lieu.</p>
+    <p>Voice Temple est un temple itinérant. Si tu as un lieu, un festival ou une association et l’envie de réunir des voix, écris-moi. On imaginera une rencontre qui a du sens pour ton lieu.</p>
     ${button(voice + '#organiser', 'Proposer un lieu ou une rencontre')}</section>`
 }
 
@@ -187,7 +186,7 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
 function home(list) {
   const feature = featuredAnnouncement
     ? `<h2>${escape(featuredAnnouncement.title)}</h2><p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
-    : `<h2>Voice Temple Retreat</h2><p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence. Prendre le temps de s’écouter, de faire de la place et de goûter ensemble à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
+    : `<h2>Voice Temple Retreat</h2><p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
   const artistIntro = `<section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p class="editorial-lead">Artiste, facilitateur, créateur et avant tout un être humain.</p><p>Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.</p><p>À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>`
   const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>`
   return `<section class="hero" data-enter>
@@ -212,7 +211,7 @@ function home(list) {
     <div class="actions">${button(voice, 'Découvrir Voice Temple')}</div></div>
     ${photo('handpan-retraite')}
     </div>
-    <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
+    <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.href === retreat ? 'Explorer la voix, le silence et notre capacité à nous relier' : format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
     ${homeTestimonials()}
     ${photoBand('cercle-panoramique')}

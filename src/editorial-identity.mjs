@@ -1,7 +1,7 @@
 export const identity = {
   "home": [
     "Musicien, chanteur, compositeur et explorateur du son, je crée des espaces de rencontre à travers la voix, la musique et la vibration.",
-    "Des espaces pour chanter, écouter, faire de la place et, peut-être, goûter ensemble à l’expérience de l’unité."
+    "Chanter ensemble, écouter, faire de la place à ce qui nous traverse et nous relie."
   ],
   "voice": {
     "subtitle": "Le temple itinérant de la voix",
