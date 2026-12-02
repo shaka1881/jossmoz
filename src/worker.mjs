@@ -1,3 +1,4 @@
+import { documentSecurity, transportHeaders } from './security.mjs'
 import { englishDocument, englishPath, frenchPath, languageAlternates } from './i18n.mjs'
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
@@ -479,12 +480,13 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    const transport = transportHeaders(url)
     const requestedPath = url.pathname.replace(/\/+$/, '') || '/'
     const isEnglish = /^\/en(?:\/|$)/.test(requestedPath)
     const path = isEnglish ? frenchPath(requestedPath) : requestedPath
     if (/^\/(images\/|fonts\/|style\.css$|site\.js$|cookie-consent\.js$)/.test(path)) return env.ASSETS.fetch(request)
     if (path === '/api/contact') return receiveContact(request, env)
-    if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
+    if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...transport, Allow: 'GET, HEAD' } })
     const productionHost = ['jossmoz.com', 'www.jossmoz.com'].includes(url.hostname)
     const preview = env.PREVIEW === 'true' || !productionHost
     const tagManagerEnabled = !preview && env.ENABLE_GTM === 'true'
@@ -492,11 +494,11 @@ export default {
     const head = request.method === 'HEAD'
     const redirect = destination => new Response(null, {
       status: 301,
-      headers: { Location: origin + destination + url.search, ...(preview ? { 'X-Robots-Tag': 'noindex, follow' } : {}) }
+      headers: { ...transport, Location: origin + destination + url.search, ...(preview ? { 'X-Robots-Tag': 'noindex, follow' } : {}) }
     })
     if (path === '/robots.txt') {
       const robots = preview ? 'User-agent: *\nAllow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`
-      return new Response(head ? null : robots, { headers: { 'Content-Type': 'text/plain; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
+      return new Response(head ? null : robots, { headers: { ...transport, 'Content-Type': 'text/plain; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
     }
     if (path === '/sitemap.xml') {
       const [upcoming, past] = await Promise.all([eventsFor(env), eventsFor(env, 'past')])
@@ -510,7 +512,7 @@ export default {
       ]
       const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries.join('')}</urlset>`
 
-      return new Response(head ? null : xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
+      return new Response(head ? null : xml, { headers: { ...transport, 'Content-Type': 'application/xml; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
     }
     const archivedPage = path === '/agenda/archives'
     const { list: upcoming, live } = await eventsFor(env)
@@ -608,7 +610,7 @@ export default {
       const canonicalPath = isEnglish ? englishPath(path) : path
       if (url.pathname !== canonicalPath || (!preview && url.origin !== site)) return redirect(canonicalPath)
     }
-    const headings = { 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': isEnglish ? 'en' : 'fr', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }
+    const headings = { ...transport, ...documentSecurity, 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': isEnglish ? 'en' : 'fr' }
     const filtered = path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format'))
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))

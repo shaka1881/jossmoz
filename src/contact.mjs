@@ -1,3 +1,4 @@
+import { transportHeaders } from './security.mjs'
 import { translate } from './i18n.mjs'
 const recipient = 'jossmoz.music@gmail.com'
 const sender = 'welcome@jossmoz.com'
@@ -34,6 +35,8 @@ export const contexts = {
 }
 
 const organiser = ['host', 'circle', 'sound', 'retreat']
+const maxBodyBytes = 20_000
+const bodyTimeoutMs = 10_000
 const limits = { firstName: 80, email: 254, venue: 160, location: 160, format: 64, message: 4000, page: 180, token: 2048 }
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 
@@ -65,41 +68,55 @@ export function contactForm(context, page, siteKey, selectedFormat) {
 
 async function readBody(request) {
   const reader = request.body.getReader()
-  const decoder = new TextDecoder()
+  const decoder = new TextDecoder('utf-8', { fatal: true })
   let size = 0
   let body = ''
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) return JSON.parse(body + decoder.decode())
-    size += value.byteLength
-    if (size > 20000) {
-      await reader.cancel()
-      throw new Error('Invalid request size')
+  let expired = false
+  const timer = setTimeout(() => {
+    expired = true
+    void reader.cancel().catch(() => {})
+  }, bodyTimeoutMs)
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (expired) throw new Error('Request body timed out')
+      if (done) return JSON.parse(body + decoder.decode())
+      size += value.byteLength
+      if (size > maxBodyBytes) throw new Error('Invalid request size')
+      body += decoder.decode(value, { stream: true })
     }
-    body += decoder.decode(value, { stream: true })
+  } catch (error) {
+    void reader.cancel().catch(() => {})
+    throw error
+  } finally {
+    clearTimeout(timer)
+    reader.releaseLock()
   }
 }
 
 export async function receiveContact(request, env) {
   const url = new URL(request.url)
+  const headers = { ...transportHeaders(url), 'Cache-Control': 'no-store' }
   const english = url.searchParams.get('lang') === 'en'
-  const json = (status, message) => Response.json({ message: english ? translate(message) : message }, { status, headers: { 'Cache-Control': 'no-store' } })
+  const json = (status, message) => Response.json({ message: english ? translate(message) : message }, { status, headers })
   const unavailable = () => json(503, 'Le formulaire est momentanément indisponible. Ton message reste dans le formulaire.')
   const invalid = () => json(400, 'Vérifie les champs du formulaire et réessaie.')
 
-  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } })
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { ...headers, Allow: 'POST' } })
   if (request.headers.get('Origin') !== url.origin) return json(403, 'Envoie ton message depuis le formulaire du site.')
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') || '') || !request.body) return invalid()
+  const size = request.headers.get('Content-Length')
+  if (size !== null && (!/^\d+$/.test(size) || Number(size) > maxBodyBytes)) return invalid()
   if (!env.TURNSTILE_SECRET || !env.TURNSTILE_SITE_KEY || !env.EMAIL?.send || !env.CONTACT_LIMIT?.limit) return unavailable()
 
   try {
     const ip = request.headers.get('CF-Connecting-IP')
     const { success: permitted } = await env.CONTACT_LIMIT.limit({ key: ip || 'unknown' })
-    if (!permitted) return json(429, 'Tu as fait plusieurs tentatives. Attends une minute avant de réessayer.')
+    if (permitted !== true) return json(429, 'Tu as fait plusieurs tentatives. Attends une minute avant de réessayer.')
 
     let payload
     try { payload = await readBody(request) } catch { return invalid() }
-    if (!payload || typeof payload.context !== 'string' || !Object.hasOwn(contexts, payload.context)) return invalid()
+    if (!payload || Array.isArray(payload) || typeof payload.context !== 'string' || !Object.hasOwn(contexts, payload.context)) return invalid()
     const { context } = payload
     const values = {}
     for (const [field, limit] of Object.entries(limits)) {
@@ -118,12 +135,13 @@ export async function receiveContact(request, env) {
 
     const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
+      redirect: 'error',
       body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, ...(ip ? { remoteip: ip } : {}) }),
       signal: AbortSignal.timeout(8000)
     })
     if (!verify.ok) return unavailable()
     const check = await verify.json()
-    if (!check.success || check.hostname !== url.hostname || check.action !== 'contact') {
+    if (check?.success !== true || check.hostname !== url.hostname || check.action !== 'contact') {
       return json(422, 'La vérification antispam a expiré ou échoué. Recommence-la, puis réessaie.')
     }
 

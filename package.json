@@ -7,7 +7,8 @@
     "check": "node --check src/worker.mjs && node --check src/events.mjs && node --check public/site.js",
     "deploy": "wrangler deploy",
     "seo:events": "node --env-file-if-exists=.env scripts/register-event-slugs.mjs",
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:security": "node scripts/check-security.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.169.1"
@@ -15,5 +16,10 @@
   "dependencies": {
     "dom-serializer": "^2.0.0",
     "htmlparser2": "^10.1.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.0"
+    }
   }
 }
