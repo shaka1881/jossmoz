@@ -1,36 +1,146 @@
 import { album } from './editorial.mjs'
+import { englishPath, hasTranslation, translate } from './i18n.mjs'
+import { eventPaths } from './event-routes.mjs'
 
 export const site = 'https://jossmoz.com'
-export const pages = {
-  '/mentions-legales': ['Mentions légales', 'Informations relatives au site artistique JossMoz.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
-  '/contact': ['Contact', 'Écris à JossMoz pour une question ou une collaboration.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
-  '/confidentialite': ['Politique de confidentialité', 'Comment JossMoz traite les informations transmises par les formulaires.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
-  '/cookies': ['Cookies et préférences', 'Comprendre les traceurs de mesure d’audience et de mesure publicitaire de JossMoz, et gérer tes choix.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant'],
-  '/': ['JossMoz · Chanter l’unité.', 'Musicien, chanteur et compositeur, JossMoz crée des espaces de rencontre par la voix. Découvre sa musique, les retraites Voice Temple et les prochaines dates.', 'portrait-yeux-fermes', 'Portrait de JossMoz, les yeux fermés dans une lumière dorée'],
-  '/voice-temple': ['Voice Temple · Le temple itinérant de la voix', 'Un temple sans murs pour explorer la voix, le son et la présence. Découvre les retraites vocales, les cercles de chants et les voyages sensoriels.', 'retraite', 'Participants à une retraite Voice Temple'],
-  '/voice-temple/retraites': ['Voice Temple Retreats · Retraites voix, chant et méditation', 'Trois jours de chant collectif, de yoga du son, d’écoute et de méditation avec JossMoz. Découvre l’esprit des retraites et les prochaines dates.', 'retraite', 'Participants à une retraite Voice Temple'],
-  '/voice-temple/cercles-de-chant': ['Cercles de chants et mantras · Voice Temple', 'Chante des mantras, des chants sacrés et des créations de JossMoz. Les cercles Voice Temple sont ouverts à tous les niveaux.', 'cercle-chant-collectif', 'JossMoz chante avec les participants d’un cercle de chant'],
-  '/voice-temple/voyages-sonores': ['Voyages sonores et sensoriels · Voice Temple', 'Allonge-toi et découvre les paysages sonores improvisés de JossMoz, entre voix, instruments acoustiques, textures électroniques et silence.', 'voyage', 'Une bougie allumée lors d’une rencontre Voice Temple'],
-  '/agenda': ['Agenda des retraites, cercles et voyages sonores', 'Retrouve les prochaines retraites Voice Temple, les cercles de chant et les voyages sonores de JossMoz. Filtre les dates et accède à la billetterie.', 'cercles', 'Un cercle de chant guidé par JossMoz'],
-  '/studio': ['Voice Temple Studio · Création musicale à La Basthus', 'Développe ton projet musical avec JossMoz dans les Hautes-Alpes, de la composition à l’enregistrement. Découvre aussi les résidences créatives.', 'guitare', 'JossMoz chante et joue de la guitare'],
-  '/accompagnements': ['Accompagnement vocal et musical · JossMoz', 'Des rencontres individuelles pour explorer ta voix, pratiquer un instrument, composer, t’enregistrer ou devenir autonome en live.', 'instruments', 'JossMoz joue et chante sur scène'],
-  '/musique': ['Musique de JossMoz · Discographie et sessions live', 'Du métal aux mantras, les influences de JossMoz dialoguent dans ses compositions. Écoute The Sound of Yoga, Souffle Éternel et Sita Ram.', 'the-sound-of-yoga', 'Pochette de The Sound of Yoga, album de JossMoz'],
-  '/a-propos': ['JossMoz · De la guitare électrique au temple de la voix', 'Le parcours de JossMoz, multi-instrumentiste autodidacte, du métal et de l’électronique aux chants sacrés, à Voice Temple et à La Basthus.', 'portrait-soleil', 'Portrait de JossMoz au soleil couchant']
+
+// Each entry pairs an editorially written FR/EN search title and description with its existing artwork.
+const pages = {
+  '/': [
+    ['JossMoz · Musicien, chanteur et Yoga du Son', 'Découvre JossMoz, musicien, chanteur et compositeur. Écoute ses créations et retrouve ses cercles de chants, voyages sonores et retraites Voice Temple.'],
+    ['JossMoz · Music, Chanting and Sound Yoga', 'Meet JossMoz, a musician, singer and composer. Listen to his music and find upcoming chanting circles, sound journeys and Voice Temple retreats.'],
+    'portrait-yeux-fermes', 'Portrait de JossMoz, les yeux fermés dans une lumière dorée'
+  ],
+  '/voice-temple': [
+    ['Voice Temple · Cercles, voyages sonores et retraites', 'Voice Temple, le temple itinérant de la voix de JossMoz. Découvre les cercles de chants, les voyages sensoriels et les retraites autour de la voix.'],
+    ['Voice Temple · Chanting, Sound Journeys and Retreats', 'Explore JossMoz’s travelling temple for the voice through chanting circles, immersive sound journeys and retreats devoted to voice and listening.'],
+    'retraite', 'Participants à une retraite Voice Temple'
+  ],
+  '/voice-temple/retraites': [
+    ['Retraites de chant et Yoga du Son · Voice Temple', 'Trois jours pour explorer ta voix avec JossMoz, entre chant collectif, yoga du son, méditation et silence. Découvre l’esprit des retraites et les prochaines dates.'],
+    ['Singing and Sound Yoga Retreats · Voice Temple', 'Spend three days exploring your voice with JossMoz through group singing, sound yoga, meditation and silence. Find upcoming Voice Temple retreats in France.'],
+    'retraite', 'Participants à une retraite Voice Temple'
+  ],
+  '/voice-temple/cercles-de-chant': [
+    ['Cercles de chants, mantras et chants sacrés · Voice Temple', 'Rejoins un cercle de chant avec JossMoz. Chante des mantras, des chants sacrés et des créations originales en groupe, quel que soit ton niveau.'],
+    ['Chanting Circles and Mantra Singing · Voice Temple', 'Join a group chanting circle with JossMoz, with mantras, sacred songs and original music. All voices are welcome, including first-time singers.'],
+    'cercle-chant-collectif', 'JossMoz chante avec les participants d’un cercle de chant'
+  ],
+  '/voice-temple/voyages-sonores': [
+    ['Voyages sonores et sensoriels · Voice Temple', 'Allonge-toi et découvre les paysages sonores improvisés de JossMoz. La voix et les instruments accompagnent une écoute méditative et des moments de silence.'],
+    ['Guided Sound Journeys · Voice Temple', 'Lie down and listen as JossMoz brings together voice, acoustic instruments, electronic textures and silence in an improvised, meditative sound journey.'],
+    'voyage', 'Une bougie allumée lors d’une rencontre Voice Temple'
+  ],
+  '/agenda': [
+    ['Agenda · Retraites, cercles de chants et voyages sonores', 'Retrouve les prochaines rencontres de JossMoz par ville et par format. Consulte le programme, le lieu et la billetterie de chaque événement.'],
+    ['Upcoming Events · Chanting Circles and Retreats', 'Find upcoming JossMoz events by town and format, from chanting circles and sound journeys to Voice Temple retreats. See dates, venues and booking details.'],
+    'cercles', 'Un cercle de chant guidé par JossMoz'
+  ],
+  '/agenda/archives': [
+    ['Rencontres passées · Archives Voice Temple', 'Retrouve les lieux et les dates des précédents cercles de chants, voyages sonores et retraites de JossMoz.'],
+    ['Past Events · Voice Temple Archive', 'Browse the dates and venues of past JossMoz chanting circles, sound journeys and Voice Temple retreats.'],
+    'cercles', 'Un cercle de chant guidé par JossMoz'
+  ],
+  '/studio': [
+    ['Studio d’enregistrement dans les Hautes-Alpes · Voice Temple', 'Donne vie à ton projet musical avec JossMoz à La Basthus. Découvre l’enregistrement de voix et d’instruments, les arrangements et les résidences créatives.'],
+    ['Recording Studio in the French Alps · Voice Temple', 'Develop your music with JossMoz at La Basthus in the Hautes-Alpes, from arranging and recording vocals and instruments to creative residencies.'],
+    'guitare', 'JossMoz chante et joue de la guitare'
+  ],
+  '/accompagnements': [
+    ['Accompagnement vocal et musical individuel', 'Explore ta voix, la composition, l’enregistrement ou le jeu en live avec JossMoz. Des séances individuelles adaptées à ton projet et à ta pratique.'],
+    ['One-to-One Voice and Music Coaching', 'Work one-to-one with JossMoz on singing, songwriting, recording or live performance, with sessions shaped around your practice and goals.'],
+    'instruments', 'JossMoz joue et chante sur scène'
+  ],
+  '/musique': [
+    ['The Sound of Yoga · Musique et mantras de JossMoz', 'Écoute The Sound of Yoga, l’album de JossMoz, entre mantras, chant et musique contemplative. Découvre ses morceaux, ses plateformes et ses sessions live.'],
+    ['The Sound of Yoga · JossMoz Music and Mantras', 'Listen to The Sound of Yoga, an album of mantras and contemplative music by JossMoz. Explore the tracks, streaming platforms and live sessions.'],
+    'the-sound-of-yoga', 'Pochette de The Sound of Yoga, album de JossMoz'
+  ],
+  '/a-propos': [
+    ['JossMoz · Parcours de musicien et fondateur de Voice Temple', 'Découvre le parcours de JossMoz, chanteur, compositeur et multi-instrumentiste, des premières guitares au chant collectif et à l’enseignement du yoga du son.'],
+    ['About JossMoz · Musician and Voice Temple Founder', 'Follow JossMoz’s path from electric guitar to sacred singing, sound yoga and the creation of Voice Temple and its recording studio.'],
+    'portrait-soleil', 'Portrait de JossMoz au soleil couchant'
+  ],
+  '/contact': [
+    ['Contacter JossMoz', 'Écris à JossMoz pour poser une question, proposer une collaboration ou parler d’une rencontre Voice Temple.'],
+    ['Contact JossMoz', 'Get in touch with JossMoz to ask a question, discuss a collaboration or propose a Voice Temple gathering.'],
+    'portrait-soleil', 'Portrait de JossMoz au soleil couchant'
+  ],
+  '/mentions-legales': [
+    ['Mentions légales', 'Informations sur la publication, l’hébergement et le contact du site JossMoz.'],
+    ['Legal Notice', 'Publication, hosting and contact information for the JossMoz website.'],
+    'portrait-soleil', 'Portrait de JossMoz au soleil couchant'
+  ],
+  '/confidentialite': [
+    ['Politique de confidentialité', 'Consulte la politique de confidentialité de JossMoz pour savoir comment sont utilisées les informations envoyées via les formulaires et la newsletter.'],
+    ['Privacy Policy', 'Read how JossMoz uses information submitted through contact forms and newsletter sign-ups, and how to exercise your privacy rights.'],
+    'portrait-soleil', 'Portrait de JossMoz au soleil couchant'
+  ],
+  '/cookies': [
+    ['Cookies et préférences', 'Comprendre les traceurs de mesure d’audience et de mesure publicitaire de JossMoz, et gérer tes choix.'],
+    ['Cookies and Preferences', 'Find out how JossMoz uses analytics and advertising cookies and how to manage your preferences.'],
+    'portrait-soleil', 'Portrait de JossMoz au soleil couchant'
+  ]
+}
+
+export function sitemapPages(cookiesEnabled) {
+  return Object.keys(pages).filter(path => !['/mentions-legales', '/agenda/archives'].includes(path) && (path !== '/cookies' || cookiesEnabled))
 }
 
 const eventPhotos = {
-  Retraite: pages['/voice-temple/retraites'],
-  'Cercle de chant': pages['/voice-temple/cercles-de-chant'],
-  'Voyage sensoriel': pages['/voice-temple/voyages-sonores']
+  Retraite: '/voice-temple/retraites',
+  'Cercle de chant': '/voice-temple/cercles-de-chant',
+  'Voyage sensoriel': '/voice-temple/voyages-sonores'
 }
 
-export function metadata(path, event, date, title) {
+const eventShareEnglish = {
+  '108879280': ['cercles', 'JossMoz leads a chanting circle'],
+  '109049183': ['cercle-chant-collectif', 'JossMoz sings with participants in a chanting circle'],
+  '109049192': ['voyage', 'A lit candle at a Voice Temple gathering'],
+  '109179664': ['portrait-guitare', 'Portrait of JossMoz with his guitar'],
+  '109179669': ['retraite', 'Participants at a Voice Temple retreat'],
+  '109179702': ['cercle-chant-collectif', 'JossMoz sings with participants in a chanting circle']
+}
+
+const eventLabels = {
+  '108879280': ['Cercle de chants', 'Chanting circle'],
+  '109049192': ['Cercle de chants et odyssée sonore', 'Chanting circle and sound journey'],
+  '109179664': ['Méouge En-Chanté', 'Méouge En-Chanté'],
+  '109179669': ['Retraite de chant Voice Temple à Cadenet', 'Voice Temple Singing Retreat in Cadenet'],
+  '109179702': ['Cercle de chants et bain de gong', 'Chanting circle and gong bath']
+}
+
+const eventAreas = {
+  '108879280': ['Île-de-France', 'Île-de-France'],
+  '109049183': ['Provence', 'Provence'],
+  '109049192': ['Hauts-de-France', 'Hauts-de-France'],
+  '109179664': ['Hautes-Alpes', 'French Alps'],
+  '109179669': ['Luberon', 'Luberon'],
+  '109179702': ['Provence', 'Provence']
+}
+
+export function metadata(path, event, date, title, { isEnglish, archived }) {
+  const localize = isEnglish ? translate : value => value
+  const language = isEnglish ? 1 : 0
   if (event) {
-    const [, , image, alt] = eventPhotos[event.type] || pages['/accompagnements']
-    const when = [date, event.city].filter(Boolean).join(' · ')
-    return [event.city ? `${event.title} à ${event.city}` : event.title, `${event.type} avec JossMoz. ${when}. Découvre les informations pratiques et les options de réservation.`, event.size ? `evenement-${event.id}` : image, event.size ? `Visuel officiel : ${event.title}` : alt]
+    const [, , fallback, alt] = pages[eventPhotos[event.type] || '/agenda']
+    const when = [localize(date), event.city, eventAreas[event.id]?.[language] || event.region].filter(Boolean).join(' · ')
+    const label = eventLabels[event.id]?.[language] || (isEnglish && localize(event.title) === event.title
+      ? localize(event.type)
+      : localize(event.title))
+    const location = event.city ? (isEnglish ? ' in ' : ' à ') + event.city : ''
+    const area = event.id === '109179669' ? ' · Luberon' : location
+    const description = isEnglish
+      ? `${label} with JossMoz. ${when}. ${archived ? 'Explore this past gathering.' : 'Find the venue, schedule and booking details.'}`
+      : `${label} avec JossMoz. ${when}. ${archived ? 'Retrouve les informations de cette rencontre passée.' : 'Consulte le lieu, le programme et la réservation.'}`
+    const [image, imageAlt] = isEnglish
+      ? eventShareEnglish[event.id] || [fallback, localize(alt)]
+      : event.size ? [`evenement-${event.id}`, 'Visuel officiel : ' + event.title] : [fallback, alt]
+    return [label + area + ' | JossMoz', description, image, imageAlt]
   }
-  return pages[path] || [title || 'JossMoz', 'Découvre la musique et les prochaines rencontres de JossMoz.', ...pages['/'].slice(2)]
+  const [fr, en, image, alt] = pages[path] || [[title || 'JossMoz', 'Découvre la musique et les prochaines rencontres de JossMoz.'], [localize(title || 'JossMoz'), 'Discover the music and upcoming events of JossMoz.'], ...pages['/'].slice(2)]
+  const [label, description] = isEnglish ? en : fr
+  return [label.includes('JossMoz') ? label : label + ' | JossMoz', description, image, localize(alt)]
 }
 
 export function shareImage(origin, image) {
@@ -41,46 +151,71 @@ const artist = {
   '@type': 'Person',
   '@id': site + '/#jossmoz',
   name: 'JossMoz',
-  url: site + '/a-propos',
   image: shareImage(site, 'portrait-soleil'),
-  jobTitle: ['Musicien multi-instrumentiste', 'Enseignant de yoga du son'],
   sameAs: ['https://www.instagram.com/jossmozmusic/', 'https://www.facebook.com/p/JossMoz-Music-100058285717175/', 'https://www.youtube.com/@jossmozmusic', 'https://open.spotify.com/artist/65zpPVI1K6X0HVoYo8e3L1']
 }
 
-export function structuredData(path, meta, event) {
-  const [title, description, image] = meta
-  const graph = [artist]
-  if (path === '/') graph.push({ '@type': 'WebSite', '@id': site + '/#website', url: site + '/', name: 'JossMoz', inLanguage: 'fr', publisher: { '@id': artist['@id'] } })
+export function structuredData(path, meta, event, { isEnglish, archived, canonical, title }) {
+  const [name, description, image] = meta
+  const locale = isEnglish ? 'en' : 'fr'
+  const localPath = route => isEnglish ? englishPath(route) : route
+  const localize = value => isEnglish ? translate(value) : value
+  const artistRef = { '@id': artist['@id'] }
+  const artistNode = { ...artist, url: site + localPath('/a-propos'), jobTitle: ['Musicien multi-instrumentiste', 'Enseignant de yoga du son'].map(localize) }
+  const website = { '@type': 'WebSite', '@id': site + localPath('/') + '#website', url: site + localPath('/'), name: 'JossMoz', inLanguage: locale, publisher: artistRef }
+  const page = { '@type': path === '/a-propos' ? 'AboutPage' : path === '/contact' ? 'ContactPage' : 'WebPage', '@id': canonical + '#page', url: canonical, name, description, inLanguage: locale, isPartOf: { '@id': website['@id'] }, primaryImageOfPage: { '@type': 'ImageObject', url: shareImage(site, image) } }
+  const graph = [artistNode, website, page]
+  if (path === '/a-propos') page.mainEntity = artistRef
 
-  if (event && (event.city || event.venue) && event.start) {
-    const eventStatus = /cancel/i.test(event.status) ? 'EventCancelled' : /postpon/i.test(event.status) ? 'EventPostponed' : 'EventScheduled'
-    graph.push({
-      '@type': 'Event',
-      name: event.title,
-      url: site + path,
-      description,
-      startDate: event.start,
-      endDate: event.end || undefined,
+  if (event && (event.city || event.venue) && event.start && !archived) {
+    const status = /cancel/i.test(event.status) ? 'EventCancelled' : /postpon/i.test(event.status) ? 'EventPostponed' : 'EventScheduled'
+    const node = {
+      '@type': event.type === 'Cercle de chant' || event.type === 'Voyage sensoriel' ? 'MusicEvent' : 'Event',
+      '@id': site + eventPaths(event)[0] + '#event',
+      name: localize(event.title),
+      url: canonical, description,
+      startDate: event.start, endDate: event.end || undefined,
       image: shareImage(site, image),
-      eventStatus: 'https://schema.org/' + eventStatus,
+      eventStatus: 'https://schema.org/' + status,
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: {
         '@type': 'Place',
         name: event.venue || event.city,
-        address: { '@type': 'PostalAddress', streetAddress: event.street || undefined, addressLocality: event.city || undefined, addressCountry: event.country || undefined }
+        address: { '@type': 'PostalAddress', streetAddress: event.street || undefined, addressLocality: event.city || undefined, addressRegion: event.region || undefined, addressCountry: event.country || undefined }
       },
-      performer: [{ '@id': artist['@id'] }, ...(event.guests || []).map(name => ({ '@type': 'Person', name }))]
+      performer: [artistRef, ...(event.guests || []).map(name => ({ '@type': 'Person', name }))]
+    }
+    if (event.ticket && status === 'EventScheduled') node.offers = { '@type': 'Offer', url: event.ticket }
+    page.mainEntity = { '@id': node['@id'] }
+    graph.push(node)
+  }
+  if (path === '/musique') {
+    const id = site + '/musique#the-sound-of-yoga'
+    page.mainEntity = { '@id': id }
+    graph.push({
+      '@type': 'MusicAlbum', '@id': id, name: album.title, datePublished: album.isoDate, numTracks: album.tracks.length,
+      url: canonical, sameAs: [album.bandcamp], image: shareImage(site, album.image),
+      track: album.tracks.map(([name, slug]) => ({ '@type': 'MusicRecording', name, url: 'https://jossmoz.bandcamp.com/track/' + slug })),
+      byArtist: artistRef
     })
   }
-  if (path === '/musique') graph.push({
-    '@type': 'MusicAlbum', name: album.title, datePublished: album.isoDate,
-    url: album.bandcamp, image: shareImage(site, album.image),
-    track: album.tracks.map(([name, slug]) => ({ '@type': 'MusicRecording', name, url: 'https://jossmoz.bandcamp.com/track/' + slug })),
-    byArtist: { '@id': artist['@id'] }
-  })
+  if (path === '/studio') {
+    const id = site + '/studio#service'
+    page.mainEntity = { '@id': id }
+    graph.push({ '@type': 'Service', '@id': id, name: 'Voice Temple Studio', url: canonical, description, provider: artistRef, areaServed: { '@type': 'AdministrativeArea', name: 'Hautes-Alpes' } })
+  }
   if (path !== '/') {
-    const parent = path.startsWith('/voice-temple/') ? ['/voice-temple', 'Voice Temple'] : event ? ['/agenda', 'Agenda'] : null
-    const crumbs = [['/', 'Accueil'], ...(parent ? [parent] : []), [path, event?.title || title]]
-    graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([url, name], index) => ({ '@type': 'ListItem', position: index + 1, name, item: site + url })) })
+    const parent = path.startsWith('/voice-temple/') ? ['/voice-temple', 'Voice Temple'] : event || path === '/agenda/archives' ? ['/agenda', 'Agenda'] : null
+    const crumbs = [[site + localPath('/'), 'Accueil'], ...(parent ? [[site + localPath(parent[0]), parent[1]]] : []), [canonical, event?.title || title || name]]
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([url, name], index) => ({ '@type': 'ListItem', position: index + 1, name: localize(name), item: url })) })
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')
+}
+
+export function indexEvent(event, isEnglish, archived = false) {
+  const copy = event.intro || event.description || ''
+  if (archived && copy.trim().length < 75) return false
+  if (!isEnglish) return true
+  if (!copy.trim()) return false
+  return copy.split(/\n\s*\n/).filter(part => part.trim() && /\p{L}/u.test(part)).every(hasTranslation)
 }

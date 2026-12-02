@@ -2,7 +2,8 @@ import { englishDocument, englishPath, frenchPath, languageAlternates } from './
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
 import { album, circleQuote, featuredAnnouncement, homeQuotes, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
-import { metadata, pages, shareImage, site, structuredData } from './seo.mjs'
+import { indexEvent, metadata, shareImage, site, sitemapPages, structuredData } from './seo.mjs'
+import { eventIdentifier, eventPath, eventPaths } from './event-routes.mjs'
 import { photo, photoBand } from './photos.mjs'
 import { artistUrl, eventsFor } from './events.mjs'
 
@@ -43,10 +44,6 @@ function dateLabel(event) {
   if (!end || start === end) return format(start, full)
   const options = start.slice(0, 7) === end.slice(0, 7) ? { day: 'numeric' } : { day: 'numeric', month: 'long' }
   return `Du ${format(start, options)} au ${format(end, full)}`
-}
-
-function eventPath(event) {
-  return '/agenda/' + event.id
 }
 
 function eventRows(events, withPhotos = false) {
@@ -435,13 +432,14 @@ function cookiesPage() {
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url }) {
-  const meta = metadata(path, event, event ? dateLabel(event) : undefined, title)
-  const [label, description, photo, alt] = meta
-  const pageTitle = path === '/' ? label : label + ' | JossMoz'
-  const localizedPath = isEnglish ? (status === 200 ? englishPath(path) : url.pathname) : path
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired }) {
+  const meta = metadata(path, event, event ? dateLabel(event) : undefined, title, { isEnglish, archived })
+  const [pageTitle, description, photo, alt] = meta
+  const [french, english] = event ? eventPaths(event) : [path, englishPath(path)]
+  const localizedPath = status === 200 ? (isEnglish ? english : french) : url.pathname
+  const canonical = site + localizedPath
   const publicUrl = origin + localizedPath
-  const alternate = status === 200 ? (isEnglish ? path : englishPath(path)) + url.search : isEnglish ? '/' : '/en/'
+  const alternate = status === 200 ? (isEnglish ? french : english) + url.search : isEnglish ? '/' : '/en/'
   const language = isEnglish ? 'fr' : 'en'
   const switcher = `<a class="language-switch" href="${escape(alternate)}" hreflang="${language}" lang="${language}" aria-label="${isEnglish ? 'Français' : 'English'}">${language.toUpperCase()}</a>`
   const image = shareImage(origin, photo)
@@ -450,19 +448,22 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(pageTitle)}</title>
   <meta name="description" content="${escape(description)}">
-  ${status === 200 ? `<link rel="canonical" href="${escape(site + localizedPath)}">` : ''}
-  ${status === 200 ? languageAlternates(path, site, 'link') : ''}
+  ${status === 200 ? `<link rel="canonical" href="${escape(canonical)}">` : ''}
+  ${paired ? languageAlternates(french, site, 'link', english) : ''}
   ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="max-image-preview:large">'}
-  <meta property="og:type" content="website"><meta property="og:locale" content="${isEnglish ? 'en_GB' : 'fr_FR'}"><meta property="og:locale:alternate" content="${isEnglish ? 'fr_FR' : 'en_GB'}">
+  <meta property="og:type" content="${path === '/musique' ? 'music.album' : 'website'}"><meta property="og:locale" content="${isEnglish ? 'en_GB' : 'fr_FR'}"><meta property="og:locale:alternate" content="${isEnglish ? 'fr_FR' : 'en_GB'}">
   <meta property="og:site_name" content="JossMoz"><meta property="og:title" content="${escape(pageTitle)}">
   <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${escape(publicUrl)}">
+  ${path === '/musique' ? `<meta property="music:musician" content="${site}${isEnglish ? '/en/about' : '/a-propos'}"><meta property="music:release_date" content="${album.isoDate}">` : ''}
   <meta property="og:image" content="${escape(image)}"><meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(alt)}">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(pageTitle)}">
   <meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${escape(image)}"><meta name="twitter:image:alt" content="${escape(alt)}">
-  ${status === 200 ? `<script type="application/ld+json">${structuredData(path, meta, event)}</script>` : ''}
+  ${status === 200 ? `<script type="application/ld+json">${structuredData(path, meta, event, { isEnglish, archived, canonical, title })}</script>` : ''}
   <meta name="color-scheme" content="light dark">
   ${tagManagerEnabled ? '<script src="/cookie-consent.js" defer></script>' : ''}
+  <link rel="preload" href="/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script></head><body${path === '/' ? ' class="home-page"' : ''}>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-header">
@@ -489,14 +490,26 @@ export default {
     const tagManagerEnabled = !preview && env.ENABLE_GTM === 'true'
     const origin = preview ? url.origin : site
     const head = request.method === 'HEAD'
+    const redirect = destination => new Response(null, {
+      status: 301,
+      headers: { Location: origin + destination + url.search, ...(preview ? { 'X-Robots-Tag': 'noindex, follow' } : {}) }
+    })
     if (path === '/robots.txt') {
       const robots = preview ? 'User-agent: *\nAllow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`
-      return new Response(head ? null : robots, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+      return new Response(head ? null : robots, { headers: { 'Content-Type': 'text/plain; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
     }
     if (path === '/sitemap.xml') {
-      const { list } = await eventsFor(env)
-      const urls = [...Object.keys(pages).filter(route => route !== '/mentions-legales' && (route !== '/cookies' || tagManagerEnabled)), ...list.map(eventPath)]
-      const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.flatMap(route => [route, englishPath(route)].map(local => `<url><loc>${site}${local}</loc>${languageAlternates(route, site, 'xhtml:link')}</url>`)).join('')}</urlset>`
+      const [upcoming, past] = await Promise.all([eventsFor(env), eventsFor(env, 'past')])
+      const staticPairs = sitemapPages(tagManagerEnabled).map(route => [route, englishPath(route)])
+      const rows = ([fr, en], paired) => (paired ? [fr, en] : [fr]).map(route =>
+        `<url><loc>${site}${route}</loc>${paired ? languageAlternates(fr, site, 'xhtml:link', en) : ''}</url>`)
+      const entries = [
+        ...staticPairs.flatMap(pair => rows(pair, true)),
+        ...upcoming.list.flatMap(event => rows(eventPaths(event), indexEvent(event, true))),
+        ...past.list.filter(event => indexEvent(event, false, true)).flatMap(event => rows(eventPaths(event), indexEvent(event, true, true)))
+      ]
+      const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries.join('')}</urlset>`
+
       return new Response(head ? null : xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
     }
     const archivedPage = path === '/agenda/archives'
@@ -504,6 +517,7 @@ export default {
     const list = archivedPage ? (await eventsFor(env, 'past')).list : upcoming
     const promotion = upcoming.find(item => item.id === aprilRetreatId && !/cancel|postpon/i.test(item.status))
     let event
+    let archived = false
     let body
     let title
     let status = 200
@@ -572,14 +586,17 @@ export default {
           `<div class="actions editorial-dates">${button('/contact', 'Contacter JossMoz', true)}</div>`
         break
       default: {
-        const id = /^\/agenda\/(\d+)$/.exec(path)?.[1]
+        const id = eventIdentifier(requestedPath)
         event = id ? list.find(item => item.id === id) : undefined
-        const archived = Boolean(id && !event)
+        archived = Boolean(id && !event)
         if (archived) event = (await eventsFor(env, 'past')).list.find(item => item.id === id)
         if (event) {
+          const [french, english] = eventPaths(event)
+          const canonicalPath = isEnglish ? english : french
+          if (url.pathname !== canonicalPath || (!preview && url.origin !== site)) return redirect(canonicalPath)
           title = event.title
-          const form = event.type === 'Retraite' ? contactForm('retreat', path, siteKey) : ''
-          body = eventPage(event, origin + (isEnglish ? englishPath(path) : path), archived, form + relatedEvents(event, upcoming))
+          const form = event.type === 'Retraite' ? contactForm('retreat', french, siteKey) : ''
+          body = eventPage(event, origin + canonicalPath, archived, form + relatedEvents(event, upcoming))
         } else {
           status = 404
           title = 'Page introuvable'
@@ -587,10 +604,17 @@ export default {
         }
       }
     }
-    const headings = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }
-    const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || (path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format')))
+    if (!event && status === 200) {
+      const canonicalPath = isEnglish ? englishPath(path) : path
+      if (url.pathname !== canonicalPath || (!preview && url.origin !== site)) return redirect(canonicalPath)
+    }
+    const headings = { 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': isEnglish ? 'en' : 'fr', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }
+    const filtered = path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format'))
+    const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
+    const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url })
-    return new Response(html && isEnglish ? englishDocument(html, site) : html, { status, headers: headings })
+    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired })
+    const localizedRoutes = html && isEnglish ? new Map([...list, ...upcoming, ...(event ? [event] : [])].map(eventPaths)) : null
+    return new Response(localizedRoutes ? englishDocument(html, localizedRoutes) : html, { status, headers: headings })
   }
 }

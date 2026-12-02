@@ -26,8 +26,8 @@ export function frenchPath(path) {
   return frenchRoutes.get(path) || path.replace(/^\/en\/events\/(\d+)$/, '/agenda/$1')
 }
 
-export function englishPath(path) {
-  return routes.get(path) || path.replace(/^\/agenda\/(\d+)$/, '/en/events/$1')
+export function englishPath(path, eventRoutes) {
+  return eventRoutes?.get(path) || routes.get(path) || path.replace(/^\/agenda\/(\d+)$/, '/en/events/$1')
 }
 
 const months = Object.fromEntries([
@@ -39,6 +39,8 @@ const range = new RegExp(`Du (\\d+)(?:er)?(?: (${month}))? au (\\d+)(?:er)? (${m
 const date = new RegExp(`(\\d+)(?:er)? (${month}) (\\d{4})`, 'g')
 
 const normalize = value => value.trim().replace(/\s+/gu, ' ')
+
+export const hasTranslation = value => Object.hasOwn(translations, normalize(value))
 
 export function translate(value) {
   const clean = normalize(value)
@@ -66,52 +68,33 @@ export function translate(value) {
   return dated
 }
 
-function localLink(value) {
+function localLink(value, eventRoutes) {
   const match = /^(\/[^?#]*)(.*)$/.exec(value)
   if (!match) return value
   const [, path, suffix] = match
-  return englishPath(path) + suffix
-}
-
-function localSchema(value, origin) {
-  if (Array.isArray(value)) return value.map(item => localSchema(item, origin))
-  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => {
-    if (key === 'inLanguage') return [key, 'en']
-    if (['url', 'item'].includes(key) && item.startsWith(origin + '/')) return [key, origin + localLink(item.slice(origin.length))]
-    if (key === 'jobTitle') return [key, item.map(translate)]
-    if (['name', 'description'].includes(key)) return [key, translate(item)]
-    return [key, localSchema(item, origin)]
-  }))
-  return value
+  return englishPath(path, eventRoutes) + suffix
 }
 
 const textAttributes = ['alt', 'title', 'aria-label', 'placeholder', 'data-video-title']
-const textMeta = /^(?:description|og:(?:title|description|image:alt)|twitter:(?:title|description|image:alt))$/
 
-export function englishDocument(html, site) {
+export function englishDocument(html, eventRoutes) {
   const document = parseDocument(html)
   function visit(node) {
     if (node.type === 'text') node.data = translate(node.data)
     const attributes = node.attribs
     if (attributes) {
       if (node.name === 'html') attributes.lang = 'en'
+      if (node.name === 'head') return
       for (const key of textAttributes) if (attributes[key]) attributes[key] = translate(attributes[key])
-      if (node.name === 'meta' && textMeta.test(attributes.name || attributes.property)) attributes.content = translate(attributes.content)
-      if (attributes.href && !attributes.hreflang) attributes.href = localLink(attributes.href)
+      if (attributes.href && !attributes.hreflang) attributes.href = localLink(attributes.href, eventRoutes)
       if (attributes.action) {
-        attributes.action = attributes.action === '/api/contact' ? '/api/contact?lang=en' : localLink(attributes.action)
+        attributes.action = attributes.action === '/api/contact' ? '/api/contact?lang=en' : localLink(attributes.action, eventRoutes)
       }
-      if (node.name === 'input' && attributes.name === 'page') attributes.value = englishPath(attributes.value)
-      if (node.name === 'script') {
-        if (attributes.type === 'application/ld+json') {
-          node.children[0].data = JSON.stringify(localSchema(JSON.parse(node.children[0].data), site)).replaceAll('<', '\\u003c')
-        }
-        return
-      }
-      if (node.name === 'style') return
+      if (node.name === 'input' && attributes.name === 'page') attributes.value = englishPath(attributes.value, eventRoutes)
+      if (node.name === 'script' || node.name === 'style') return
       if (attributes['data-source-language'] === 'fr') {
         const original = node.children[0]
-        if (original?.type === 'text' && normalize(original.data) && !Object.hasOwn(translations, normalize(original.data))) {
+        if (original?.type === 'text' && normalize(original.data) && !hasTranslation(original.data)) {
           attributes.lang = 'fr'
         }
         delete attributes['data-source-language']
@@ -123,8 +106,7 @@ export function englishDocument(html, site) {
   return render(document, { encodeEntities: 'utf8' })
 }
 
-export function languageAlternates(fr, origin, element) {
-  const en = englishPath(fr)
+export function languageAlternates(fr, origin, element, en = englishPath(fr)) {
   return [['fr', fr], ['en', en], ['x-default', fr]].map(([lang, path]) =>
     `<${element} rel="alternate" hreflang="${lang}" href="${origin + path}"${element === 'link' ? '>' : '/>'}`).join('')
 }
