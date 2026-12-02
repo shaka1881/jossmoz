@@ -211,7 +211,7 @@ function home(list) {
     <div class="actions">${button(voice, 'Découvrir Voice Temple')}</div></div>
     ${photo('handpan-retraite')}
     </div>
-    <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.href === retreat ? 'Explorer la voix, le silence et notre capacité à nous relier' : format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
+    <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.href === retreat ? 'Explorer la voix, le silence et notre capacité à nous relier.' : format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
     ${homeTestimonials()}
     ${photoBand('cercle-panoramique')}

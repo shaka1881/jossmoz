@@ -574,7 +574,7 @@ export const translations = {
   "Le bain de gong avec Coralie": "The gong bath with Coralie",
   "Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.": "Three immersive days to explore your voice, group singing and silence.",
   "Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.": "Take time to listen, meet one another in a different way and get a taste of what it feels like to be one.",
-  "Explorer la voix, le silence et notre capacité à nous relier": "Explore the voice, silence and our ability to connect",
+  "Explorer la voix, le silence et notre capacité à nous relier.": "Explore the voice, silence and our ability to connect.",
   "Artiste, facilitateur, créateur et avant tout un être humain.": "Artist, facilitator, creator and, above all, a human being.",
   "Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.": "I’m a musician, singer and composer. I explore the voice, sound and the ways they bring us together.",
   "À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.": "Through my music, chanting circles, sound journeys and Voice Temple immersions, I create spaces to express ourselves, listen and meet.",
