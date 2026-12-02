@@ -188,7 +188,7 @@ function home(list, isEnglish) {
   const feature = featuredAnnouncement
     ? `<h2>${escape(featuredAnnouncement.title)}</h2><p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
     : `<h2>Voice Temple Retreat</h2><p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence. Prendre le temps de s’écouter, de faire de la place et de goûter ensemble à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
-  const artistIntro = `<section class="wrap feature artist-intro home-band${isEnglish ? '' : ' home-dark'}"><div><h2>Je suis JossMoz</h2><p class="editorial-lead">Artiste, facilitateur, créateur et avant tout un être humain.</p><p>Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.</p><p>À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>`
+  const artistIntro = `<section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p class="editorial-lead">Artiste, facilitateur, créateur et avant tout un être humain.</p><p>Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.</p><p>À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>`
   const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>`
   return `<section class="hero" data-enter>
     <div class="wrap hero-inner">
@@ -214,16 +214,17 @@ function home(list, isEnglish) {
     </div>
     <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
+    ${isEnglish ? '' : homeTestimonials()}
     ${photoBand('cercle-panoramique')}
     ${isEnglish ? retreatFeature : ''}
-    <div class="wrap home-band${isEnglish ? ' home-dark' : ''}">${gallery()}</div>
-    <div class="home-band${isEnglish ? '' : ' home-dark'}"><div class="wrap">
+    <div class="wrap home-band home-dark">${gallery()}</div>
+    <div class="home-band"><div class="wrap">
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     </div></div>
-    <div class="wrap home-band${isEnglish ? ' home-dark' : ''}">${welcomeSection()}</div>
+    <div class="wrap home-band home-dark">${welcomeSection()}</div>
     ${isEnglish ? '' : artistIntro}
-    ${homeTestimonials()}`
+    ${isEnglish ? homeTestimonials() : ''}`
 }
 
 function homeTestimonials() {
