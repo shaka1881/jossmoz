@@ -8,6 +8,7 @@ const monitoredCsp = [
   "frame-src https://challenges.cloudflare.com https://open.spotify.com https://www.youtube-nocookie.com https://www.googletagmanager.com",
   "connect-src 'self' https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com",
   "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com",
+  "media-src 'self' https://audio-ssl.itunes.apple.com",
   "style-src 'self'"
 ]
 

@@ -2,6 +2,12 @@ export const newsletterUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfp0sUwL2
 export const newsletterEmailField = 'entry.669399337'
 export const videoChannel = 'https://www.youtube.com/@jossmozmusic'
 
+export const souffle = {
+  title: 'Souffle Éternel',
+  appleMusic: 'https://music.apple.com/fr/album/souffle-%C3%A9ternel-single/1808478526',
+  preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/dc/7a/8edc7aa7-a4b5-87a5-e9f4-db7df77ab8a4/mzaf_9581163436232518949.plus.aac.p.m4a'
+}
+
 export const album = {
   title: 'The Sound of Yoga',
   releaseDate: '6 février 2026',

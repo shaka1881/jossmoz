@@ -162,7 +162,6 @@ export const identity = {
     ]
   },
   "music": {
-    "subtitle": "Explorer, composer, laisser émerger",
     "sections": [
       [
         "Du métal aux mantras",

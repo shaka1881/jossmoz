@@ -116,8 +116,7 @@ main { min-height: 66vh; }
 .music-feature { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr); }
 .music-feature img { width: 100%; max-width: 490px; }
 
-.music-band { background: var(--paper); padding-block: clamp(2.6rem, 8vw, 7rem); }
-.music-band .music-feature { margin-top: 0; }
+
 .format-image { width: 100%; aspect-ratio: 1.5; object-fit: cover; margin-bottom: 1.15rem; }
 
 .format-detail-image { width: 100%; aspect-ratio: 1.5; object-fit: cover; margin-bottom: 1.2rem; }
@@ -582,3 +581,16 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .home .work-grid h2 { font-size: clamp(1.7rem, 3.4vw, 2.85rem); text-wrap: balance; }
 .event-share :is(a, button) { display: inline-flex; align-items: center; gap: .45rem; }
 .event-share :is(img, svg) { width: .9rem; height: .9rem; flex: none; opacity: .7; }
+
+
+.single-feature { gap: clamp(1.5rem, 5vw, 5rem); }
+.single-cover { width: min(100%, 24rem); justify-self: center; }
+.single-feature audio { display: block; width: min(100%, 27rem); max-width: 100%; }
+.single-caption { margin: .55rem 0; color: var(--muted); font-size: .9rem; }
+.music-approach img { width: min(100%, 15rem); margin-block-start: 1.25rem; }
+.music-album > .music-feature { margin-top: 0; }
+.music-tracks { max-width: 46rem; margin-block-start: clamp(1.75rem, 4vw, 3.5rem); }
+@media (max-width: 800px) {
+  .single-cover { width: min(78vw, 18rem); }
+  .music-approach img { width: min(70vw, 12rem); }
+}

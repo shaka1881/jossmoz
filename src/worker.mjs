@@ -2,7 +2,7 @@ import { documentSecurity, transportHeaders } from './security.mjs'
 import { englishDocument, englishPath, frenchPath, languageAlternates } from './i18n.mjs'
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
-import { album, circleQuote, featuredAnnouncement, homeQuotes, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
+import { album, circleQuote, featuredAnnouncement, homeQuotes, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, souffle, videoChannel } from './editorial.mjs'
 import { indexEvent, metadata, shareImage, site, sitemapPages, structuredData } from './seo.mjs'
 import { eventIdentifier, eventPath, eventPaths } from './event-routes.mjs'
 import { photo, photoBand } from './photos.mjs'
@@ -11,7 +11,6 @@ import { artistUrl, eventsFor } from './events.mjs'
 const email = 'jossmoz.music@gmail.com'
 const instagram = 'https://instagram.com/jossmozmusic'
 const spotify = 'https://open.spotify.com/artist/65zpPVI1K6X0HVoYo8e3L1'
-const souffle = 'https://music.apple.com/fr/album/souffle-%C3%A9ternel-single/1808478526'
 const musicLinks = 'https://linktr.ee/jossmozmusic'
 const voice = '/voice-temple'
 const retreat = voice + '/retraites'
@@ -106,11 +105,17 @@ function releasePlayer(release) {
   </div>`
 }
 
-function albumFeature() {
-  return `<section class="music-band"><div class="wrap feature music-feature album-listening">
-    <div>${photo(album.image, { className: 'album-cover' })}<h2>${album.title}</h2><p>Album · ${album.releaseDate}</p><p>${album.description}</p>
-    ${button('/musique', 'Explorer ma musique', true)}</div>
-    ${releasePlayer(album)}</div></section>`
+function souffleFeature(home = false) {
+  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature" id="souffle-eternel">
+    <img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">
+    <div><p class="format-intention">Une première immersion</p><h2>${souffle.title}</h2>
+    ${home ? '<p class="editorial-lead">Prendre le temps. Faire de l’espace. Se laisser traverser par le son.</p><p>Une invitation à entrer dans mon univers musical.</p>' : ''}
+    <p>Un chant de gratitude pour la Terre, les éléments et la vie. Un hommage au vivant, à ce souffle qui nous traverse et nous relie.</p>
+    <p id="souffle-listen" class="single-caption">Prendre un instant pour écouter</p>
+    <audio controls preload="none" aria-labelledby="souffle-listen" src="${escape(souffle.preview)}"></audio>
+    <p class="single-caption">Extrait de l’album The Sound of Yoga</p>
+    ${home ? button('/musique', 'Découvrir mon univers musical', true) : button(souffle.appleMusic, 'Souffle Éternel sur Apple Music', true)}
+    </div></section>`
 }
 
 function welcomeSection() {
@@ -195,10 +200,11 @@ function home(list) {
       </picture></figure>
     </div>
     </section>
-    <section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>
+    <section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p class="editorial-lead">Artiste, facilitateur, créateur et avant tout un être humain.</p><p>Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.</p><p>À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>
     <section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>
-    <section class="home-band" id="voice-temple"><div class="wrap">
+    ${souffleFeature(true)}
+    <section class="home-band home-dark" id="voice-temple"><div class="wrap">
     <div class="retreat-spread" data-reveal>
     <div><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p><p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
     <div class="actions">${button(voice, 'Découvrir Voice Temple')}</div></div>
@@ -207,19 +213,18 @@ function home(list) {
     <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
     ${photoBand('cercle-panoramique')}
-    ${homeTestimonials()}
-    ${albumFeature()}
-    <div class="home-band home-dark"><div class="wrap">
+    <section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>
+    <div class="wrap home-band home-dark">${gallery()}</div>
+    <div class="home-band"><div class="wrap">
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     </div></div>
-    <div class="wrap home-band">${welcomeSection()}</div>
-    <div class="wrap home-band home-dark">${gallery()}</div>
-    <section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p class="editorial-lead">Artiste, facilitateur, créateur et avant tout un être humain.</p><p>Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.</p><p>À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>`
+    <div class="wrap home-band home-dark">${welcomeSection()}</div>
+    ${homeTestimonials()}`
 }
 
 function homeTestimonials() {
-  return `<section class="home-band home-dark" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
+  return `<section class="home-band" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
     <div class="section-top"><h2 id="home-quotes-title">Ils ont vécu l’expérience</h2><div class="quote-controls" hidden>
       <button type="button" class="button secondary" data-quote-previous aria-controls="home-quotes" aria-label="Témoignage précédent">←</button>
       <button type="button" class="button secondary" data-quote-next aria-controls="home-quotes" aria-label="Témoignage suivant">→</button>
@@ -398,19 +403,28 @@ function privacyPage() {
 }
 
 function musicPage() {
-  return heading('Musique', identity.music.subtitle) +
-    `<section class="feature music-feature music-lead album-listening">
-    <div class="album-artwork">${photo(album.image, { priority: true, className: 'album-cover' })}<h2>${album.title}</h2><p>Album · ${album.releaseDate}</p></div>
+  const [influences, voice] = identity.music.sections
+  return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade') +
+    souffleFeature() +
+    `<section class="content-row music-approach"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2>${photo('portrait-guitare', { sizes: '(max-width: 800px) 85vw, 35vw' })}</div>
+    <div><p class="editorial-lead">J’aime imaginer la musique comme un espace dans lequel on peut entrer, plutôt que comme quelque chose qui défile.</p>
+    <p>À travers mes créations, je cherche à transcrire en studio quelque chose des expériences sonores que nous pouvons vivre ensemble lors des cercles de chants, des voyages sonores et des retraites.</p>
+    <p>Prendre le temps. Faire de l’espace. Laisser un son, une voix ou une mélodie se déployer, sans chercher à les faire entrer dans un format ou une durée prédéfinie.</p>
+    <p>J’aime faire dialoguer les instruments acoustiques et les textures électroniques, les voix et le silence, les chants sacrés et mes propres compositions.</p>
+    <p>Créer une musique qui ne soit pas seulement à écouter, mais aussi à vivre.</p>
+    <p>C’est de cette intention qu’est né <em>The Sound of Yoga</em>.</p></div></section>
+    <section class="music-album" id="album"><div class="feature music-feature music-lead album-listening">
+    <div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>
     ${releasePlayer(album)}
     <div class="album-notes"><p>${album.description}</p>
-    <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p></div></section>
-    <section class="section"><h2>Les morceaux de l’album</h2><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol>
-    <div class="actions">${button(souffle, 'Souffle Éternel sur Apple Music', true)}</div></section>
-    ${identity.music.sections.map(section => editorialSection(section)).join('')}
-    <section class="section closing-section"><h2>Vidéos et sessions live</h2>
+    <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p></div></div>
+    <div id="morceaux" class="music-tracks"><h3>Les morceaux de l’album</h3><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol></div></section>
+    <section class="section closing-section"><p class="format-intention">03 — La musique vivante</p><h2>Sessions live &amp; improvisations</h2>
     <div class="live-video-grid">${liveSessions.map(video => `<article><h3>${escape(video.title)}</h3>
       ${youtubeFilm(video, video.image, '(max-width: 800px) 90vw, 44vw', true)}</article>`).join('')}</div>
-    ${button(videoChannel, 'Voir les vidéos sur YouTube', true)}</section>`
+    ${button(videoChannel, 'Voir les vidéos sur YouTube', true)}</section>
+    <section class="content-row editorial-section"><div><p class="format-intention">04 — Les influences</p><h2>${escape(influences[0])}.</h2></div>
+    <div>${influences[1].map(text => `<p>${escape(text)}</p>`).join('')}<h3>${escape(voice[0])}</h3>${voice[1].map(text => `<p>${escape(text)}</p>`).join('')}</div></section>`
 }
 
 const cookieBanner = `<section class="cookie-banner" aria-labelledby="cookie-title" data-cookie-banner data-gtm="GTM-TQDQ4K3V" data-analytics="G-TFFXHPQ2P6" data-pixel="895026107004635" hidden>
