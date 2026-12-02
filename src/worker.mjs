@@ -201,7 +201,7 @@ function home(list) {
     <section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>
     <section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>
-    <section class="home-dark home-band" id="voice-temple"><div class="wrap">
+    <section class="home-band" id="voice-temple"><div class="wrap">
     <div class="retreat-spread" data-reveal>
     <div><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p><p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
     <div class="actions">${button(voice, 'Découvrir Voice Temple')}</div></div>
@@ -212,11 +212,12 @@ function home(list) {
     ${photoBand('cercle-panoramique')}
     ${homeTestimonials()}
     ${albumFeature()}
-    <div class="home-band home-dark"><div class="wrap home-end">
+    <div class="home-band home-dark"><div class="wrap">
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
-    ${welcomeSection()}</div></div>
-    <div class="wrap home-band">${gallery()}</div>
+    </div></div>
+    <div class="wrap home-band">${welcomeSection()}</div>
+    <div class="wrap home-band home-dark">${gallery()}</div>
     <section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p class="editorial-lead">Artiste, facilitateur, créateur et avant tout un être humain.</p><p>Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.</p><p>À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>`
 }
 
@@ -321,7 +322,7 @@ function relatedEvents(event, upcoming) {
   </section>`
 }
 
-function eventPage(event, shareUrl, archived, isEnglish) {
+function eventPage(event, shareUrl, archived, isEnglish, followingSections) {
   const hasRetreatTicket = event.id === aprilRetreatId
   const showExactCopy = hasRetreatTicket && !isEnglish
   const { tier } = retreatTicket
@@ -348,7 +349,7 @@ function eventPage(event, shareUrl, archived, isEnglish) {
   const paragraphs = (text, sourced = false) => text.split(/\n\s*\n/).map(line => `<p${sourced ? ' data-source-language="fr"' : ''}>${escape(line.trim())}</p>`).join('')
   const section = ([label, content]) => `<section class="event-section"${label === 'Au programme' ? ' id="programme"' : ''}><h2>${escape(label)}</h2>${
     Array.isArray(content) ? `<ul>${content.map(item => `<li>${escape(item)}</li>`).join('')}</ul>` : paragraphs(content)
-  }</section>`
+  }${label === 'Le lieu' && event.venueUrl ? button(event.venueUrl, 'Site de La Fontaine de l’Aube', true) : ''}</section>`
   const visual = event.id === aprilRetreatId
     ? photo('cercle-panoramique', { className: 'event-visual', sizes: '(max-width: 1490px) 90vw, 1320px', priority: true })
     : event.size
@@ -356,28 +357,29 @@ function eventPage(event, shareUrl, archived, isEnglish) {
     : photo(format?.image || 'retraite', { priority: true })
   return `<p class="back-link"><a href="/agenda">Toutes les dates</a></p>` +
     heading(escape(event.title), `${escape(dateLabel(event))}${place ? ' · ' + escape(place) : ''}`) +
-    `${visual}<section class="event-detail"><p class="event-type">${escape(event.type)}${archived ? ' · Rencontre passée' : cancelled ? ' · Date annulée ou reportée' : ''}</p>
+    `${visual}<div class="event-detail"><section class="event-overview"><p class="event-type">${escape(event.type)}${archived ? ' · Rencontre passée' : cancelled ? ' · Date annulée ou reportée' : ''}</p>
     ${hours ? `<p><strong>Horaires</strong> · ${escape(hours)}</p>` : ''}
     ${guests ? `<p><strong>Avec</strong> · ${escape(guests)}</p>` : ''}
     <div class="event-intro">${showExactCopy ? `<p>${retreatTicket.lead}</p>` : paragraphs(event.intro || event.description || '', true)}</div>
     ${available && event.ticket ? `<div class="actions">${button('#inscription', event.id === aprilRetreatId ? 'Informations et inscription' : 'Voir les tarifs et réserver')}${event.id === aprilRetreatId ? button('#programme', 'Voir le programme', true) + button('#contact-form', 'Accueillir une retraite chez toi', true) : ''}</div>` : ''}
+    </section>
     ${event.id === aprilRetreatId && retreatTeaser ? `<section class="event-section"><h2>La retraite en images</h2>${youtubeFilm(retreatTeaser, 'retraite-mouvement')}</section>` : ''}
     ${showExactCopy ? ticketBody() : (event.sections?.map(section).join('') || '')}
-    ${event.venueUrl && !showExactCopy ? button(event.venueUrl, 'Site de La Fontaine de l’Aube', true) : ''}
     ${event.id === aprilRetreatId ? photoBand('retraite-pratique-vocale') + retreatFaq() : ''}
     ${event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
-    <div id="inscription">${available ? (showExactCopy ? ticketPrice : (event.prices ? section(['Tarifs et réservation', event.prices]) : '')) : ''}
+    <section id="inscription">${available ? (showExactCopy ? ticketPrice : (event.prices ? section(['Tarifs et réservation', event.prices]) : '')) : ''}
     <div class="actions">${available && event.ticket ? button(event.ticket, 'Réserver', false, 'billetterie') : button(event.link, 'Voir sur Bandsintown')}
     ${available && event.ticketContact ? button(event.ticketContact, 'Contacter l’organisation', true) : ''}
-    </div></div>
+    </div></section>
     ${!showExactCopy && event.ticketQuotes?.length ? `<section class="event-section event-ticket-quotes"><h2>Ils ont vécu l’expérience</h2><div class="retreat-quotes">${event.ticketQuotes.map(quote => testimonial(quote)).join('')}</div></section>` : ''}
     ${hasRetreatTicket && isEnglish ? `<details class="event-section"><summary>Texte original de la billetterie (en français)</summary>
       <div lang="fr" data-ticket-original><p>${retreatTicket.lead}</p>${ticketBody(false)}${available ? ticketPrice : ''}</div></details>` : ''}
-    <div class="actions event-share">
+    <section class="event-sharing"><div class="actions event-share">
     <button class="button secondary" type="button" data-share hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copier le lien</button>
     <a class="button secondary" href="https://www.facebook.com/sharer/sharer.php?u=${share}"><img src="/images/plateformes/facebook.svg" alt="" width="15" height="15">Partager sur Facebook</a>
     <a class="button secondary" href="https://wa.me/?text=${share}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 18l-1 3 4-1a8.5 8.5 0 1 0-3-2z"/><path d="M9 8c0 3 2 5 5 6l1-1 2 1c0 2-2 3-4 2-3-1-6-4-6-7 0-1 1-2 2-1z"/></svg>Partager sur WhatsApp</a></div><p role="status" data-share-status></p>
-    ${format ? button(format.href, 'Découvrir ce format Voice Temple', true) : ''}</section>`
+    ${format ? button(format.href, 'Découvrir ce format Voice Temple', true) : ''}</section>
+    ${followingSections}</div>`
 }
 
 function retreatFaq() {
@@ -586,9 +588,8 @@ export default {
         if (archived) event = (await eventsFor(env, 'past')).list.find(item => item.id === id)
         if (event) {
           title = event.title
-          body = eventPage(event, origin + (isEnglish ? englishPath(path) : path), archived, isEnglish)
-          if (event.type === 'Retraite') body += contactForm('retreat', path, siteKey)
-          body += relatedEvents(event, upcoming)
+          const form = event.type === 'Retraite' ? contactForm('retreat', path, siteKey) : ''
+          body = eventPage(event, origin + (isEnglish ? englishPath(path) : path), archived, isEnglish, form + relatedEvents(event, upcoming))
         } else {
           status = 404
           title = 'Page introuvable'
