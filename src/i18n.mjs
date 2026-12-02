@@ -94,6 +94,7 @@ export function englishDocument(html, site) {
     if (node.type === 'text') node.data = translate(node.data)
     const attributes = node.attribs
     if (attributes) {
+      if (Object.hasOwn(attributes, 'data-ticket-original')) return
       if (node.name === 'html') attributes.lang = 'en'
       for (const key of textAttributes) if (attributes[key]) attributes[key] = translate(attributes[key])
       if (node.name === 'meta' && textMeta.test(attributes.name || attributes.property)) attributes.content = translate(attributes.content)

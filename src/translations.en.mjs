@@ -561,6 +561,7 @@ export const translations = {
   "Les options et leurs tarifs sont indiqués sur Billetweb. Le bain de gong est facultatif.": "See Billetweb for ticket options and prices. The gong bath is optional.",
   "Ils ont vécu l’expérience": "In their own words",
   "Autres événements": "Other events",
+  "Texte original de la billetterie (en français)": "Original ticketing page text (in French)",
   "Découvrir les retraites Voice Temple": "Discover the Voice Temple retreats",
   "« Une première pour moi… et certainement pas la dernière ! Une connexion et une énergie magnifiques que tu as initiées. Gratitude et Namasté. »": "“A first for me… and certainly not the last! You brought about such a beautiful connection and energy. Gratitude and Namasté.”",
   "« Un cercle magnifique… un cœur grand ouvert et une voix qui transporte. Merci pour ce moment sacré plein d’amour et de partage. »": "“A beautiful circle… a wide-open heart and a voice that carries you away. Thank you for this sacred moment of love and sharing.”",
