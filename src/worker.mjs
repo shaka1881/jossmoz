@@ -198,7 +198,7 @@ function home(list) {
       <figure class="hero-image"><picture>
         <source media="(min-width: 801px)" sizes="100vw" width="1920" height="1080"
           srcset="/images/portrait-yeux-fermes-large-1200.webp 1200w, /images/portrait-yeux-fermes-large-1600.webp 1600w, /images/portrait-yeux-fermes-large-1920.webp 1920w">
-        ${photo('portrait-yeux-fermes', { className: 'hero-portrait', sizes: '90vw', priority: true })}
+        ${photo('portrait-yeux-fermes', { className: 'hero-portrait', sizes: '100vw', priority: true })}
       </picture></figure>
     </div>
     </section>

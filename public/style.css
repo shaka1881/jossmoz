@@ -798,8 +798,23 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .site-refined .site-header nav a { letter-spacing: .075em; }
 }
 @media (max-width: 800px) {
-  .site-refined .hero-inner { gap: 1.1rem; padding-block-end: 1.85rem; }
-  .site-refined .hero-portrait { aspect-ratio: 1.55; object-position: right 28%; }
+  .site-refined .hero-inner { gap: 0; padding-block: 0 1.85rem; }
+  .site-refined .hero-image {
+    position: relative;
+    width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
+  }
+  .site-refined .hero-portrait {
+    height: clamp(14rem, 76vw, 29rem);
+    object-position: right 30%;
+  }
+  .site-refined .hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--night), transparent 49%);
+  }
+  .site-refined .hero-copy { position: relative; z-index: 1; margin-block-start: -1.5rem; }
   .site-refined .page-photo img { aspect-ratio: 1.6; }
   .site-refined .artist-intro img { justify-self: start; }
   .site-refined .photo-band--guitare-cascade img,
