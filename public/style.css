@@ -264,10 +264,9 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 :is(
   .home-dark,
   .inner-page > section:nth-of-type(odd),
-  .event-detail > :nth-child(odd of section),
+  .event-detail > :is(.event-overview, .related-events),
   .home + .newsletter,
-  .inner-page:has(> section:nth-last-of-type(1):nth-of-type(even)) + .newsletter,
-  .inner-page:has(.event-detail > :nth-last-child(1 of section):nth-child(even of section)) + .newsletter
+  .inner-page:has(> section:nth-last-of-type(1):nth-of-type(even)) + .newsletter
 ) {
   --ink: var(--white);
   --muted: #decdb9;
@@ -743,6 +742,14 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .site-refined :is(.home-band, .inner-page > section, .event-detail > section, .newsletter-inner) {
   padding-block: var(--band-space);
 }
+/* Keep the ticket information on a single surface between the overview and related dates. */
+.site-refined .event-detail > section:not(.event-overview, .related-events) {
+  padding-block: clamp(1.35rem, 3vw, 2.5rem);
+}
+.event-detail > :is(.event-section, #inscription, .event-ticket-quotes, .event-sharing) + section:not(.related-events) {
+  border-top: 1px solid var(--line);
+}
+
 .site-refined .page-heading {
   padding-block: clamp(1.65rem, 4.2vw, 4rem);
   gap: clamp(1.15rem, 3.75vw, 3.75rem);
