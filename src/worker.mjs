@@ -405,8 +405,20 @@ function privacyPage() {
     <section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function musicPage() {
+function musicPage(isEnglish) {
   const [influences, voice] = identity.music.sections
+  const artwork = `<div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>`
+  const notes = `<div class="album-notes"><p>${album.description}</p>
+    <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p></div>`
+  const tracks = `<div id="morceaux" class="music-tracks"><h3>Les morceaux de l’album</h3><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol></div>`
+  const player = releasePlayer(album)
+  const albumLayout = isEnglish
+    ? `<div class="feature music-feature music-lead album-listening">
+    ${artwork}
+    ${player}
+    ${notes}</div>
+    ${tracks}`
+    : `<div class="music-album-grid"><div>${artwork}${notes}</div><div>${player}${tracks}</div></div>`
   return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade') +
     souffleFeature() +
     `<section class="content-row music-approach"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2>${photo('portrait-guitare', { sizes: '(max-width: 800px) 85vw, 35vw' })}</div>
@@ -416,12 +428,7 @@ function musicPage() {
     <p>J’aime faire dialoguer les instruments acoustiques et les textures électroniques, les voix et le silence, les chants sacrés et mes propres compositions.</p>
     <p>Créer une musique qui ne soit pas seulement à écouter, mais aussi à vivre.</p>
     <p>C’est de cette intention qu’est né <em>The Sound of Yoga</em>.</p></div></section>
-    <section class="music-album" id="album"><div class="feature music-feature music-lead album-listening">
-    <div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>
-    ${releasePlayer(album)}
-    <div class="album-notes"><p>${album.description}</p>
-    <p>Puja Prema et Kiane Maria ont prêté leur voix à l’album. On y entend aussi le piano et le violon de Cédric Moulié, et les violons de Ferenz Kallos et de Stéphanie Valentin.</p></div></div>
-    <div id="morceaux" class="music-tracks"><h3>Les morceaux de l’album</h3><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol></div></section>
+    <section class="music-album" id="album">${albumLayout}</section>
     <section class="section closing-section"><p class="format-intention">03 — La musique vivante</p><h2>Sessions live &amp; improvisations</h2>
     <div class="live-video-grid">${liveSessions.map(video => `<article><h3>${escape(video.title)}</h3>
       ${youtubeFilm(video, video.image, '(max-width: 800px) 90vw, 44vw', true)}</article>`).join('')}</div>
@@ -487,7 +494,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   <header class="site-header">
   ${promotion ? `<aside class="retreat-banner" aria-label="Prochaine retraite"><a href="${event?.id === promotion.id ? '#inscription' : eventPath(promotion)}"><span>Voice Temple Retreat</span><span>${escape(dateLabel(promotion))} · Luberon</span><strong>${event?.id === promotion.id ? 'S’inscrire' : 'Découvrir'} <span aria-hidden="true">→</span></strong></a></aside>` : ''}
   <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav>${switcher}</div></header>
-  <main tabindex="-1" class="${path === '/' ? 'home' : 'wrap inner-page'}" id="contenu">${body}</main>
+  <main tabindex="-1" class="${path === '/' ? 'home' : `wrap inner-page${path === '/musique' && !isEnglish ? ' music-page-fr' : ''}`}" id="contenu">${body}</main>
   ${status === 200 ? newsletterSection() : ''}
   ${siteFooter(tagManagerEnabled)}
   ${tagManagerEnabled ? cookieBanner : ''}
@@ -591,7 +598,7 @@ export default {
           ['Technique et live', 'Tu prépares une première scène ou un nouveau set ? On organise ton matériel et on répète les gestes dont tu auras besoin en public.']
         ], 'instruments', `<div class="editorial-bridge"><p class="editorial-lead">Au studio, on donne forme à ton projet. En accompagnement, tu développes les compétences pour avancer à ton rythme et gagner en autonomie.</p>${button('#contact-form', 'Parle-moi de ton besoin', true)}</div>`) + contactForm('coaching', path, siteKey) + button('/studio', 'Découvrir le studio', true)
         break
-      case '/musique': title = 'Musique'; body = musicPage() + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
+      case '/musique': title = 'Musique'; body = musicPage(isEnglish) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos':
         title = 'À propos'
         body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil') +

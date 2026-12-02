@@ -594,3 +594,92 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .single-cover { width: min(78vw, 18rem); }
   .music-approach img { width: min(70vw, 12rem); }
 }
+
+.music-page-fr > .page-heading,
+.music-page-fr > section {
+  padding-block: clamp(1.75rem, 3.8vw, 3.75rem);
+}
+.music-page-fr > .page-heading {
+  gap: clamp(1.15rem, 3.8vw, 4rem);
+}
+.music-page-fr .page-photo img {
+  aspect-ratio: 1.8;
+  max-height: 23rem;
+  object-position: 35% 45%;
+}
+.music-page-fr :is(.single-feature, .content-row, .live-video-grid) {
+  gap: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+.music-page-fr .single-feature {
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
+}
+.music-page-fr .single-cover {
+  width: min(100%, 19rem);
+}
+.music-page-fr .music-approach img {
+  width: min(100%, 13rem);
+}
+.music-page-fr .music-album {
+  color: var(--white);
+  background: var(--night);
+  border-image: linear-gradient(var(--night), var(--night)) fill 0 / 0 / 0 100vw;
+}
+.music-page-fr .music-album h2 {
+  color: var(--white);
+}
+.music-page-fr .music-album-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: clamp(1.35rem, 5vw, 5.5rem);
+  align-items: start;
+}
+.music-page-fr .music-album .album-cover {
+  width: min(100%, 17rem);
+  margin-block: 0 .75rem;
+}
+.music-page-fr .album-notes {
+  margin-block-start: 1rem;
+  max-width: 44ch;
+}
+.music-page-fr .release-player-prompt {
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  border-block: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+}
+.music-page-fr .release-player-prompt p,
+.music-page-fr .release-platform {
+  color: var(--white);
+}
+.music-page-fr .release-platform {
+  padding-inline: .25rem;
+  background: transparent;
+}
+.music-page-fr .release-platform img {
+  filter: brightness(0) invert(1);
+}
+.music-page-fr .release-platform:hover,
+.music-page-fr .release-platform-support {
+  color: var(--gold);
+}
+.music-page-fr .music-tracks {
+  margin-block-start: clamp(1.35rem, 2.8vw, 2.5rem);
+}
+.music-page-fr .releases li a {
+  padding-block: .62rem;
+}
+.music-page-fr .retreat-quotes {
+  margin-block: 1rem 0;
+}
+@media (max-width: 800px) {
+  .music-page-fr :is(.single-feature, .music-album-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .music-page-fr .single-cover {
+    width: min(58vw, 14rem);
+    justify-self: start;
+  }
+  .music-page-fr .music-approach img {
+    width: min(55vw, 10rem);
+  }
+}
