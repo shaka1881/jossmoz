@@ -692,5 +692,10 @@ export const translations = {
   "Les différentes dimensions peuvent naturellement se rencontrer : la voix, les instruments, la création et la technique.": "Voice, instruments, creativity and technical skills can naturally overlap.",
   "Les rencontres peuvent être ponctuelles ou s’inscrire dans un accompagnement plus régulier, en présentiel à La Basthus ou à distance selon la nature du travail.": "We can meet once or work together more regularly, in person at La Basthus or remotely, depending on what we’re working on.",
   "Qu’aimerais-tu explorer ?": "What would you like to explore?",
-  "Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.": "Tell me about your journey, what interests you, what questions you have or what you’d like to develop. We’ll find a way to work together."
+  "Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.": "Tell me about your journey, what interests you, what questions you have or what you’d like to develop. We’ll find a way to work together.",
+  "Au service de ta créativité.": "Here to support your creativity.",
+  "Je mets aussi mon expérience de musicien, de créateur et de facilitateur au service de ton expression et de tes projets artistiques.": "I also draw on my experience as a musician, creator and facilitator to support your expression and artistic projects.",
+  "Donner corps à l’invisible.": "Giving shape to the invisible.",
+  "Un espace de création, d’enregistrement et d’exploration musicale.": "A space to create, record and explore music.",
+  "JossMoz à l’écoute, assis au milieu du cercle pendant une retraite Voice Temple": "JossMoz sitting and listening in the circle at a Voice Temple retreat"
 }

@@ -186,7 +186,7 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list, showCreativeIntro) {
+function home(list) {
   const feature = featuredAnnouncement
     ? `<h2>${escape(featuredAnnouncement.title)}</h2><p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
     : `<h2>Voice Temple Retreat</h2><p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
@@ -220,9 +220,9 @@ function home(list, showCreativeIntro) {
     ${photoBand('cercle-panoramique')}
     <div class="wrap home-band home-dark">${gallery()}</div>
     <div class="home-band"><div class="wrap">
-    ${showCreativeIntro ? `<header class="creative-intro"><h2>Au service de ta créativité.</h2>
+    <header class="creative-intro"><h2>Au service de ta créativité.</h2>
       <p>Je mets aussi mon expérience de musicien, de créateur et de facilitateur au service de ton expression et de tes projets artistiques.</p>
-    </header>` : ''}
+    </header>
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     </div></div>
@@ -283,9 +283,9 @@ function voicePage(list) {
     experienceInvitations('voice')
 }
 
-function retreatPage(list, immersive) {
+function retreatPage(list) {
   const [intro, space, practice] = identity.retreat.sections
-  return heading('Voice Temple Retreats', identity.retreat.subtitle, 'retraite', undefined, undefined, immersive ? 'retreat' : false) +
+  return heading('Voice Temple Retreats', identity.retreat.subtitle, 'retraite', undefined, undefined, 'retreat') +
     `<section class="content-row retreat-feature" id="dates-retraite"><h2>La prochaine retraite</h2><div>${upcomingRetreat(list, '<p>La prochaine date sera annoncée dans l’agenda.</p>')}</div></section>
     <section class="editorial-statement"><h2>${escape(practice[0])}</h2></section>
     ${editorialSection(intro)}
@@ -296,10 +296,10 @@ function retreatPage(list, immersive) {
     <section class="section"><h2>Explorer Voice Temple</h2><div class="actions">${button(formats[1].href, 'Cercles de chant', true)}${button(formats[2].href, 'Voyages sonores et sensoriels', true)}</div></section>` + experienceInvitations('retreat')
 }
 
-function formatPage(format, list, immersive) {
+function formatPage(format, list) {
   const circle = format.id === 'cercles'
   const content = circle ? identity.circles : identity.journeys
-  return heading(escape(content.title), content.subtitle, format.image, undefined, undefined, immersive ? format.id : false) +
+  return heading(escape(content.title), content.subtitle, format.image, undefined, undefined, format.id) +
     `<div class="actions editorial-dates">${button('#prochaines-dates', 'Voir les prochaines dates', true)}</div>
     ${content.sections.map(section => editorialSection(section)).join('')}
     <section class="section retreat-feedback"><h2>Un retour d’expérience</h2><div class="retreat-quotes">${testimonial(circle ? circleQuote : sensoryQuote)}</div></section>
@@ -411,11 +411,8 @@ const creationSteps = [
   ['04 · Finaliser', 'Mixage & mastering', 'Travailler l’équilibre, la profondeur, l’espace et la cohérence sonore pour donner à chaque morceau sa forme finale et le préparer à rencontrer ses auditeurs.']
 ]
 
-function studioPage(immersive) {
-  const opening = immersive
-    ? heading('Voice Temple Studio', 'Donner corps à l’invisible.', 'handpan-retraite', undefined, 'Un espace de création, d’enregistrement et d’exploration musicale.', 'studio')
-    : heading('Voice Temple Studio', 'Et si on donnait vie à ta musique ?', 'harmonium-scene', 'Création · Enregistrement · Résidence')
-  return opening +
+function studioPage() {
+  return heading('Voice Temple Studio', 'Donner corps à l’invisible.', 'handpan-retraite', undefined, 'Un espace de création, d’enregistrement et d’exploration musicale.', 'studio') +
     serviceChapter('01 — L’intention', 'De l’idée à la matière sonore.', [
       'Ce qui me passionne dans la création musicale, c’est ce passage de l’invisible au tangible. Donner une forme sonore à une émotion, une intention, une mélodie.',
       'Au fil de mon parcours, j’ai développé une approche qui mêle sensibilité artistique, composition, pratique instrumentale, production et ingénierie du son.',
@@ -473,8 +470,8 @@ const coachingTopics = [
   ]]
 ]
 
-function coachingPage(immersive) {
-  return heading('Accompagnements', 'Explorer, créer et trouver sa liberté musicale.', immersive ? 'accompagnement-cercle' : 'portrait-guitare', 'Rencontres individuelles · Sur mesure', 'Des accompagnements individuels pour explorer la voix, les instruments, la création musicale et les outils du son, à partir de tes envies et de là où tu en es.', immersive) +
+function coachingPage() {
+  return heading('Accompagnements', 'Explorer, créer et trouver sa liberté musicale.', 'accompagnement-cercle', 'Rencontres individuelles · Sur mesure', 'Des accompagnements individuels pour explorer la voix, les instruments, la création musicale et les outils du son, à partir de tes envies et de là où tu en es.', true) +
     serviceChapter('01 — Ma démarche', 'Partir de là où tu en es.', [
       'J’ai beaucoup appris en expérimentant, en écoutant, en jouant avec d’autres musiciens et en explorant les multiples dimensions de la musique et du son.',
       'Aujourd’hui, j’ai envie de transmettre ce que j’ai découvert au fil de ce chemin.',
@@ -506,7 +503,7 @@ function privacyPage() {
     <section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function musicPage(immersive) {
+function musicPage() {
   const [influences, voice] = identity.music.sections
   const artwork = `<div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>`
   const notes = `<div class="album-notes"><p>${album.description}</p>
@@ -514,7 +511,7 @@ function musicPage(immersive) {
   const tracks = `<div id="morceaux" class="music-tracks"><h3>Les morceaux de l’album</h3><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol></div>`
   const player = releasePlayer(album)
   const albumLayout = `<div class="music-album-grid"><div>${artwork}${notes}</div><div>${player}${tracks}</div></div>`
-  return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade', undefined, undefined, immersive ? 'music' : false) +
+  return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade', undefined, undefined, 'music') +
     souffleFeature() +
     `<section class="content-row music-approach"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2>${photo('portrait-guitare', { sizes: '(max-width: 800px) 85vw, 35vw' })}</div>
     <div><p class="editorial-lead">J’aime imaginer la musique comme un espace dans lequel on peut entrer, plutôt que comme quelque chose qui défile.</p>
@@ -655,7 +652,7 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list, preview && !isEnglish); break
+      case '/': body = home(list); break
       case '/agenda':
         title = 'Agenda'
         body = agendaPage(url, list, live) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
@@ -665,32 +662,32 @@ export default {
         body = heading(title, 'Les lieux où nous nous sommes retrouvés pour chanter et écouter ensemble.') + eventRows([...list].reverse()) + button('/agenda', 'Voir les prochaines dates', true)
         break
       case voice: title = 'Voice Temple'; body = voicePage(list); break
-      case retreat: title = 'Voice Temple Retreats'; body = retreatPage(list, preview && !isEnglish) + contactForm('retreat', path, siteKey); break
+      case retreat: title = 'Voice Temple Retreats'; body = retreatPage(list) + contactForm('retreat', path, siteKey); break
       case formats[1].href:
       case formats[2].href: {
         const format = formats.find(item => item.href === path)
         title = format.title
-        body = formatPage(format, list, preview && !isEnglish) + contactForm(format.id === 'cercles' ? 'circle' : 'sound', path, siteKey)
+        body = formatPage(format, list) + contactForm(format.id === 'cercles' ? 'circle' : 'sound', path, siteKey)
         break
       }
       case '/studio':
         title = 'Voice Temple Studio'
-        body = studioPage(preview && !isEnglish) + contactForm(
+        body = studioPage() + contactForm(
           ['production', 'arrangements'].includes(url.searchParams.get('projet')) ? url.searchParams.get('projet') : 'studio', path, siteKey, undefined,
           ['Parlons de ta musique', 'Une mélodie, quelques mots, une composition déjà aboutie ou simplement une envie de créer ? Raconte-moi où tu en es et imaginons ensemble la suite.']
         ) + button('/accompagnements', 'Découvrir les accompagnements', true)
         break
       case '/accompagnements':
         title = 'Accompagnements'
-        body = coachingPage(preview && !isEnglish) + contactForm(
+        body = coachingPage() + contactForm(
           'coaching', path, siteKey, undefined,
           ['Qu’aimerais-tu explorer ?', 'Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.']
         ) + button('/studio', 'Découvrir le studio', true)
         break
-      case '/musique': title = 'Musique'; body = musicPage(preview && !isEnglish) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
+      case '/musique': title = 'Musique'; body = musicPage() + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos':
         title = 'À propos'
-        body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil', undefined, undefined, preview && !isEnglish ? 'about' : false) +
+        body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil', undefined, undefined, 'about') +
           `<section class="editorial-statement artist-statement"><h2>${artistStatement}</h2></section>` +
           identity.about.sections.map((section, index) => {
             if (index === 2) return editorialSection(section, `<div class="actions">${button(voice, 'Découvrir Voice Temple', true)}${button('/musique', 'Écouter The Sound of Yoga', true)}</div>`) + photoBand('retraite-mains') +

@@ -7,14 +7,14 @@ export const site = 'https://jossmoz.com'
 // Each entry pairs an editorially written FR/EN search title and description with its existing artwork.
 const pages = {
   '/': [
-    ['JossMoz · Musicien, chanteur et Yoga du Son', 'Découvre JossMoz, musicien, chanteur et compositeur. Écoute ses créations et retrouve ses cercles de chants, voyages sonores et retraites Voice Temple.'],
-    ['JossMoz · Music, Chanting and Sound Yoga', 'Meet JossMoz, a musician, singer and composer. Listen to his music and find upcoming chanting circles, sound journeys and Voice Temple retreats.'],
+    ['JossMoz · Musicien, chanteur et Yoga du Son', 'Écoute Souffle Éternel et retrouve les prochaines retraites Voice Temple, les cercles de chants et les voyages sonores de JossMoz, musicien et compositeur.'],
+    ['JossMoz · Music, Chanting and Sound Yoga', 'Listen to Souffle Éternel and find upcoming Voice Temple retreats, chanting circles and sound journeys with JossMoz, musician and composer.'],
     'portrait-yeux-fermes', 'Portrait de JossMoz, les yeux fermés dans une lumière dorée'
   ],
   '/voice-temple': [
     ['Voice Temple · Cercles, voyages sonores et retraites', 'Voice Temple, le temple itinérant de la voix de JossMoz. Découvre les cercles de chants, les voyages sensoriels et les retraites autour de la voix.'],
     ['Voice Temple · Chanting, Sound Journeys and Retreats', 'Explore JossMoz’s travelling temple for the voice through chanting circles, immersive sound journeys and retreats devoted to voice and listening.'],
-    'retraite', 'Participants à une retraite Voice Temple'
+    'cercle-panoramique', 'Les participants assis en cercle autour de JossMoz lors d’une retraite Voice Temple'
   ],
   '/voice-temple/retraites': [
     ['Retraites de chant et Yoga du Son · Voice Temple', 'Trois jours pour explorer ta voix avec JossMoz, entre chant collectif, yoga du son, méditation et silence. Découvre l’esprit des retraites et les prochaines dates.'],
@@ -44,16 +44,16 @@ const pages = {
   '/studio': [
     ['Studio d’enregistrement dans les Hautes-Alpes · Voice Temple', 'Donne vie à ton projet musical avec JossMoz à La Basthus. Découvre l’enregistrement de voix et d’instruments, les arrangements et les résidences créatives.'],
     ['Recording Studio in the French Alps · Voice Temple', 'Develop your music with JossMoz at La Basthus in the Hautes-Alpes, from arranging and recording vocals and instruments to creative residencies.'],
-    'guitare', 'JossMoz chante et joue de la guitare'
+    'handpan-retraite', 'JossMoz joue du handpan lors d’une retraite Voice Temple'
   ],
   '/accompagnements': [
     ['Accompagnement vocal et musical individuel', 'Explore ta voix, la composition, l’enregistrement ou le jeu en live avec JossMoz. Des séances individuelles adaptées à ton projet et à ta pratique.'],
     ['One-to-One Voice and Music Coaching', 'Work one-to-one with JossMoz on singing, songwriting, recording or live performance, with sessions shaped around your practice and goals.'],
-    'instruments', 'JossMoz joue et chante sur scène'
+    'accompagnement-cercle', 'JossMoz à l’écoute, assis au milieu du cercle pendant une retraite Voice Temple'
   ],
   '/musique': [
-    ['The Sound of Yoga · Musique et mantras de JossMoz', 'Écoute The Sound of Yoga, l’album de JossMoz, entre mantras, chant et musique contemplative. Découvre ses morceaux, ses plateformes et ses sessions live.'],
-    ['The Sound of Yoga · JossMoz Music and Mantras', 'Listen to The Sound of Yoga, an album of mantras and contemplative music by JossMoz. Explore the tracks, streaming platforms and live sessions.'],
+    ['The Sound of Yoga · Musique et mantras de JossMoz', 'Écoute Souffle Éternel et The Sound of Yoga, l’album de mantras et de musique contemplative de JossMoz. Retrouve ses sessions live et ses plateformes d’écoute.'],
+    ['The Sound of Yoga · JossMoz Music and Mantras', 'Listen to Souffle Éternel and The Sound of Yoga, JossMoz’s album of mantras and contemplative music. Explore live sessions and listening platforms.'],
     'the-sound-of-yoga', 'Pochette de The Sound of Yoga, album de JossMoz'
   ],
   '/a-propos': [
@@ -199,10 +199,10 @@ export function structuredData(path, meta, event, { isEnglish, archived, canonic
       byArtist: artistRef
     })
   }
-  if (path === '/studio') {
-    const id = site + '/studio#service'
+  if (path === '/studio' || path === '/accompagnements') {
+    const id = site + path + '#service'
     page.mainEntity = { '@id': id }
-    graph.push({ '@type': 'Service', '@id': id, name: 'Voice Temple Studio', url: canonical, description, provider: artistRef, areaServed: { '@type': 'AdministrativeArea', name: 'Hautes-Alpes' } })
+    graph.push({ '@type': 'Service', '@id': id, name: path === '/studio' ? 'Voice Temple Studio' : name.split(' | ')[0], url: canonical, description, provider: artistRef, areaServed: path === '/studio' ? { '@type': 'AdministrativeArea', name: 'Hautes-Alpes' } : undefined })
   }
   if (path !== '/') {
     const parent = path.startsWith('/voice-temple/') ? ['/voice-temple', 'Voice Temple'] : event || path === '/agenda/archives' ? ['/agenda', 'Agenda'] : null
