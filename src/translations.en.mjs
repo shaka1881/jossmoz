@@ -561,7 +561,6 @@ export const translations = {
   "Les options et leurs tarifs sont indiqués sur Billetweb. Le bain de gong est facultatif.": "See Billetweb for ticket options and prices. The gong bath is optional.",
   "Ils ont vécu l’expérience": "In their own words",
   "Autres événements": "Other events",
-  "Texte original de la billetterie (en français)": "Original ticketing page text (in French)",
   "Découvrir les retraites Voice Temple": "Discover the Voice Temple retreats",
   "« Une première pour moi… et certainement pas la dernière ! Une connexion et une énergie magnifiques que tu as initiées. Gratitude et Namasté. »": "“A first for me… and certainly not the last! You brought about such a beautiful connection and energy. Gratitude and Namasté.”",
   "« Un cercle magnifique… un cœur grand ouvert et une voix qui transporte. Merci pour ce moment sacré plein d’amour et de partage. »": "“A beautiful circle… a wide-open heart and a voice that carries you away. Thank you for this sacred moment of love and sharing.”",
@@ -569,5 +568,17 @@ export const translations = {
   "Contacter l’organisation": "Contact the organiser",
   "Site de La Fontaine de l’Aube": "La Fontaine de l’Aube website",
   "Voir les tarifs et réserver": "See prices and book",
-  "Le bain de gong avec Coralie": "The gong bath with Coralie"
+  "Le bain de gong avec Coralie": "The gong bath with Coralie",
+  "Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence. Prendre le temps de s’écouter, de faire de la place et de goûter ensemble à l’expérience de l’unité.": "Three days to immerse yourself in your voice, group singing and silence. Time to listen, make room and discover what it feels like to be one.",
+  "Artiste, facilitateur, créateur et avant tout un être humain.": "Artist, facilitator, creator and, above all, a human being.",
+  "Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.": "I’m a musician, singer and composer. I explore the voice, sound and the ways they bring us together.",
+  "À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.": "Through my music, chanting circles, sound journeys and Voice Temple immersions, I create spaces to express ourselves, listen and meet.",
+  "Accompagnement": "Coaching",
+  "Réserver": "Book",
+  "La naissance de Voice Temple Studio": "How Voice Temple Studio began",
+  "Au fil des années, j’ai développé une pratique à la croisée de la voix, des instruments, de la composition et de la production musicale.": "Over the years, my practice has grown to bring together voice, instruments, composition and music production.",
+  "Aujourd’hui, j’ai envie de mettre cette expérience au service de mes propres créations, mais aussi de celles des autres. C’est dans cet esprit qu’est né Voice Temple Studio, un espace pour explorer, créer, enregistrer et donner vie à des projets musicaux et sonores.": "I now want to bring that experience to my own work and to other people’s projects. That’s how Voice Temple Studio began, a space to explore, create, record and bring music and sound projects to life.",
+  "Les Rencontres du Vivant sont nées après huit éditions d’Automne & Printemps Alchimique. Ce nouveau rendez-vous, plus intime et régulier, fait place au mouvement, à la voix et à la joie d’être vivant.": "Les Rencontres du Vivant grew out of eight editions of Automne & Printemps Alchimique. The new gatherings are smaller and more frequent, with room for movement, the voice and the joy of being alive.",
+  "Puja Prema et JossMoz se retrouvent autour d’une même intention : ouvrir, par la vibration et le chant, un chemin vers le cœur.": "Puja Prema and JossMoz share an intention: to open a path to the heart through vibration and singing.",
+  "L’album The Sound of Yoga permet de prolonger l’écoute chez soi.": "The album The Sound of Yoga is a way to keep listening at home."
 }

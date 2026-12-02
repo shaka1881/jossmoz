@@ -100,6 +100,13 @@ export const identity = {
       ]
     ]
   },
+  "studioOrigin": [
+    "La naissance de Voice Temple Studio",
+    [
+      "Au fil des années, j’ai développé une pratique à la croisée de la voix, des instruments, de la composition et de la production musicale.",
+      "Aujourd’hui, j’ai envie de mettre cette expérience au service de mes propres créations, mais aussi de celles des autres. C’est dans cet esprit qu’est né Voice Temple Studio, un espace pour explorer, créer, enregistrer et donner vie à des projets musicaux et sonores."
+    ]
+  ],
   "about": {
     "title": "De la guitare électrique au temple de la voix",
     "sections": [

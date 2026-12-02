@@ -37,7 +37,7 @@ export const eventDetails = {
         'Sur place, selon les disponibilités : chambre de 3 ou 4 lits à 25 € par personne et par nuit, chambre double à 35 € par personne et par nuit.',
         'Location de draps et taie d’oreiller : 10 €. Tu peux aussi te loger à proximité.'
       ]],
-      ['Qui guide la retraite ?', 'JossMoz est musicien multi-instrumentiste, explorateur vocal, enseignant en yoga du son et fondateur de Voice Temple. Il guide des cercles et des voyages sensoriels en France et en Europe.']
+      ['Qui guide la retraite ?', 'JossMoz est musicien multi-instrumentiste, explorateur vocal, enseignant en yoga du son et fondateur de Voice Temple. Il guide des cercles et des voyages sensoriels en France et en Europe.\n\nL’album The Sound of Yoga permet de prolonger l’écoute chez soi.']
     ],
     prices: [
       'Stage : 230 €, dont 150 € d’acompte à la réservation. Le solde de 80 € se règle avant la retraite ou sur place.',
@@ -47,7 +47,7 @@ export const eventDetails = {
   '109049192': {
     ticket: helloasso + 'chetana-kunj/evenements/cercle-de-chants-odyssee-sonore-lille-13-12',
     size: [1080, 607],
-    intro: 'Puja Prema et JossMoz se retrouvent à Bersée pour une journée qui mêle yin yoga, voyage sensoriel et chant collectif. Les trois pratiques sont ouvertes à tous les niveaux.',
+    intro: 'Puja Prema et JossMoz se retrouvent à Bersée pour une journée qui mêle yin yoga, voyage sensoriel et chant collectif. Les trois pratiques sont ouvertes à tous les niveaux.\n\nPuja Prema et JossMoz se retrouvent autour d’une même intention : ouvrir, par la vibration et le chant, un chemin vers le cœur.',
     sections: [
       ['Le programme', [
         '14 h–16 h · Yin yoga cérémoniel avec Puja Prema. Une pratique autour de l’eau et des cinq éléments, portée par les postures, la voix et les instruments.',
@@ -71,7 +71,7 @@ export const eventDetails = {
     start: '2026-12-12T15:30:00+01:00',
     guests: ['Puja Prema'],
     size: [1120, 630],
-    intro: 'Les Rencontres du Vivant réunissent mouvement libre et chant collectif à Paris 15ᵉ. Tu peux participer à l’après-midi entier ou venir uniquement pour le cercle de Puja Prema et JossMoz.',
+    intro: 'Les Rencontres du Vivant réunissent mouvement libre et chant collectif à Paris 15ᵉ. Tu peux participer à l’après-midi entier ou venir uniquement pour le cercle de Puja Prema et JossMoz.\n\nLes Rencontres du Vivant sont nées après huit éditions d’Automne & Printemps Alchimique. Ce nouveau rendez-vous, plus intime et régulier, fait place au mouvement, à la voix et à la joie d’être vivant.',
     sections: [
       ['Le programme', [
         '15 h 30–17 h · Danse tes mondes avec Alexandra Vassilacos. Danse consciente, respiration et écoute du corps à ton rythme. Accueil à 15 h.',
