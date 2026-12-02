@@ -1,3 +1,4 @@
+import { ticketCopy } from './ticket-copy.fr.mjs'
 import { englishDocument, englishPath, frenchPath, languageAlternates } from './i18n.mjs'
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
@@ -311,7 +312,23 @@ function agendaPage(url, list, live) {
     <p class="section-link"><a href="${artistUrl}">Voir le profil Bandsintown</a> · <a href="/agenda/archives">Rencontres passées</a></p></section>`
 }
 
-function eventPage(event, shareUrl, archived) {
+function relatedEvents(event, upcoming) {
+  const others = upcoming.filter(item => item.id !== event.id && !/cancel|postpon/i.test(item.status))
+  const featured = nextRetreat(others)
+  const remaining = others.filter(item => item.id !== featured?.id).slice(0, 5)
+  return `<section class="section related-events"><div class="section-top"><h2>Autres événements</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
+    ${featured ? eventRows([featured, ...remaining], true) : `${event.type !== 'Retraite' ? button(retreat, 'Découvrir les retraites Voice Temple', true) : ''}${remaining.length ? eventRows(remaining, true) : ''}`}
+  </section>`
+}
+
+function eventPage(event, shareUrl, archived, isEnglish) {
+  const original = ticketCopy[event.id]
+  const showOriginal = original && !isEnglish
+  const originalDescription = original ? `<div class="event-section ticket-copy" lang="fr">${original.lead ? `<p class="ticket-lead">${original.lead}</p>` : ''}${original.body}</div>` : ''
+  const originalTiers = original?.tiers.length ? `<section class="event-section"><h2>Tarifs et réservation</h2><ul class="ticket-tiers">${original.tiers.map(tier =>
+    `<li><strong>${escape(tier.label)}</strong>${tier.price ? ` <span>· ${escape(tier.price)}</span>` : ''}${tier.description ? `<p>${escape(tier.description)}</p>` : ''}</li>`
+  ).join('')}</ul></section>` : ''
+
   const time = value => {
     const parts = value?.match(/T(\d{2}):(\d{2})/)
     return parts ? `${Number(parts[1])} h${parts[2] === '00' ? '' : ' ' + parts[2]}` : ''
@@ -337,23 +354,24 @@ function eventPage(event, shareUrl, archived) {
     ? `<img class="event-visual" src="/images/evenements/${event.id}.webp" width="${event.size[0]}" height="${event.size[1]}" alt="${escape('Visuel officiel : ' + event.title)}" fetchpriority="high">`
     : photo(format?.image || 'retraite', { priority: true })
   return `<p class="back-link"><a href="/agenda">Toutes les dates</a></p>` +
-    heading(escape(event.title), `${escape(dateLabel(event))}${place ? ' · ' + escape(place) : ''}`) +
+    heading(escape(showOriginal ? original.title : event.title), `${escape(dateLabel(event))}${place ? ' · ' + escape(place) : ''}`) +
     `${visual}<section class="event-detail"><p class="event-type">${escape(event.type)}${archived ? ' · Rencontre passée' : cancelled ? ' · Date annulée ou reportée' : ''}</p>
-    ${hours ? `<p><strong>Horaires</strong> · ${escape(hours)}</p>` : ''}
+    ${hours && !showOriginal ? `<p><strong>Horaires</strong> · ${escape(hours)}</p>` : ''}
     ${guests ? `<p><strong>Avec</strong> · ${escape(guests)}</p>` : ''}
-    <div class="event-intro">${paragraphs(event.intro || event.description || '', true)}</div>
-    ${available && event.ticket ? `<div class="actions">${button('#inscription', event.id === aprilRetreatId ? 'Informations et inscription' : 'Voir les tarifs et réserver')}${event.id === aprilRetreatId ? button('#programme', 'Voir le programme', true) + button('#contact-form', 'Accueillir une retraite chez toi', true) : ''}</div>` : ''}
+    ${showOriginal ? '' : `<div class="event-intro">${paragraphs(event.intro || event.description || '', true)}</div>`}
+    ${available && event.ticket ? `<div class="actions">${button('#inscription', event.id === aprilRetreatId ? 'Informations et inscription' : 'Voir les tarifs et réserver')}${!showOriginal && event.id === aprilRetreatId ? button('#programme', 'Voir le programme', true) + button('#contact-form', 'Accueillir une retraite chez toi', true) : ''}</div>` : ''}
     ${event.id === aprilRetreatId && retreatTeaser ? `<section class="event-section"><h2>La retraite en images</h2>${youtubeFilm(retreatTeaser, 'retraite-mouvement')}</section>` : ''}
-    ${event.sections?.map(section).join('') || ''}
-    ${event.venueUrl ? button(event.venueUrl, 'Site de La Fontaine de l’Aube', true) : ''}
-    ${event.id === aprilRetreatId ? photoBand('retraite-pratique-vocale') + retreatFaq() : ''}
-    ${event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
-    <div id="inscription">${available && event.prices ? section(['Tarifs et réservation', event.prices]) : ''}
+    ${showOriginal ? originalDescription : (event.sections?.map(section).join('') || '')}
+    ${!showOriginal && event.venueUrl ? button(event.venueUrl, 'Site de La Fontaine de l’Aube', true) : ''}
+    ${event.id === aprilRetreatId ? photoBand('retraite-pratique-vocale') + (showOriginal ? '' : retreatFaq()) : ''}
+    ${!original && event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
+    <div id="inscription">${available ? (showOriginal ? originalTiers : (event.prices ? section(['Tarifs et réservation', event.prices]) : '')) : ''}
     <div class="actions">${available && event.ticket ? button(event.ticket, 'Choisir mon billet', false, 'billetterie') : button(event.link, 'Voir sur Bandsintown')}
     ${available && event.ticketContact ? button(event.ticketContact, 'Contacter l’organisation', true) : ''}
     ${event.size && available ? button('/contact', 'Poser une question', true) : ''}
     </div></div>
-    ${event.ticketQuotes?.length ? `<section class="event-section event-ticket-quotes"><h2>Paroles partagées sur la billetterie</h2><div class="retreat-quotes">${event.ticketQuotes.map(quote => testimonial(quote)).join('')}</div></section>` : ''}
+    ${!showOriginal && event.ticketQuotes?.length ? `<section class="event-section event-ticket-quotes"><h2>Ils ont vécu l’expérience</h2><div class="retreat-quotes">${event.ticketQuotes.map(quote => testimonial(quote)).join('')}</div></section>` : ''}
+    ${isEnglish && original ? `<details class="event-section"><summary>Texte original de la billetterie (en français)</summary><div lang="fr" data-ticket-original>${originalDescription}${available ? originalTiers : ''}</div></details>` : ''}
     <div class="actions event-share">
     <button class="button secondary" type="button" data-share hidden>Copier le lien</button>
     ${button('https://www.facebook.com/sharer/sharer.php?u=' + share, 'Partager sur Facebook', true)}
@@ -566,8 +584,9 @@ export default {
         if (archived) event = (await eventsFor(env, 'past')).list.find(item => item.id === id)
         if (event) {
           title = event.title
-          body = eventPage(event, origin + (isEnglish ? englishPath(path) : path), archived)
+          body = eventPage(event, origin + (isEnglish ? englishPath(path) : path), archived, isEnglish)
           if (event.type === 'Retraite') body += contactForm('retreat', path, siteKey)
+          body += relatedEvents(event, upcoming)
         } else {
           status = 404
           title = 'Page introuvable'
