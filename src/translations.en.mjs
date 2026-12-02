@@ -1,4 +1,8 @@
 export const translations = {
+  "« Une respiration dont j’avais besoin. Un temps de prise de recul et le plaisir de me sentir dans le groupe. »": "“A breath of fresh air I needed. Time to step back and enjoy being part of the group.”",
+  "« M’apaiser, me sentir bien, à ma place. Rencontrer de belles personnes dans la simplicité et le partage. »": "“I felt calmer, at ease and like I belonged. I met lovely people and shared some simple moments with them.”",
+  "« Les chants, les rencontres, les silences, les vibrations. Se rencontrer différemment, un grand Merci pour ces moments ! »": "“The songs, the encounters, the silences, the vibrations. Thank you for these moments and for a different way of meeting one another!”",
+  "« Un espace de connexion et d’expression. »": "“A space to connect and express myself.”",
   "Mentions légales | JossMoz": "Legal notice | JossMoz",
   "Informations relatives au site artistique JossMoz.": "Information about the JossMoz artist website.",
   "Portrait de JossMoz au soleil couchant": "Portrait of JossMoz at sunset",

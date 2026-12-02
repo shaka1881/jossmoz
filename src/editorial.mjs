@@ -30,9 +30,15 @@ export const liveSessions = [
   { id: 'LxCuHoAqP1Q', title: 'L’Appel du divin (chant inédit)', image: 'appel-du-divin' }
 ]
 
+export const homeQuotes = [
+  ['Une respiration dont j’avais besoin. Un temps de prise de recul et le plaisir de me sentir dans le groupe.', 'Maud'],
+  ['M’apaiser, me sentir bien, à ma place. Rencontrer de belles personnes dans la simplicité et le partage.', 'Fred'],
+  ['Les chants, les rencontres, les silences, les vibrations. Se rencontrer différemment, un grand Merci pour ces moments !', 'Claire']
+]
+
 export const retreatQuotes = [
   ['C’est une parenthèse de douceur qui invite au ralentissement et à la connexion au vivant en nous et autour de nous.', 'Maud'],
-  ['J’ai voyagé sans prendre l’avion.', 'Françoise'],
+  ['Un espace de connexion et d’expression.', 'Marie'],
   ['Ce que j’ai ressenti était plus profond et plus doux, comme si je me nourrissais avec ces sons, ces mantras et ces chansons.', 'Sylvie'],
   ['De la sérénité, du lâcher-prise, de belles rencontres.', '']
 ]

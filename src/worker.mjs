@@ -2,7 +2,7 @@ import { retreatTicket } from './retreat-ticket.fr.mjs'
 import { englishDocument, englishPath, frenchPath, languageAlternates } from './i18n.mjs'
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
-import { album, circleQuote, featuredAnnouncement, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
+import { album, circleQuote, featuredAnnouncement, homeQuotes, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, videoChannel } from './editorial.mjs'
 import { metadata, pages, shareImage, site, structuredData } from './seo.mjs'
 import { photo, photoBand } from './photos.mjs'
 import { artistUrl, eventsFor } from './events.mjs'
@@ -226,7 +226,7 @@ function homeTestimonials() {
       <button type="button" class="button secondary" data-quote-previous aria-controls="home-quotes" aria-label="Témoignage précédent">←</button>
       <button type="button" class="button secondary" data-quote-next aria-controls="home-quotes" aria-label="Témoignage suivant">→</button>
     </div></div>
-    <div id="home-quotes" class="retreat-quotes quote-strip" tabindex="0" aria-label="Témoignages de la retraite">${retreatQuotes.map(([quote, name]) => testimonial(quote, name)).join('')}</div>
+    <div id="home-quotes" class="retreat-quotes quote-strip" tabindex="0" aria-label="Témoignages de la retraite">${homeQuotes.map(([quote, name]) => testimonial(quote, name)).join('')}</div>
   </div></section>`
 }
 
