@@ -194,7 +194,7 @@ function home(list) {
     <div class="wrap hero-inner">
       <div class="hero-copy"><h1>Chanter <em>l’unité</em>.</h1>
       ${identity.home.map(text => `<p>${escape(text)}</p>`).join('')}
-      <div class="actions">${button('/agenda', 'Voir les prochaines dates')}${button(voice, 'Découvrir Voice Temple', true)}</div></div>
+      <div class="actions">${button('/agenda', 'Voir les prochaines dates')}<a class="text-link" href="${voice}">Découvrir Voice Temple</a></div></div>
       <figure class="hero-image"><picture>
         <source media="(min-width: 801px)" sizes="100vw" width="1920" height="1080"
           srcset="/images/portrait-yeux-fermes-large-1200.webp 1200w, /images/portrait-yeux-fermes-large-1600.webp 1600w, /images/portrait-yeux-fermes-large-1920.webp 1920w">

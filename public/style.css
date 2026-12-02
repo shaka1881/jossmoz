@@ -89,10 +89,11 @@ main { min-height: 66vh; }
 .button, .text-link { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; text-align: center; font-size: .94rem; font-weight: 700; cursor: pointer; }
 .button { padding: .65rem 1.4rem; border: 1px solid var(--night); border-radius: 999px; background: var(--night); color: var(--white); text-decoration: none; transition: background-color .25s, color .25s, border-color .25s; }
 .button:hover { background: #593923; border-color: #593923; color: var(--white); }
-.hero :is(.button:not(.secondary), .button.secondary) { background: var(--gold); color: var(--night); border-color: var(--gold); }
-.hero :is(.button:not(.secondary), .button.secondary):hover { background: #ffe2bd; border-color: #ffe2bd; }
+.hero .button:not(.secondary) { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.hero .button:not(.secondary):hover { background: #ffe2bd; border-color: #ffe2bd; }
 .button.secondary, .text-link { border: 0; border-radius: 0; padding: .45rem 0; background: transparent; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; }
 .button.secondary:hover, .text-link:hover { color: var(--accent); }
+.hero .text-link:hover { color: var(--gold); }
 .actions { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; align-items: center; }
 .actions .highlight-date { flex-basis: 100%; margin-bottom: .1rem; }
 .highlight-date, .event-list time { color: var(--accent); font-weight: 700; }
