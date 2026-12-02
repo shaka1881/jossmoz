@@ -905,3 +905,17 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .coaching-hero::before { background: linear-gradient(0deg, var(--night), transparent 43%); }
   .coaching-hero-copy { padding-block-start: max(19rem, 52svh); }
 }
+
+.studio-hero > img { object-position: center 56%; }
+.studio-hero::before {
+  background: linear-gradient(0deg, #1a1713bb, transparent 26%),
+    radial-gradient(ellipse at left bottom, #1a1713eb, transparent 65%);
+}
+
+@media (max-width: 800px) {
+  .studio-hero { --studio-photo-height: clamp(16rem, 97vw, 31rem); min-height: min(79svh, calc(var(--studio-photo-height) + 12rem)); }
+  .studio-hero > img, .studio-hero::before { height: var(--studio-photo-height); }
+  .studio-hero > img { object-position: 55% center; }
+  .studio-hero::before { background: linear-gradient(0deg, var(--night), transparent 22%); }
+  .studio-hero .coaching-hero-copy { padding-block-start: calc(var(--studio-photo-height) - .65rem); }
+}

@@ -66,7 +66,7 @@ function upcomingRetreat(list, fallback = button(retreat, 'Découvrir les retrai
 
 function heading(title, text, image, eyebrow, subtitle, immersive = false) {
   const copy = `<div${immersive ? ' class="wrap coaching-hero-copy"' : ''}>${eyebrow ? `<p class="format-intention">${escape(eyebrow)}</p>` : ''}<h1${title === 'Accompagnements' ? ' class="long-title"' : ''}>${title}</h1><p class="lede">${text}</p>${subtitle ? `<p>${escape(subtitle)}</p>` : ''}</div>`
-  if (immersive) return `<header class="coaching-hero">${photo(image, { sizes: '100vw', priority: true })}${copy}</header>`
+  if (immersive) return `<header class="coaching-hero${immersive === 'studio' ? ' studio-hero' : ''}">${photo(image, { sizes: '100vw', priority: true })}${copy}</header>`
 
   return `<header class="page-heading${image ? ' page-heading-photo' : ''}" data-enter>
     ${copy}
@@ -411,8 +411,11 @@ const creationSteps = [
   ['04 · Finaliser', 'Mixage & mastering', 'Travailler l’équilibre, la profondeur, l’espace et la cohérence sonore pour donner à chaque morceau sa forme finale et le préparer à rencontrer ses auditeurs.']
 ]
 
-function studioPage() {
-  return heading('Voice Temple Studio', 'Et si on donnait vie à ta musique ?', 'harmonium-scene', 'Création · Enregistrement · Résidence') +
+function studioPage(immersive) {
+  const opening = immersive
+    ? heading('Voice Temple Studio', 'Donner corps à l’invisible.', 'handpan-retraite', undefined, 'Un espace de création, d’enregistrement et d’exploration musicale.', 'studio')
+    : heading('Voice Temple Studio', 'Et si on donnait vie à ta musique ?', 'harmonium-scene', 'Création · Enregistrement · Résidence')
+  return opening +
     serviceChapter('01 — L’intention', 'De l’idée à la matière sonore.', [
       'Ce qui me passionne dans la création musicale, c’est ce passage de l’invisible au tangible. Donner une forme sonore à une émotion, une intention, une mélodie.',
       'Au fil de mon parcours, j’ai développé une approche qui mêle sensibilité artistique, composition, pratique instrumentale, production et ingénierie du son.',
@@ -672,7 +675,7 @@ export default {
       }
       case '/studio':
         title = 'Voice Temple Studio'
-        body = studioPage() + contactForm(
+        body = studioPage(preview && !isEnglish) + contactForm(
           ['production', 'arrangements'].includes(url.searchParams.get('projet')) ? url.searchParams.get('projet') : 'studio', path, siteKey, undefined,
           ['Parlons de ta musique', 'Une mélodie, quelques mots, une composition déjà aboutie ou simplement une envie de créer ? Raconte-moi où tu en es et imaginons ensemble la suite.']
         ) + button('/accompagnements', 'Découvrir les accompagnements', true)
