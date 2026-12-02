@@ -40,8 +40,8 @@ const bodyTimeoutMs = 10_000
 const limits = { firstName: 80, email: 254, venue: 160, location: 160, format: 64, message: 4000, page: 180, token: 2048 }
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 
-export function contactForm(context, page, siteKey, selectedFormat) {
-  const [, , title, intro] = contexts[context]
+export function contactForm(context, page, siteKey, selectedFormat, copy) {
+  const [title, intro] = copy ?? contexts[context].slice(2)
   const heading = page === '/contact' ? 'h1' : 'h2'
   const studio = Object.hasOwn(studioTypes, context)
   const hosting = organiser.includes(context)
