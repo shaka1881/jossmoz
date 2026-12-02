@@ -66,7 +66,7 @@ function upcomingRetreat(list, fallback = button(retreat, 'Découvrir les retrai
 
 function heading(title, text, image, eyebrow, subtitle, immersive = false) {
   const copy = `<div${immersive ? ' class="wrap coaching-hero-copy"' : ''}>${eyebrow ? `<p class="format-intention">${escape(eyebrow)}</p>` : ''}<h1${title === 'Accompagnements' ? ' class="long-title"' : ''}>${title}</h1><p class="lede">${text}</p>${subtitle ? `<p>${escape(subtitle)}</p>` : ''}</div>`
-  if (immersive) return `<header class="coaching-hero${immersive === 'studio' ? ' studio-hero' : ''}">${photo(image, { sizes: '100vw', priority: true })}${copy}</header>`
+  if (immersive) return `<header class="coaching-hero${typeof immersive === 'string' ? ' ' + immersive + '-hero' : ''}">${photo(image, { sizes: '100vw', priority: true })}${copy}</header>`
 
   return `<header class="page-heading${image ? ' page-heading-photo' : ''}" data-enter>
     ${copy}
@@ -506,7 +506,7 @@ function privacyPage() {
     <section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function musicPage() {
+function musicPage(immersive) {
   const [influences, voice] = identity.music.sections
   const artwork = `<div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>`
   const notes = `<div class="album-notes"><p>${album.description}</p>
@@ -514,7 +514,7 @@ function musicPage() {
   const tracks = `<div id="morceaux" class="music-tracks"><h3>Les morceaux de l’album</h3><ol class="releases">${album.tracks.map(([name, slug]) => `<li><a href="https://jossmoz.bandcamp.com/track/${slug}"><strong>${name}</strong><span>Écouter</span></a></li>`).join('')}</ol></div>`
   const player = releasePlayer(album)
   const albumLayout = `<div class="music-album-grid"><div>${artwork}${notes}</div><div>${player}${tracks}</div></div>`
-  return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade') +
+  return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade', undefined, undefined, immersive ? 'music' : false) +
     souffleFeature() +
     `<section class="content-row music-approach"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2>${photo('portrait-guitare', { sizes: '(max-width: 800px) 85vw, 35vw' })}</div>
     <div><p class="editorial-lead">J’aime imaginer la musique comme un espace dans lequel on peut entrer, plutôt que comme quelque chose qui défile.</p>
@@ -687,7 +687,7 @@ export default {
           ['Qu’aimerais-tu explorer ?', 'Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.']
         ) + button('/studio', 'Découvrir le studio', true)
         break
-      case '/musique': title = 'Musique'; body = musicPage() + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
+      case '/musique': title = 'Musique'; body = musicPage(preview && !isEnglish) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos':
         title = 'À propos'
         body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil') +

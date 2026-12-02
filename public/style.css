@@ -919,3 +919,23 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .studio-hero::before { background: linear-gradient(0deg, var(--night), transparent 22%); }
   .studio-hero .coaching-hero-copy { padding-block-start: calc(var(--studio-photo-height) - .65rem); }
 }
+
+.music-hero > img { object-position: center 46%; }
+.music-hero::before {
+  background: linear-gradient(0deg, var(--night), #1a1713a6 18%, transparent 46%);
+}
+.music-hero + .single-feature {
+  border-top: 0;
+  padding-block-start: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 800px) {
+  .music-hero {
+    --music-photo-height: clamp(17rem, 110vw, 33rem);
+    min-height: min(76svh, calc(var(--music-photo-height) + 10rem));
+  }
+  .music-hero > img, .music-hero::before { height: var(--music-photo-height); }
+  .music-hero > img { object-position: 35% center; }
+  .music-hero::before { background: linear-gradient(0deg, var(--night), transparent 28%); }
+  .music-hero .coaching-hero-copy { padding-block-start: calc(var(--music-photo-height) - 1.65rem); }
+}
