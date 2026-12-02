@@ -124,7 +124,7 @@ function welcomeSection() {
 
 function newsletterSection() {
   return `<section class="newsletter" id="newsletter"><div class="wrap newsletter-inner">
-    <div><h2>Gardons le lien</h2><p>Les prochaines rencontres, les nouvelles créations musicales et quelques mots au fil du chemin.</p></div>
+    <div><h2>Inscris-toi à la newsletter</h2><p>Les prochaines rencontres, les nouvelles créations musicales et quelques mots au fil du chemin.</p></div>
     <form action="${newsletterUrl}" method="get" data-action="newsletter">
       <input type="hidden" name="usp" value="pp_url">
       <label for="newsletter-email">Ton adresse email</label>
@@ -222,7 +222,7 @@ function home(list) {
 
 function homeTestimonials() {
   return `<section class="home-band home-dark" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
-    <div class="section-top"><h2 id="home-quotes-title">Paroles de participants</h2><div class="quote-controls" hidden>
+    <div class="section-top"><h2 id="home-quotes-title">Ils ont vécu l’expérience</h2><div class="quote-controls" hidden>
       <button type="button" class="button secondary" data-quote-previous aria-controls="home-quotes" aria-label="Témoignage précédent">←</button>
       <button type="button" class="button secondary" data-quote-next aria-controls="home-quotes" aria-label="Témoignage suivant">→</button>
     </div></div>
