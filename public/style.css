@@ -683,3 +683,9 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
     width: min(55vw, 10rem);
   }
 }
+@media (max-width: 800px) {
+  .music-page-fr .music-album-grid > div { display: contents; }
+  .music-page-fr .music-album .album-cover { width: min(100%, 12rem); }
+  .music-page-fr .album-notes { order: 1; margin-block-start: 0; }
+  .music-page-fr .music-tracks { order: 2; margin-block-start: 0; }
+}
