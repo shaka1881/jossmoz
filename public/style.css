@@ -265,13 +265,33 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .event-detail #inscription > .event-section { margin: 0 0 1.25rem; }
 .event-detail .event-share { margin-top: 0; }
 
-:is(
+:where(body:not(.preview-fr)) :is(
   .home-dark,
   .inner-page > section:nth-of-type(odd),
   .event-detail > :nth-child(odd of section),
   .home + .newsletter,
   .inner-page:has(> section:nth-last-of-type(1):nth-of-type(even)) + .newsletter,
   .inner-page:has(.event-detail > :nth-last-child(1 of section):nth-child(even of section)) + .newsletter
+),
+.preview-fr :is(
+  .inner-page > .page-heading,
+  .inner-page > .back-link,
+  .inner-page > .back-link + .page-heading + img,
+  .inner-page > .contact-section:has(h1),
+  .home-retreat,
+  .home .single-feature,
+  .home #voice-temple,
+  .home [aria-labelledby="home-quotes-title"],
+  .home-band:has(> section > .photo-gallery),
+  .artist-intro,
+  .editorial-statement,
+  .retreat-feedback,
+  .event-ticket-quotes,
+  .event-section:has([data-video]),
+  .music-approach,
+  .music-album,
+  .music-page-fr .closing-section:has(.live-video-grid),
+  .service-reference
 ) {
   --ink: var(--white);
   --muted: #decdb9;
@@ -790,14 +810,27 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .preview-fr .event-list a { padding-block: clamp(.85rem, 1.6vw, 1.2rem); }
 .preview-fr .event-list time { font-variant-numeric: tabular-nums; }
 .preview-fr .event-name span { display: block; line-height: 1.45; }
-.preview-fr .music-album {
-  --ink: var(--white);
-  --muted: #decdb9;
-  --accent: var(--gold);
-  --line: #80705d;
-  --button-fill: var(--gold);
-  --button-text: var(--night);
-  --button-hover: var(--white);
+.preview-fr .inner-page > .back-link {
+  margin-block: 0;
+  padding-block-start: 1.15rem;
+}
+.preview-fr .inner-page > .back-link + .page-heading {
+  padding-block-start: clamp(1.15rem, 3vw, 2.25rem);
+}
+.preview-fr .inner-page > .page-heading + .editorial-statement {
+  padding-block-start: 0;
+}
+.preview-fr .contact-section:has(h1) > .contact-form {
+  --ink: var(--night);
+  --muted: #62534a;
+  --accent: #85512e;
+  --line: #cbbbad;
+  --button-fill: var(--night);
+  --button-text: var(--white);
+  --button-hover: #593923;
+  color: var(--ink);
+  background: var(--paper);
+  padding: clamp(1.15rem, 3vw, 2rem);
 }
 .preview-fr .contact-form :is(input, select, textarea):focus-visible {
   outline-color: var(--accent);
