@@ -613,6 +613,7 @@ export default {
       status: 301,
       headers: { ...transport, Location: origin + destination + url.search, ...(preview ? { 'X-Robots-Tag': 'noindex, follow' } : {}) }
     })
+    if (['/robots.txt', '/sitemap.xml'].includes(path) && (url.pathname !== path || (!preview && url.origin !== site))) return redirect(path)
     if (path === '/robots.txt') {
       const robots = preview ? 'User-agent: *\nAllow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`
       return new Response(head ? null : robots, { headers: { ...transport, 'Content-Type': 'text/plain; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })

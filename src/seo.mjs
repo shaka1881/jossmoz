@@ -155,6 +155,54 @@ const artist = {
   sameAs: ['https://www.instagram.com/jossmozmusic/', 'https://www.facebook.com/p/JossMoz-Music-100058285717175/', 'https://www.youtube.com/@jossmozmusic', 'https://open.spotify.com/artist/65zpPVI1K6X0HVoYo8e3L1']
 }
 
+const offerAvailability = new Set(['InStock', 'SoldOut', 'PreOrder'])
+
+function eventOffer(ticket, offer) {
+  if (!ticket || !offer || !Number.isFinite(offer.price) || offer.price < 0 || !/^[A-Z]{3}$/.test(offer.priceCurrency)) return undefined
+  return {
+    '@type': 'Offer',
+    url: ticket,
+    price: offer.price,
+    priceCurrency: offer.priceCurrency,
+    availability: offerAvailability.has(offer.availability) ? 'https://schema.org/' + offer.availability : undefined,
+    validFrom: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(offer.validFrom) && Number.isFinite(Date.parse(offer.validFrom)) ? offer.validFrom : undefined
+  }
+}
+
+function eventSchema(event, { canonical, description, image, artistRef, localize }) {
+  const { organizer, offer, country, postalCode, locationUnconfirmed, streetUnconfirmed } = event.seo || {}
+  if (!event.start || !event.city || (!event.venue && !event.street) || locationUnconfirmed) return undefined
+
+  const status = /cancel/i.test(event.status) ? 'EventCancelled' : /postpon/i.test(event.status) ? 'EventPostponed' : 'EventScheduled'
+  return {
+    '@type': event.type === 'Cercle de chant' || event.type === 'Voyage sensoriel' ? 'MusicEvent' : 'Event',
+    '@id': site + eventPaths(event)[0] + '#event',
+    name: localize(event.title),
+    url: canonical,
+    description,
+    startDate: event.start,
+    endDate: event.end || undefined,
+    image: shareImage(site, image),
+    eventStatus: 'https://schema.org/' + status,
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: event.venue || event.street,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: streetUnconfirmed ? undefined : event.street || undefined,
+        addressLocality: event.city,
+        postalCode,
+        addressRegion: event.region || undefined,
+        addressCountry: country || event.country || undefined
+      }
+    },
+    organizer: organizer?.name ? { '@type': 'Organization', name: organizer.name, url: organizer.url } : undefined,
+    performer: [artistRef, ...(event.guests || []).map(name => ({ '@type': 'Person', name }))],
+    offers: status === 'EventScheduled' ? eventOffer(event.ticket, offer) : undefined
+  }
+}
+
 export function structuredData(path, meta, event, { isEnglish, archived, canonical, title }) {
   const [name, description, image] = meta
   const locale = isEnglish ? 'en' : 'fr'
@@ -167,27 +215,10 @@ export function structuredData(path, meta, event, { isEnglish, archived, canonic
   const graph = [artistNode, website, page]
   if (path === '/a-propos') page.mainEntity = artistRef
 
-  if (event && (event.city || event.venue) && event.start && !archived) {
-    const status = /cancel/i.test(event.status) ? 'EventCancelled' : /postpon/i.test(event.status) ? 'EventPostponed' : 'EventScheduled'
-    const node = {
-      '@type': event.type === 'Cercle de chant' || event.type === 'Voyage sensoriel' ? 'MusicEvent' : 'Event',
-      '@id': site + eventPaths(event)[0] + '#event',
-      name: localize(event.title),
-      url: canonical, description,
-      startDate: event.start, endDate: event.end || undefined,
-      image: shareImage(site, image),
-      eventStatus: 'https://schema.org/' + status,
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: {
-        '@type': 'Place',
-        name: event.venue || event.city,
-        address: { '@type': 'PostalAddress', streetAddress: event.street || undefined, addressLocality: event.city || undefined, addressRegion: event.region || undefined, addressCountry: event.country || undefined }
-      },
-      performer: [artistRef, ...(event.guests || []).map(name => ({ '@type': 'Person', name }))]
-    }
-    if (event.ticket && status === 'EventScheduled') node.offers = { '@type': 'Offer', url: event.ticket }
-    page.mainEntity = { '@id': node['@id'] }
-    graph.push(node)
+  const eventNode = event && !archived && eventSchema(event, { canonical, description, image, artistRef, localize })
+  if (eventNode) {
+    page.mainEntity = { '@id': eventNode['@id'] }
+    graph.push(eventNode)
   }
   if (path === '/musique') {
     const id = site + '/musique#the-sound-of-yoga'

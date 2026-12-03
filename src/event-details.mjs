@@ -11,6 +11,7 @@ const ticketQuotes = [
 
 export const eventDetails = {
   '109179669': {
+    seo: { organizer: { name: 'Béouge', url: helloasso + 'beouge' }, offer: { price: 230, priceCurrency: 'EUR' }, country: 'FR', postalCode: '84160' },
     ticket: helloasso + 'beouge/evenements/voice-temple-retraite-voix-et-vibration-avec-jossmoz',
     venue: 'La Fontaine de l’Aube',
     street: '11 chemin de Lauris',
@@ -45,6 +46,7 @@ export const eventDetails = {
     ]
   },
   '109049192': {
+    seo: { organizer: { name: 'Chetana Kunj', url: helloasso + 'chetana-kunj' }, offer: { price: 25, priceCurrency: 'EUR' }, country: 'FR', postalCode: '59235' },
     ticket: helloasso + 'chetana-kunj/evenements/cercle-de-chants-odyssee-sonore-lille-13-12',
     size: [1080, 607],
     intro: 'Puja Prema et JossMoz se retrouvent à Bersée pour une journée qui mêle yin yoga, voyage sensoriel et chant collectif. Les trois pratiques sont ouvertes à tous les niveaux.\n\nPuja Prema et JossMoz se retrouvent autour d’une même intention : ouvrir, par la vibration et le chant, un chemin vers le cœur.',
@@ -65,6 +67,8 @@ export const eventDetails = {
     prices: ['Cercle seul : 25 €.', "Yin yoga et cercle : 45 €.", "Voyage sensoriel et cercle : 45 €.", 'Pass journée complète : 60 €.', "Places limitées. Réservation sur HelloAsso."]
   },
   '108879280': {
+    // HelloAsso lists Châtillon, while the event page says Paris 15ᵉ. Confirm the venue first.
+    seo: { organizer: { name: 'Oz et deviens', url: helloasso + 'oz-et-deviens' }, offer: { price: 25, priceCurrency: 'EUR' }, locationUnconfirmed: true },
     ticket: helloasso + 'oz-et-deviens/evenements/les-rencontres-du-vivant-avec-puja-prema-et-jossmoz',
     venue: 'Salle Porte de Versailles',
     street: '',
@@ -87,6 +91,8 @@ export const eventDetails = {
     prices: ['Cercle seul : 25 €.', 'Danse et cercle : 45 €.']
   },
   '109179664': {
+    // The address numbers in the event page and on HelloAsso differ.
+    seo: { organizer: { name: 'Béouge', url: helloasso + 'beouge' }, offer: { price: 0, priceCurrency: 'EUR' }, country: 'FR', postalCode: '05300', streetUnconfirmed: true },
     ticket: helloasso + 'beouge/evenements/meouge-en-chante-15-12',
     venue: 'La Basthus',
     street: '1 montée de Barret-le-Haut',
@@ -104,6 +110,7 @@ export const eventDetails = {
     prices: ['Inscription gratuite et nécessaire. Participation libre le soir même, selon tes moyens.', "L’inscription nous aide à préparer la soirée et le repas. La contribution libre sur place soutient directement le travail de musique et de transmission de JossMoz et permet à ces rencontres de se renouveler."]
   },
   '109049183': {
+    seo: { organizer: { name: 'JossMoz Music' }, country: 'FR' },
     ticket: billetweb + 'cercle-de-chants-sausset',
     street: '1 avenue de la Côte Bleue',
     city: 'Sausset-les-Pins',
@@ -115,6 +122,7 @@ export const eventDetails = {
     prices: ["Places limitées. Les tarifs et disponibilités sont indiqués sur Billetweb."]
   },
   '109179702': {
+    seo: { organizer: { name: 'JossMoz Music' }, country: 'FR' },
     ticket: billetweb + 'cercle-de-chants-marseille',
     venue: 'Spirale',
     street: '5 rue de Cassis',

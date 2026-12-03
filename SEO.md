@@ -51,3 +51,10 @@ Le skill `seo-audit` de Corey Haines déjà présent dans l’environnement de p
 - https://skills.sh/coreyhaines31/marketingskills/seo-audit
 - https://developers.google.com/search/docs/specialty/international/localized-versions
 - https://developers.google.com/search/docs/appearance/structured-data/event
+
+### Données Event et billetteries
+
+- Générer un seul `Event` ou `MusicEvent` par fiche individuelle, sans balisage Event sur les listes. Si le lieu exact est contradictoire, suspendre le balisage de la fiche en attendant confirmation.
+- Renseigner les données vérifiées dans `eventDetails[id].seo`. Utiliser l’organisateur déclaré sur la billetterie, distinct des artistes et de la plateforme. Laisser son URL absente si elle reste inconnue.
+- Dans `seo.offer`, saisir le prix d’entrée confirmé et sa devise. Employer zéro seulement pour une inscription gratuite sans paiement obligatoire. Pour Cadenet, le prix du stage est de 230 €, dont 150 € d’acompte. Les dîners obligatoires sont réglés à part, d’où un budget minimum de 280 € hors hébergement.
+- Ajouter `validFrom` uniquement si la mise en vente est datée par une source officielle. Ajouter `availability` uniquement si le stock est fiable et peut être tenu à jour. Un quota limité ou la présence d’un lien ne prouvent pas la disponibilité.

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { access, readFile } from 'node:fs/promises'
 import { parseDocument, DomUtils as dom } from 'htmlparser2'
 import worker from '../src/worker.mjs'
-import { sitemapPages, site } from '../src/seo.mjs'
+import { sitemapPages, site, structuredData } from '../src/seo.mjs'
 import { englishPath } from '../src/i18n.mjs'
 import { eventSlugs } from '../src/event-slugs.mjs'
 import { eventPaths, eventIdentifier } from '../src/event-routes.mjs'
@@ -20,6 +20,60 @@ assert.match(sitemap, /xmlns:xhtml=/)
 assert.ok(![...listed].some(path => /^\/(?:agenda|en\/events)\/\d+$/.test(path)))
 assert.match(await (await load('/robots.txt')).text(), /Sitemap: https:\/\/jossmoz\.com\/sitemap\.xml/)
 assert.doesNotMatch(await (await load('/robots.txt', preview)).text(), /Sitemap:/)
+
+for (const path of ['/robots.txt', '/sitemap.xml']) {
+  for (const [origin, suffix] of [['https://www.jossmoz.com', ''], [site, '/']]) {
+    const response = await load(path + suffix, origin)
+    assert.equal(response.status, 301)
+    assert.equal(response.headers.get('Location'), site + path)
+  }
+  assert.match((await load(path, preview)).headers.get('X-Robots-Tag'), /noindex/)
+}
+
+const expectedEvents = {
+  '109049192': ['Chetana Kunj', 25],
+  '109179664': ['Béouge', 0],
+  '109179669': ['Béouge', 230],
+  '109049183': ['JossMoz Music'],
+  '109179702': ['JossMoz Music']
+}
+const eventNode = graph => graph.find(node => ['Event', 'MusicEvent'].includes(node['@type']))
+for (const path of ['/agenda', '/en/events', ...snapshot.flatMap(eventPaths)]) {
+  const html = await (await load(path)).text()
+  const doc = nodes(html)
+  const graph = JSON.parse(dom.textContent(find(doc, node => node.attribs.type === 'application/ld+json')[0]))['@graph']
+  const event = snapshot.find(item => eventPaths(item).includes(path))
+  const expected = event && expectedEvents[event.id]
+  const node = eventNode(graph)
+  if (!expected) {
+    assert.equal(node, undefined, path)
+    continue
+  }
+  const [organizer, price] = expected
+  assert.equal(node.organizer.name, organizer, path)
+  assert.equal(node.location.address.addressCountry, 'FR', path)
+  if (price === undefined) assert.equal(node.offers, undefined, path)
+  else {
+    assert.equal(node.offers.price, price, path)
+    assert.equal(node.offers.priceCurrency, 'EUR', path)
+    assert.match(node.offers.url, /^https:\/\/www\.helloasso\.com\//, path)
+    assert.equal(node.offers.availability, undefined, path)
+    assert.equal(node.offers.validFrom, undefined, path)
+  }
+}
+const futureOffer = {
+  id: '999999999', type: 'Cercle de chant', title: 'Cercle de chants', city: 'Paris',
+  venue: 'Salle de concert', start: '2039-02-01T20:00:00+01:00', ticket: 'https://example.net/reserver',
+  seo: { offer: { price: 18.5, priceCurrency: 'EUR', availability: 'PreOrder', validFrom: '2038-12-01T12:00:00+01:00' } }
+}
+const graphWithOffer = event => JSON.parse(structuredData('/agenda/999999999',
+  ['Cercle de chants', 'Rencontre musicale', 'cercles'], event,
+  { canonical: site + '/agenda/999999999', isEnglish: false, archived: false }))['@graph']
+assert.deepEqual(eventNode(graphWithOffer(futureOffer)).offers, {
+  '@type': 'Offer', url: futureOffer.ticket, price: 18.5, priceCurrency: 'EUR',
+  availability: 'https://schema.org/PreOrder', validFrom: '2038-12-01T12:00:00+01:00'
+})
+assert.equal(eventNode(graphWithOffer({ ...futureOffer, status: 'cancelled' })).offers, undefined)
 
 for (const index of [0, 1]) {
   const values = Object.values(eventSlugs).map(pair => pair[index])
