@@ -45,7 +45,8 @@ export function normalize(raw, secret) {
       description: clean(event.description),
       status: clean(event.starts_at_status),
       link: publicLink(event.url, secret) || `https://www.bandsintown.com/e/${event.id}`,
-      ticket: ticket ? publicLink(ticket.url, secret) : ''
+      ticket: ticket ? publicLink(ticket.url, secret) : '',
+      ticketStatus: clean(ticket?.status)
     }
   })
 }

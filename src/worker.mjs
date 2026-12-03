@@ -36,12 +36,15 @@ function agendaFor(type) {
   return '/agenda?format=' + encodeURIComponent(type)
 }
 
-function dateLabel(event) {
+function dateLabel(event, weekday = false) {
   const format = (date, options) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', ...options }).format(new Date(date.slice(0, 10) + 'T12:00:00Z'))
   const start = event.start.slice(0, 10)
   const end = event.end?.slice(0, 10)
   const full = { day: 'numeric', month: 'long', year: 'numeric' }
-  if (!end || start === end) return format(start, full)
+  if (!end || start === end) {
+    const label = format(start, weekday ? { ...full, weekday: 'long' } : full)
+    return weekday ? label[0].toUpperCase() + label.slice(1) : label
+  }
   const options = start.slice(0, 7) === end.slice(0, 7) ? { day: 'numeric' } : { day: 'numeric', month: 'long' }
   return `Du ${format(start, options)} au ${format(end, full)}`
 }
@@ -53,6 +56,35 @@ function eventRows(events, withPhotos = false) {
     <time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event))}</time>
     <div class="event-name"><strong>${escape(event.title)}</strong><span>${escape([event.type, event.city, event.venue].filter(Boolean).join(' · '))}</span></div>
     <span class="event-action">Détails</span></a></li>`).join('')}</ul>`
+}
+
+const ticketIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Z"/><path d="M15 8v2m0 1v2m0 1v2"/></svg>'
+
+function bookingStatus(event) {
+  const { availability, validFrom } = event.seo?.offer || {}
+  if (/cancel/i.test(event.status)) return 'Annulé'
+  if (/postpon/i.test(event.status)) return 'Reporté'
+  if (/sold[ _-]?out/i.test(event.ticketStatus) || availability === 'SoldOut') return 'Complet'
+  if (Date.parse(validFrom) > Date.now() || availability === 'PreOrder' || /not[ _-]?on[ _-]?sale|coming[ _-]?soon/i.test(event.ticketStatus)) return 'Réservations à venir'
+  if (/closed|unavailable/i.test(event.ticketStatus)) return 'Réservations indisponibles'
+  return ''
+}
+
+function eventCards(events) {
+  if (!events.length) return eventRows(events)
+  return `<ul class="event-list event-cards">${events.map(event => {
+    const status = bookingStatus(event)
+    const place = [event.city, event.venue].filter((value, index) => value && (!index || value.trim().toLowerCase() !== event.city?.trim().toLowerCase())).join(' · ')
+    return `<li class="event-card${event.size ? ' event-card-with-photo' : ''}">
+      ${event.size ? `<img src="/images/evenements/${event.id}-320.webp" alt="" width="${event.size[0]}" height="${event.size[1]}" loading="lazy">` : ''}
+      <div class="event-card-copy"><time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event, true))}</time>
+      <strong>${escape(event.title)}</strong>${place ? `<p>${escape(place)}</p>` : ''}</div>
+      <div class="event-card-actions">
+        ${status ? `<span class="event-card-status">${status}</span>` : event.ticket ? `<a class="button event-card-book" href="${escape(event.ticket)}" aria-label="Réserver : ${escape(event.title)}">${ticketIcon}Réserver</a>` : ''}
+        <a class="event-card-details" href="${eventPath(event)}" aria-label="En savoir plus : ${escape(event.title)}">En savoir plus <span aria-hidden="true">→</span></a>
+      </div>
+    </li>`
+  }).join('')}</ul>`
 }
 
 function nextRetreat(list) {
@@ -207,7 +239,7 @@ function home(list, polish = false) {
     </section>`
   const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
   const meetings = `<section class="home-band home-dark${polish ? ' home-meetings-polished' : ''}"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
-    ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
+    ${polish ? eventCards(list.slice(0, homeEventLimit)) : eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
   return `<section class="hero" data-enter>
     <div class="wrap hero-inner">
       <div class="hero-copy"><h1>Chanter <em>l’unité</em>.</h1>
@@ -323,7 +355,7 @@ function formatPage(format, list) {
     ${button(agendaFor(format.type), 'Consulter l’agenda', true)}${button(voice, 'Explorer Voice Temple', true)}</div></section>${retreatInvitation(list)}` + experienceInvitations(circle ? 'circle' : 'sound')
 }
 
-function agendaPage(url, list, live) {
+function agendaPage(url, list, live, polish) {
   const cities = [...new Set(list.map(event => event.city).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'))
   const types = [...new Set([...formats.map(format => format.type), ...list.map(event => event.type)])]
   const city = cities.includes(url.searchParams.get('ville')) ? url.searchParams.get('ville') : ''
@@ -336,7 +368,7 @@ function agendaPage(url, list, live) {
     <label>Ville<select name="ville"><option value="">Toutes les villes</option>${options(cities, city)}</select></label>
     <label>Format<select name="format"><option value="">Tous les formats</option>${options(types, type)}</select></label>
     <button class="button" type="submit">Filtrer</button>${city || type ? '<a href="/agenda">Réinitialiser</a>' : ''}</form>
-    ${eventRows(filtered, true)}
+    ${polish ? eventCards(filtered) : eventRows(filtered, true)}
     ${live ? '' : '<p class="notice">La synchronisation est indisponible. Retrouve les dernières mises à jour sur Bandsintown.</p>'}
     <p class="section-link"><a href="${artistUrl}">Voir le profil Bandsintown</a> · <a href="/agenda/archives">Rencontres passées</a></p></section>`
 }
@@ -672,7 +704,7 @@ export default {
       case '/': body = home(list, preview && !isEnglish); break
       case '/agenda':
         title = 'Agenda'
-        body = agendaPage(url, list, live) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
+        body = agendaPage(url, list, live, preview && !isEnglish) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
         break
       case '/agenda/archives':
         title = 'Rencontres passées'
