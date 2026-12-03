@@ -222,8 +222,7 @@ function home(list, previewArtist) {
     ${souffleFeature(true, previewArtist)}
     <section class="home-band home-dark" id="voice-temple"><div class="wrap">
     <div class="retreat-spread${previewArtist ? ' home-temple-preview' : ''}" data-reveal>
-    <div${previewArtist ? ' class="home-temple-heading"' : ''}><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p>
-    ${previewArtist ? `</div>${photo('cercle-panoramique', { className: 'home-temple-circle', sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}<div class="home-temple-copy">` : ''}
+    <div><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p>
     <p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
     <div class="actions">${button(voice, 'Découvrir Voice Temple')}</div></div>
     ${previewArtist ? '' : photo('handpan-retraite')}
