@@ -140,9 +140,9 @@ function releasePlayer(release) {
   </div>`
 }
 
-function souffleFeature(home = false) {
-  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${home ? ' single-feature-preview single-feature-refined' : ''}" id="souffle-eternel">
-    ${home ? '<div class="single-cover-frame">' : ''}<img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">${home ? '</div>' : ''}
+function souffleFeature(home = false, sharedLayout = home) {
+  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${sharedLayout ? ' single-feature-preview single-feature-refined' : ''}" id="souffle-eternel">
+    ${sharedLayout ? '<div class="single-cover-frame">' : ''}<img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">${sharedLayout ? '</div>' : ''}
     <div><p class="format-intention">Une première immersion</p><h2>${souffle.title}</h2>
     <p>Un chant de gratitude pour la Terre, les éléments et la vie. Un hommage au vivant, à ce souffle qui nous traverse et nous relie.</p>
     ${home ? '<p>Prendre le temps. Faire de l’espace. Se laisser traverser par le son.</p>' : '<p id="souffle-listen" class="single-caption">Prendre un instant pour écouter</p>'}
@@ -551,7 +551,7 @@ function privacyPage() {
     <section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function musicPage() {
+function musicPage(sharedLayout) {
   const [influences, voice] = identity.music.sections
   const artwork = `<div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>`
   const notes = `<div class="album-notes"><p>${album.description}</p>
@@ -560,7 +560,7 @@ function musicPage() {
   const player = releasePlayer(album)
   const albumLayout = `<div class="music-album-grid"><div>${artwork}${notes}</div><div>${player}${tracks}</div></div>`
   return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade', undefined, undefined, 'music') +
-    souffleFeature() +
+    souffleFeature(false, sharedLayout) +
     `<section class="content-row music-approach"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2>${photo('portrait-guitare', { sizes: '(max-width: 800px) 85vw, 35vw' })}</div>
     <div><p class="editorial-lead">J’aime imaginer la musique comme un espace dans lequel on peut entrer, plutôt que comme quelque chose qui défile.</p>
     <p>À travers mes créations, je cherche à transcrire en studio quelque chose des expériences sonores que nous pouvons vivre ensemble lors des cercles de chants, des voyages sonores et des retraites.</p>
@@ -733,7 +733,7 @@ export default {
           ['Qu’aimerais-tu explorer ?', 'Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.']
         ) + button('/studio', 'Découvrir le studio', true)
         break
-      case '/musique': title = 'Musique'; body = musicPage() + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
+      case '/musique': title = 'Musique'; body = musicPage(preview && !isEnglish) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos': {
         const [artist, facilitator, creator, human] = artistStatement.split(/(?<=\.) /)
         title = 'À propos'
