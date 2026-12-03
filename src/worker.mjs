@@ -186,11 +186,17 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list) {
+function home(list, previewArtist) {
   const feature = featuredAnnouncement
     ? `<h2>${escape(featuredAnnouncement.title)}</h2><p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
     : `<h2>Voice Temple Retreat</h2><p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
   const artistIntro = `<section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p class="editorial-lead">Artiste, facilitateur, créateur et avant tout un être humain.</p><p>Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.</p><p>À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>`
+  const previewArtistIntro = previewArtist ? `<section class="wrap feature artist-intro home-band artist-intro-preview">
+    <div><h2>Je suis JossMoz.</h2><p class="editorial-lead"><i>Artiste, facilitateur, créateur et avant tout un être humain.</i></p>
+    <p>De la guitare électrique aux chants sacrés, mon parcours musical m'a amené à explorer la voix, le silence et cette capacité qu'a la musique à nous relier.</p>
+    <p>C'est en découvrant le chant collectif que j'ai vécu une expérience qui a profondément changé mon chemin : celle de l'unité.</p>
+    <p>Aujourd'hui, à travers mes créations musicales et Voice Temple, j'ai à cœur de partager cette exploration.</p>
+    ${button('/a-propos', 'Découvrir mon parcours', true)}</div>${photo('portrait-soleil', { sizes: '(max-width: 800px) 90vw, 340px' })}</section>` : ''
   const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>`
   return `<section class="hero" data-enter>
     <div class="wrap hero-inner">
@@ -205,6 +211,7 @@ function home(list) {
     </div>
     </section>
     ${retreatFeature}
+    ${previewArtistIntro}
     <section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>
     ${souffleFeature(true)}
@@ -227,7 +234,7 @@ function home(list) {
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     </div></div>
     <div class="wrap home-band home-dark">${welcomeSection()}</div>
-    ${artistIntro}`
+    ${previewArtist ? '' : artistIntro}`
 }
 
 function homeTestimonials() {
@@ -653,7 +660,7 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list); break
+      case '/': body = home(list, preview && !isEnglish); break
       case '/agenda':
         title = 'Agenda'
         body = agendaPage(url, list, live) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
