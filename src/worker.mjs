@@ -167,8 +167,8 @@ function siteFooter(tagManagerEnabled) {
   </div></footer>`
 }
 
-function testimonial(quote, name = '') {
-  return `<blockquote><p>« ${escape(quote)} »</p>${name ? `<footer>${escape(name)}</footer>` : ''}</blockquote>`
+function testimonial(quote, name = '', paper = false) {
+  return `<blockquote><p>${paper ? '<span class="quote-mark">«</span>' : '«'} ${escape(quote)} »</p>${name ? `<footer>${escape(name)}</footer>` : ''}</blockquote>`
 }
 
 function youtubeFilm(video, image, sizes = '(max-width: 800px) 90vw, 840px', playIcon = false) {
@@ -226,8 +226,8 @@ function home(list, refine = false) {
     </div>
     <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.href === retreat ? 'Explorer la voix, le silence et notre capacité à nous relier.' : format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
-    ${homeTestimonials()}
-    <div class="wrap home-band ${refine ? 'home-gallery-refined' : 'home-dark'}">${gallery()}</div>
+    ${homeTestimonials(refine)}
+    ${refine ? '' : `<div class="wrap home-band home-dark"><section class="section"><h2>En images</h2>${photoMosaic()}</section></div>`}
     ${meetings}
     <div class="home-band"><div class="wrap">
     <header class="creative-intro"><h2>Au service de ta créativité.</h2>
@@ -240,21 +240,21 @@ function home(list, refine = false) {
 `
 }
 
-function homeTestimonials() {
-  return `<section class="home-band" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
+function homeTestimonials(paper = false) {
+  return `<section class="home-band${paper ? ' home-stories' : ''}" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
     <div class="section-top"><h2 id="home-quotes-title">Ils ont vécu l’expérience</h2><div class="quote-controls" hidden>
       <button type="button" class="button secondary" data-quote-previous aria-controls="home-quotes" aria-label="Témoignage précédent">←</button>
       <button type="button" class="button secondary" data-quote-next aria-controls="home-quotes" aria-label="Témoignage suivant">→</button>
     </div></div>
-    <div id="home-quotes" class="retreat-quotes quote-strip" tabindex="0" aria-label="Témoignages de la retraite">${homeQuotes.map(([quote, name]) => testimonial(quote, name)).join('')}</div>
-  </div></section>`
+    <div id="home-quotes" class="retreat-quotes quote-strip" tabindex="0" aria-label="Témoignages de la retraite">${homeQuotes.map(([quote, name]) => testimonial(quote, name, paper)).join('')}</div>
+  </div>${paper ? `<div class="wrap">${photoMosaic()}</div>` : ''}</section>`
 }
 
-function gallery() {
+function photoMosaic() {
   const images = ['retraite-partage', 'retraite-ecoute-collective', 'retraite-pratique-vocale', 'retraite-rencontre', 'retraite-mains', 'retraite-mouvement']
-  return `<section class="section"><h2>En images</h2><div class="photo-gallery">${images.map(name =>
+  return `<div class="photo-gallery">${images.map(name =>
     `<a href="/images/${name}-1600.webp">${photo(name, { sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}</a>`
-  ).join('')}</div></section>`
+  ).join('')}</div>`
 }
 
 function retreatInvitation(list) {

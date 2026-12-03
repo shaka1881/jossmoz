@@ -1065,7 +1065,6 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   width: 100%;
   aspect-ratio: 1;
 }
-.site-refined .home .home-gallery-refined { padding-block-start: 0; }
 
 @media (min-width: 640px) {
   .site-refined .home .single-feature-refined {
@@ -1096,4 +1095,46 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
     aspect-ratio: auto;
     object-fit: cover;
   }
+}
+
+.home-stories .quote-strip {
+  --quote-gap: clamp(.85rem, 2vw, 1.5rem);
+  margin-block: clamp(1.1rem, 2.8vw, 2rem) clamp(1.2rem, 2.6vw, 2.1rem);
+  padding: .2rem .2rem .75rem;
+  scroll-padding-inline: .2rem;
+}
+.home-stories blockquote {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .85rem;
+  padding: clamp(1rem, 2.4vw, 1.9rem);
+  border: 0;
+  background: color-mix(in srgb, var(--paper), var(--white) 53%);
+  box-shadow: 0 2px 6px #37271914;
+}
+.home-stories blockquote:nth-child(2) {
+  background: color-mix(in srgb, var(--paper), var(--gold) 19%);
+}
+.home-stories blockquote:nth-child(3) {
+  background: color-mix(in srgb, var(--paper), var(--accent) 8%);
+}
+.home-stories blockquote p {
+  font-size: clamp(1rem, 1.45vw, 1.16rem);
+  line-height: 1.65;
+}
+.home-stories .quote-mark {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--accent);
+  font: 2rem/.8 var(--serif);
+}
+.home-stories blockquote footer { margin-top: 0; }
+
+@media (min-width: 700px) {
+  .home-stories .quote-strip { grid-auto-columns: calc((100% - var(--quote-gap)) / 2); }
+}
+@media (min-width: 1050px) {
+  .home-stories .quote-strip { grid-auto-columns: calc((100% - 2 * var(--quote-gap)) / 3); }
+  .home-stories .quote-controls { display: none; }
 }
