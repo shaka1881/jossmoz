@@ -108,8 +108,8 @@ function releasePlayer(release) {
   </div>`
 }
 
-function souffleFeature(home = false) {
-  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature" id="souffle-eternel">
+function souffleFeature(home = false, immersive = false) {
+  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${immersive ? ' single-feature-preview' : ''}" id="souffle-eternel">
     <img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">
     <div><p class="format-intention">Une première immersion</p><h2>${souffle.title}</h2>
     <p>Un chant de gratitude pour la Terre, les éléments et la vie. Un hommage au vivant, à ce souffle qui nous traverse et nous relie.</p>
@@ -219,7 +219,7 @@ function home(list, previewArtist) {
     ${retreatFeature}
     ${previewArtistIntro}
     ${previewArtist ? '' : meetings}
-    ${souffleFeature(true)}
+    ${souffleFeature(true, previewArtist)}
     <section class="home-band home-dark" id="voice-temple"><div class="wrap">
     <div class="retreat-spread" data-reveal>
     <div><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p><p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
