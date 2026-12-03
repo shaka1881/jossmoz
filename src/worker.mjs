@@ -212,7 +212,7 @@ function home(list, polish = false) {
     <div class="wrap hero-inner">
       <div class="hero-copy"><h1>Chanter <em>l’unité</em>.</h1>
       ${identity.home.map(text => `<p>${escape(text)}</p>`).join('')}
-      <div class="actions">${button('/agenda', 'Voir les prochaines dates')}<a class="text-link" href="${voice}">Découvrir Voice Temple</a></div></div>
+      <div class="actions">${button('/agenda', 'Voir les prochaines dates')}${polish ? '' : `<a class="text-link" href="${voice}">Découvrir Voice Temple</a>`}</div></div>
       <figure class="hero-image"><picture>
         <source media="(min-width: 801px)" sizes="100vw" width="1920" height="1080"
           srcset="/images/portrait-yeux-fermes-large-1200.webp 1200w, /images/portrait-yeux-fermes-large-1600.webp 1600w, /images/portrait-yeux-fermes-large-1920.webp 1920w">
@@ -234,13 +234,14 @@ function home(list, polish = false) {
     ${homeTestimonials(polish)}
     ${meetings}
     ${welcome}
-    <div class="home-band"><div class="wrap">
+    <div class="home-band${polish ? ' home-creative-polished' : ''}"><div class="wrap">
+    ${polish ? `<figure class="creative-photo home-photo-fit">${photo('handpan-retraite', { sizes: '(max-width: 800px) 100vw, (max-width: 1050px) 90vw, (max-width: 1490px) 42vw, 600px' })}</figure><div>` : ''}
     <header class="creative-intro"><h2>Au service de ta créativité.</h2>
       <p>Je mets aussi mon expérience de musicien, de créateur et de facilitateur au service de ton expression et de tes projets artistiques.</p>
     </header>
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
-    </div></div>
+    ${polish ? '</div>' : ''}</div></div>
 `
 }
 
