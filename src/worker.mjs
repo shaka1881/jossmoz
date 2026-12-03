@@ -108,9 +108,9 @@ function releasePlayer(release) {
   </div>`
 }
 
-function souffleFeature(home = false, refine = false) {
-  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${home ? ' single-feature-preview' : ''}${refine ? ' single-feature-refined' : ''}" id="souffle-eternel">
-    ${refine ? '<div class="single-cover-frame">' : ''}<img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">${refine ? '</div>' : ''}
+function souffleFeature(home = false) {
+  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${home ? ' single-feature-preview single-feature-refined' : ''}" id="souffle-eternel">
+    ${home ? '<div class="single-cover-frame">' : ''}<img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">${home ? '</div>' : ''}
     <div><p class="format-intention">Une première immersion</p><h2>${souffle.title}</h2>
     <p>Un chant de gratitude pour la Terre, les éléments et la vie. Un hommage au vivant, à ce souffle qui nous traverse et nous relie.</p>
     ${home ? '<p>Prendre le temps. Faire de l’espace. Se laisser traverser par le son.</p>' : '<p id="souffle-listen" class="single-caption">Prendre un instant pour écouter</p>'}
@@ -186,7 +186,7 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list, refine = false) {
+function home(list) {
   const retreatTitle = featuredAnnouncement?.title ?? 'Voice Temple Retreat'
   const retreatCopy = featuredAnnouncement
     ? `<p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
@@ -199,11 +199,11 @@ function home(list, refine = false) {
     <p>Depuis, je n'ai cessé d'explorer la voix, autant comme instrument de création et d'expression que comme moyen de rencontre avec soi et avec l'autre.</p>
     <p>Aujourd'hui, à travers mes compositions musicales et les expériences Voice Temple, j'ai à cœur de partager cette exploration et de créer les conditions pour que chacun puisse la vivre à sa manière.</p>
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div></div>
-    <figure class="artist-intro-portrait${refine ? ' home-photo-fit' : ''}">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
+    <figure class="artist-intro-portrait home-photo-fit">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
     </section>`
-  const retreatFeature = `<section class="wrap feature home-retreat home-band${refine ? ' home-retreat-refined' : ''}" data-reveal>
-    <div><h2>${escape(retreatTitle)}</h2>${refine ? `<div>${retreatCopy}</div>` : retreatCopy}</div>
-    ${refine ? '<div class="home-photo-fit home-retreat-photo">' : ''}${photo('cercle-panoramique', refine ? { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' } : undefined)}${refine ? '</div>' : ''}
+  const retreatFeature = `<section class="wrap feature home-retreat home-band home-retreat-refined" data-reveal>
+    <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
+    <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
     </section>`
   const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
   const meetings = `<section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
@@ -222,7 +222,7 @@ function home(list, refine = false) {
     </section>
     ${retreatFeature}
     ${artistIntro}
-    ${souffleFeature(true, refine)}
+    ${souffleFeature(true)}
     <section class="home-band home-dark" id="voice-temple"><div class="wrap">
     <div class="retreat-spread home-temple-preview" data-reveal>
     <div><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p>
@@ -231,10 +231,9 @@ function home(list, refine = false) {
     </div>
     <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.href === retreat ? 'Explorer la voix, le silence et notre capacité à nous relier.' : format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
-    ${homeTestimonials(refine)}
-    ${refine ? '' : `<div class="wrap home-band home-dark"><section class="section"><h2>En images</h2>${photoMosaic()}</section></div>`}
+    ${homeTestimonials()}
     ${meetings}
-    ${refine ? welcome : ''}
+    ${welcome}
     <div class="home-band"><div class="wrap">
     <header class="creative-intro"><h2>Au service de ta créativité.</h2>
       <p>Je mets aussi mon expérience de musicien, de créateur et de facilitateur au service de ton expression et de tes projets artistiques.</p>
@@ -242,18 +241,17 @@ function home(list, refine = false) {
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     </div></div>
-    ${refine ? '' : welcome}
 `
 }
 
-function homeTestimonials(paper = false) {
-  return `<section class="home-band${paper ? ' home-stories' : ''}" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
+function homeTestimonials() {
+  return `<section class="home-band home-stories" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
     <div class="section-top"><h2 id="home-quotes-title">Ils ont vécu l’expérience</h2><div class="quote-controls" hidden>
       <button type="button" class="button secondary" data-quote-previous aria-controls="home-quotes" aria-label="Témoignage précédent">←</button>
       <button type="button" class="button secondary" data-quote-next aria-controls="home-quotes" aria-label="Témoignage suivant">→</button>
     </div></div>
-    <div id="home-quotes" class="retreat-quotes quote-strip" tabindex="0" aria-label="Témoignages de la retraite">${homeQuotes.map(([quote, name]) => testimonial(quote, name, paper)).join('')}</div>
-  </div>${paper ? `<div class="wrap">${photoMosaic()}</div>` : ''}</section>`
+    <div id="home-quotes" class="retreat-quotes quote-strip" tabindex="0" aria-label="Témoignages de la retraite">${homeQuotes.map(([quote, name]) => testimonial(quote, name, true)).join('')}</div>
+  </div><div class="wrap">${photoMosaic()}</div></section>`
 }
 
 function photoMosaic() {
@@ -669,7 +667,7 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list, preview && !isEnglish); break
+      case '/': body = home(list); break
       case '/agenda':
         title = 'Agenda'
         body = agendaPage(url, list, live) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
