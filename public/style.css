@@ -1056,3 +1056,28 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .home-temple-preview p { margin-inline: auto; }
   .home-temple-preview .actions { justify-content: center; }
 }
+
+.site-refined .home .single-feature-refined {
+  margin-block-start: 0;
+  padding-block-start: var(--band-space);
+}
+.single-feature-refined .single-cover {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.site-refined .home .home-gallery-refined { padding-block-start: 0; }
+
+@media (min-width: 640px) {
+  .site-refined .home .single-feature-refined {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .single-feature-refined .single-cover-frame {
+    display: grid;
+    place-items: center end;
+    align-self: stretch;
+    container-type: size;
+  }
+  .single-feature-refined .single-cover {
+    width: min(100cqw, 100cqh);
+  }
+}
