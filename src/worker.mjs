@@ -187,9 +187,10 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
 }
 
 function home(list, refine = false) {
-  const feature = featuredAnnouncement
-    ? `<h2>${escape(featuredAnnouncement.title)}</h2><p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
-    : `<h2>Voice Temple Retreat</h2><p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
+  const retreatTitle = featuredAnnouncement?.title ?? 'Voice Temple Retreat'
+  const retreatCopy = featuredAnnouncement
+    ? `<p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
+    : `<p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
   const artistIntro = `<section class="wrap feature artist-intro home-band home-dark artist-intro-preview">
     <div class="artist-intro-copy"><div class="artist-intro-heading"><h2>Je suis JossMoz.</h2><p class="editorial-lead"><i>Artiste, facilitateur, créateur et avant tout un être humain.</i></p></div>
     <div class="artist-intro-body">
@@ -200,7 +201,11 @@ function home(list, refine = false) {
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div></div>
     <figure class="artist-intro-portrait${refine ? ' home-photo-fit' : ''}">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
     </section>`
-  const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${refine ? '<div class="home-photo-fit home-retreat-photo">' : ''}${photo('cercle-panoramique')}${refine ? '</div>' : ''}</section>`
+  const retreatFeature = `<section class="wrap feature home-retreat home-band${refine ? ' home-retreat-refined' : ''}" data-reveal>
+    <div><h2>${escape(retreatTitle)}</h2>${refine ? `<div>${retreatCopy}</div>` : retreatCopy}</div>
+    ${refine ? '<div class="home-photo-fit home-retreat-photo">' : ''}${photo('cercle-panoramique', refine ? { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' } : undefined)}${refine ? '</div>' : ''}
+    </section>`
+  const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
   const meetings = `<section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
   return `<section class="hero" data-enter>
@@ -229,6 +234,7 @@ function home(list, refine = false) {
     ${homeTestimonials(refine)}
     ${refine ? '' : `<div class="wrap home-band home-dark"><section class="section"><h2>En images</h2>${photoMosaic()}</section></div>`}
     ${meetings}
+    ${refine ? welcome : ''}
     <div class="home-band"><div class="wrap">
     <header class="creative-intro"><h2>Au service de ta créativité.</h2>
       <p>Je mets aussi mon expérience de musicien, de créateur et de facilitateur au service de ton expression et de tes projets artistiques.</p>
@@ -236,7 +242,7 @@ function home(list, refine = false) {
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     </div></div>
-    <div class="wrap home-band home-dark">${welcomeSection()}</div>
+    ${refine ? '' : welcome}
 `
 }
 

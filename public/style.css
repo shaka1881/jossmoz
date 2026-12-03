@@ -1138,3 +1138,17 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   .home-stories .quote-strip { grid-auto-columns: calc((100% - 2 * var(--quote-gap)) / 3); }
   .home-stories .quote-controls { display: none; }
 }
+
+@media (max-width: 800px) {
+  .site-refined .home .home-retreat-refined {
+    row-gap: clamp(.85rem, 3vw, 1.4rem);
+  }
+  .home-retreat-refined > div:first-child { display: contents; }
+  .home-retreat-refined h2 { margin-bottom: 0; }
+  .home-retreat-refined .home-retreat-photo > img {
+    grid-row: 2;
+    width: 100cqw;
+    max-width: none;
+    margin-inline: calc((100% - 100cqw) / 2);
+  }
+}
