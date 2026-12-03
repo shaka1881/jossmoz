@@ -1226,17 +1226,10 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 }
 @media (max-width: 800px) {
   .site-refined .home .home-creative-polished { padding-block-start: 0; }
+  .home-creative-polished > .wrap { row-gap: clamp(1.35rem, 3.5vw, 1.65rem); }
   .creative-photo {
-    position: relative;
     width: 100cqw;
     margin-inline: calc((100% - 100cqw) / 2);
   }
   .creative-photo img { width: 100%; }
-  .creative-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, var(--paper), transparent 13%);
-    pointer-events: none;
-  }
 }
