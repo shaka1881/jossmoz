@@ -193,9 +193,10 @@ function home(list, previewArtist) {
   const artistIntro = `<section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p class="editorial-lead">Artiste, facilitateur, créateur et avant tout un être humain.</p><p>Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.</p><p>À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>`
   const previewArtistIntro = previewArtist ? `<section class="wrap feature artist-intro home-band artist-intro-preview">
     <div><h2>Je suis JossMoz.</h2><p class="editorial-lead"><i>Artiste, facilitateur, créateur et avant tout un être humain.</i></p>
-    <p>De la guitare électrique aux chants sacrés, mon parcours musical m'a amené à explorer la voix, le silence et cette capacité qu'a la musique à nous relier.</p>
-    <p>C'est en découvrant le chant collectif que j'ai vécu une expérience qui a profondément changé mon chemin : celle de l'unité.</p>
-    <p>Aujourd'hui, à travers mes créations musicales et Voice Temple, j'ai à cœur de partager cette exploration.</p>
+    <p>La musique, et plus particulièrement la voix, accompagne ma vie depuis de nombreuses années. De la guitare électrique aux chants sacrés, mon parcours s'est nourri de rencontres, de voyages et d'explorations musicales et humaines.</p>
+    <p>C'est en Thaïlande, à travers la découverte du chant collectif, que j'ai vécu une expérience qui a profondément marqué mon chemin : celle de l'unité. Cette sensation que les différences s'effacent un instant, que les voix se rencontrent et que quelque chose de plus grand que soi prend vie.</p>
+    <p>Depuis, je n'ai cessé d'explorer la voix, autant comme instrument de création et d'expression que comme moyen de rencontre avec soi et avec l'autre.</p>
+    <p>Aujourd'hui, à travers mes compositions musicales et les expériences Voice Temple, j'ai à cœur de partager cette exploration et de créer les conditions pour que chacun puisse la vivre à sa manière.</p>
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div>${photo('portrait-soleil', { sizes: '(max-width: 800px) 90vw, 340px' })}</section>` : ''
   const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>`
   return `<section class="hero" data-enter>
