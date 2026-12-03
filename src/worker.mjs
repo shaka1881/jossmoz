@@ -198,9 +198,9 @@ function home(list, refine = false) {
     <p>Depuis, je n'ai cessé d'explorer la voix, autant comme instrument de création et d'expression que comme moyen de rencontre avec soi et avec l'autre.</p>
     <p>Aujourd'hui, à travers mes compositions musicales et les expériences Voice Temple, j'ai à cœur de partager cette exploration et de créer les conditions pour que chacun puisse la vivre à sa manière.</p>
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div></div>
-    <figure class="artist-intro-portrait">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
+    <figure class="artist-intro-portrait${refine ? ' home-photo-fit' : ''}">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
     </section>`
-  const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>`
+  const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${refine ? '<div class="home-photo-fit home-retreat-photo">' : ''}${photo('cercle-panoramique')}${refine ? '</div>' : ''}</section>`
   const meetings = `<section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
   return `<section class="hero" data-enter>
