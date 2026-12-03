@@ -1,9 +1,10 @@
+import { socialMetadata } from './social.mjs'
 import { documentSecurity, transportHeaders } from './security.mjs'
 import { englishDocument, englishPath, frenchPath, languageAlternates, translate } from './i18n.mjs'
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
 import { album, circleQuote, featuredAnnouncement, homeQuotes, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, souffle, videoChannel } from './editorial.mjs'
-import { indexEvent, metadata, shareImage, site, sitemapPages, structuredData } from './seo.mjs'
+import { indexEvent, metadata, site, sitemapPages, structuredData } from './seo.mjs'
 import { eventIdentifier, eventPath, eventPaths } from './event-routes.mjs'
 import { photo, photoBand } from './photos.mjs'
 import { artistUrl, eventsFor } from './events.mjs'
@@ -616,7 +617,7 @@ function cookiesPage() {
 
 function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, preview }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title, { isEnglish, archived })
-  const [pageTitle, description, photo, alt] = meta
+  const [pageTitle, description] = meta
   const [french, english] = event ? eventPaths(event) : [path, englishPath(path)]
   const localizedPath = status === 200 ? (isEnglish ? english : french) : url.pathname
   const canonical = site + localizedPath
@@ -624,7 +625,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   const alternate = status === 200 ? (isEnglish ? french : english) + url.search : isEnglish ? '/' : '/en/'
   const language = isEnglish ? 'fr' : 'en'
   const switcher = `<a class="language-switch" href="${escape(alternate)}" hreflang="${language}" lang="${language}" aria-label="${isEnglish ? 'Français' : 'English'}">${language.toUpperCase()}</a>`
-  const image = shareImage(origin, photo)
+  const social = socialMetadata(path, { origin, isEnglish, event, date: event && dateLabel(event, true, isEnglish), search: meta })
 
   const nav = navigation.map(([href, label]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')
   const bodyClass = path === '/' ? 'site-refined home-page' : 'site-refined'
@@ -635,13 +636,13 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   ${paired ? languageAlternates(french, site, 'link', english) : ''}
   ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="max-image-preview:large">'}
   <meta property="og:type" content="${path === '/musique' ? 'music.album' : 'website'}"><meta property="og:locale" content="${isEnglish ? 'en_GB' : 'fr_FR'}"><meta property="og:locale:alternate" content="${isEnglish ? 'fr_FR' : 'en_GB'}">
-  <meta property="og:site_name" content="JossMoz"><meta property="og:title" content="${escape(pageTitle)}">
-  <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${escape(publicUrl)}">
+  <meta property="og:site_name" content="JossMoz"><meta property="og:title" content="${escape(social.title)}">
+  <meta property="og:description" content="${escape(social.description)}"><meta property="og:url" content="${escape(publicUrl)}">
   ${path === '/musique' ? `<meta property="music:musician" content="${site}${isEnglish ? '/en/about' : '/a-propos'}"><meta property="music:release_date" content="${album.isoDate}">` : ''}
-  <meta property="og:image" content="${escape(image)}"><meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(alt)}">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(pageTitle)}">
-  <meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${escape(image)}"><meta name="twitter:image:alt" content="${escape(alt)}">
+  <meta property="og:image" content="${escape(social.image)}"><meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(social.alt)}">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(social.title)}">
+  <meta name="twitter:description" content="${escape(social.description)}"><meta name="twitter:image" content="${escape(social.image)}"><meta name="twitter:image:alt" content="${escape(social.alt)}">
   ${status === 200 ? `<script type="application/ld+json">${structuredData(path, meta, event, { isEnglish, archived, canonical, title })}</script>` : ''}
   <meta name="color-scheme" content="light dark">
   ${tagManagerEnabled ? '<script src="/cookie-consent.js" defer></script>' : ''}
