@@ -202,6 +202,8 @@ function home(list, previewArtist) {
     <figure class="artist-intro-portrait">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
     </section>` : ''
   const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>`
+  const meetings = `<section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
+    ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
   return `<section class="hero" data-enter>
     <div class="wrap hero-inner">
       <div class="hero-copy"><h1>Chanter <em>l’unité</em>.</h1>
@@ -216,8 +218,7 @@ function home(list, previewArtist) {
     </section>
     ${retreatFeature}
     ${previewArtistIntro}
-    <section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
-    ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>
+    ${previewArtist ? '' : meetings}
     ${souffleFeature(true)}
     <section class="home-band home-dark" id="voice-temple"><div class="wrap">
     <div class="retreat-spread" data-reveal>
@@ -230,6 +231,7 @@ function home(list, previewArtist) {
     ${homeTestimonials()}
     ${photoBand('cercle-panoramique')}
     <div class="wrap home-band home-dark">${gallery()}</div>
+    ${previewArtist ? meetings : ''}
     <div class="home-band"><div class="wrap">
     <header class="creative-intro"><h2>Au service de ta créativité.</h2>
       <p>Je mets aussi mon expérience de musicien, de créateur et de facilitateur au service de ton expression et de tes projets artistiques.</p>
