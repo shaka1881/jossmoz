@@ -108,8 +108,8 @@ function releasePlayer(release) {
   </div>`
 }
 
-function souffleFeature(home = false, immersive = false) {
-  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${immersive ? ' single-feature-preview' : ''}" id="souffle-eternel">
+function souffleFeature(home = false) {
+  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${home ? ' single-feature-preview' : ''}" id="souffle-eternel">
     <img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">
     <div><p class="format-intention">Une première immersion</p><h2>${souffle.title}</h2>
     <p>Un chant de gratitude pour la Terre, les éléments et la vie. Un hommage au vivant, à ce souffle qui nous traverse et nous relie.</p>
@@ -186,12 +186,11 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list, previewArtist) {
+function home(list) {
   const feature = featuredAnnouncement
     ? `<h2>${escape(featuredAnnouncement.title)}</h2><p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
     : `<h2>Voice Temple Retreat</h2><p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
-  const artistIntro = `<section class="wrap feature artist-intro home-band"><div><h2>Je suis JossMoz</h2><p class="editorial-lead">Artiste, facilitateur, créateur et avant tout un être humain.</p><p>Musicien, chanteur et compositeur, j’explore la voix, le son et leur capacité à nous relier.</p><p>À travers mes créations musicales, les cercles de chant, les voyages sonores et les immersions Voice Temple, je crée des espaces d’expression, d’écoute et de rencontre.</p>${button('/a-propos', 'Faire connaissance', true)}</div>${photo('portrait-soleil')}</section>`
-  const previewArtistIntro = previewArtist ? `<section class="wrap feature artist-intro home-band home-dark artist-intro-preview">
+  const artistIntro = `<section class="wrap feature artist-intro home-band home-dark artist-intro-preview">
     <div class="artist-intro-copy"><div class="artist-intro-heading"><h2>Je suis JossMoz.</h2><p class="editorial-lead"><i>Artiste, facilitateur, créateur et avant tout un être humain.</i></p></div>
     <div class="artist-intro-body">
     <p>La musique, et plus particulièrement la voix, accompagne ma vie depuis de nombreuses années. De la guitare électrique aux chants sacrés, mon parcours s'est nourri de rencontres, de voyages et d'explorations musicales et humaines.</p>
@@ -200,7 +199,7 @@ function home(list, previewArtist) {
     <p>Aujourd'hui, à travers mes compositions musicales et les expériences Voice Temple, j'ai à cœur de partager cette exploration et de créer les conditions pour que chacun puisse la vivre à sa manière.</p>
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div></div>
     <figure class="artist-intro-portrait">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
-    </section>` : ''
+    </section>`
   const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>`
   const meetings = `<section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
@@ -217,22 +216,19 @@ function home(list, previewArtist) {
     </div>
     </section>
     ${retreatFeature}
-    ${previewArtistIntro}
-    ${previewArtist ? '' : meetings}
-    ${souffleFeature(true, previewArtist)}
+    ${artistIntro}
+    ${souffleFeature(true)}
     <section class="home-band home-dark" id="voice-temple"><div class="wrap">
-    <div class="retreat-spread${previewArtist ? ' home-temple-preview' : ''}" data-reveal>
+    <div class="retreat-spread home-temple-preview" data-reveal>
     <div><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p>
     <p>Un temple itinérant de la voix. Il prend vie quand on se retrouve pour chanter, écouter et vibrer ensemble. Nul besoin de savoir chanter pour venir.</p>
     <div class="actions">${button(voice, 'Découvrir Voice Temple')}</div></div>
-    ${previewArtist ? '' : photo('handpan-retraite')}
     </div>
     <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.href === retreat ? 'Explorer la voix, le silence et notre capacité à nous relier.' : format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
     ${homeTestimonials()}
-    ${previewArtist ? '' : photoBand('cercle-panoramique')}
     <div class="wrap home-band home-dark">${gallery()}</div>
-    ${previewArtist ? meetings : ''}
+    ${meetings}
     <div class="home-band"><div class="wrap">
     <header class="creative-intro"><h2>Au service de ta créativité.</h2>
       <p>Je mets aussi mon expérience de musicien, de créateur et de facilitateur au service de ton expression et de tes projets artistiques.</p>
@@ -241,7 +237,7 @@ function home(list, previewArtist) {
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
     </div></div>
     <div class="wrap home-band home-dark">${welcomeSection()}</div>
-    ${previewArtist ? '' : artistIntro}`
+`
 }
 
 function homeTestimonials() {
@@ -667,7 +663,7 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list, preview && !isEnglish); break
+      case '/': body = home(list); break
       case '/agenda':
         title = 'Agenda'
         body = agendaPage(url, list, live) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
