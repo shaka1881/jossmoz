@@ -197,7 +197,9 @@ function home(list, previewArtist) {
     <p>C'est en Thaïlande, à travers la découverte du chant collectif, que j'ai vécu une expérience qui a profondément marqué mon chemin : celle de l'unité. Cette sensation que les différences s'effacent un instant, que les voix se rencontrent et que quelque chose de plus grand que soi prend vie.</p>
     <p>Depuis, je n'ai cessé d'explorer la voix, autant comme instrument de création et d'expression que comme moyen de rencontre avec soi et avec l'autre.</p>
     <p>Aujourd'hui, à travers mes compositions musicales et les expériences Voice Temple, j'ai à cœur de partager cette exploration et de créer les conditions pour que chacun puisse la vivre à sa manière.</p>
-    ${button('/a-propos', 'Découvrir mon parcours', true)}</div>${photo('portrait-soleil', { sizes: '(max-width: 800px) 90vw, 340px' })}</section>` : ''
+    ${button('/a-propos', 'Découvrir mon parcours', true)}</div>
+    <figure class="artist-intro-portrait">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
+    </section>` : ''
   const retreatFeature = `<section class="wrap feature home-retreat home-band" data-reveal><div>${feature}</div>${photo('cercle-panoramique')}</section>`
   return `<section class="hero" data-enter>
     <div class="wrap hero-inner">

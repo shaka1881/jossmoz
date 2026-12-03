@@ -977,14 +977,37 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   font-size: clamp(1.4rem, 2.45vw, 2.1rem);
 }
 .artist-intro-preview p { margin-bottom: .85rem; }
+.artist-intro-portrait { margin: 0; }
+.site-refined .home .artist-intro-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 52% center;
+}
+
+@media (min-width: 801px) {
+  .site-refined .home .artist-intro-preview {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  }
+}
 
 @media (max-width: 800px) {
-  .site-refined .home .artist-intro-preview img {
+  .site-refined .home .artist-intro-preview { padding-block-start: 0; row-gap: .35rem; }
+  .artist-intro-portrait {
+    position: relative;
     grid-row: 1;
-    justify-self: start;
-    width: min(100%, 30rem);
-    height: clamp(10rem, 45vw, 15rem);
-    object-fit: cover;
-    object-position: center 38%;
+    width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
+  }
+  .site-refined .home .artist-intro-portrait img {
+    aspect-ratio: auto;
+    height: clamp(14rem, 66vw, 26rem);
+    object-position: center 36%;
+  }
+  .artist-intro-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--paper), transparent 27%);
   }
 }
