@@ -1350,3 +1350,36 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
     object-position: 46% center;
   }
 }
+
+.voice-hero-refined::before {
+  background: linear-gradient(0deg, var(--night), #1a1713d9 18%, transparent 58%);
+}
+.voice-hero-refined .voice-hero-copy { padding-block-end: clamp(1.3rem, 3vw, 2.5rem); }
+.site-refined .inner-page > .voice-introduction {
+  padding-block: clamp(.85rem, 2vw, 1.7rem) clamp(2rem, 4vw, 3.8rem);
+}
+.voice-introduction h2 {
+  max-width: 24ch;
+  margin: 0 auto clamp(1.1rem, 2.5vw, 1.8rem);
+  color: var(--gold);
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  text-align: center;
+}
+.voice-introduction p { margin-inline: auto; }
+.voice-introduction .voice-introduction-credit {
+  color: var(--gold);
+  font-size: .9rem;
+  font-style: italic;
+}
+.voice-format-refined { border-top: 0; }
+.voice-format-refined .voice-formats-heading {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(.7rem, 1.6vw, 1.4rem);
+  text-align: center;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+.voice-format-refined h3 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.5vw, 3.65rem);
+}
+.voice-format-actions { column-gap: clamp(1rem, 2.25vw, 1.5rem); }
