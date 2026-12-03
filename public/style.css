@@ -1303,3 +1303,41 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   padding-top: .45rem;
 }
 .site-footer-compact .footer-legal { justify-content: center; }
+
+.about-opening-photo {
+  position: relative;
+  width: 100cqw;
+  margin-inline: calc((100% - 100cqw) / 2);
+  background: var(--night);
+}
+.about-opening-photo img {
+  width: 100%;
+  height: clamp(24rem, 49vw, 72svh);
+  object-fit: cover;
+  object-position: center 35%;
+}
+.about-opening-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--night), transparent 34%);
+  pointer-events: none;
+}
+.site-refined .inner-page > .about-opening-statement {
+  padding-block: .2rem clamp(1.7rem, 4vw, 3rem);
+  text-align: center;
+}
+.about-opening-statement h1 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(2.6rem, 6.35vw, 5.7rem);
+  line-height: 1.02;
+}
+.about-opening-statement h1 span { display: block; }
+.about-opening-statement h1 span:last-child { color: var(--gold); }
+@media (max-width: 800px) {
+  .about-opening-photo img {
+    height: clamp(17rem, 98vw, 31rem);
+    object-position: 46% center;
+  }
+}
