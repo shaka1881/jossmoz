@@ -89,6 +89,28 @@ if (header && window.ResizeObserver) {
 
 for (const carousel of document.querySelectorAll('[data-quote-carousel]')) {
   const strip = carousel.querySelector('.quote-strip')
+  const pagination = carousel.querySelector('.quote-pagination')
+  if (pagination) {
+    const dots = [...pagination.querySelectorAll('button')]
+    const cards = [...strip.children]
+    const positions = () => cards.map(card => card.offsetLeft - cards[0].offsetLeft)
+    const updatePagination = () => {
+      const current = positions().reduce((closest, left, index, offsets) =>
+        Math.abs(left - strip.scrollLeft) < Math.abs(offsets[closest] - strip.scrollLeft) ? index : closest, 0)
+      dots.forEach((dot, index) => {
+        if (index === current) dot.setAttribute('aria-current', 'true')
+        else dot.removeAttribute('aria-current')
+      })
+    }
+    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      strip.scrollTo({ left: positions()[index], behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }))
+    strip.addEventListener('scroll', updatePagination, { passive: true })
+    window.addEventListener('resize', updatePagination)
+    updatePagination()
+    pagination.hidden = false
+    continue
+  }
   const controls = carousel.querySelector('.quote-controls')
   const previous = carousel.querySelector('[data-quote-previous]')
   const next = carousel.querySelector('[data-quote-next]')

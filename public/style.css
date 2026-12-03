@@ -1152,3 +1152,57 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
     margin-inline: calc((100% - 100cqw) / 2);
   }
 }
+
+.home-stories.home-stories-polished blockquote {
+  background: color-mix(in srgb, var(--paper), var(--gold) 19%);
+}
+.home-stories-polished .quote-mark {
+  display: inline;
+  margin: 0;
+  font: 1.15em/1 var(--serif);
+}
+.home-stories-polished .quote-pagination { display: none; }
+
+.site-refined .home .home-meetings-polished { padding-block-end: 0; }
+.home-meetings-polished .event-list { margin-block-end: 0; }
+.site-refined .home .home-meetings-polished + .home-band { padding-block-start: 0; }
+.home-meetings-polished + .home-band .welcome-section { border-top: 0; }
+
+@media (min-width: 801px) {
+  .home-stories-polished .quote-strip {
+    grid-auto-columns: calc((100% - 2 * var(--quote-gap)) / 3);
+  }
+}
+@media (max-width: 800px) {
+  .home-stories-polished .quote-strip {
+    position: relative;
+    grid-auto-columns: 100%;
+    margin-block: .65rem 0;
+    padding-bottom: .35rem;
+    scrollbar-width: none;
+  }
+  .home-stories-polished .quote-pagination {
+    display: flex;
+    justify-content: center;
+    margin-bottom: .8rem;
+  }
+  .quote-pagination button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .quote-pagination button::after {
+    content: "";
+    width: .44rem;
+    height: .44rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  .quote-pagination button[aria-current]::after { background: currentColor; }
+}
