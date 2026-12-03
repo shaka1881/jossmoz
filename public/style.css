@@ -1152,3 +1152,70 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
     margin-inline: calc((100% - 100cqw) / 2);
   }
 }
+
+.event-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem clamp(.8rem, 2.2vw, 2rem);
+  padding-block: clamp(.85rem, 1.6vw, 1.2rem);
+}
+.event-card-with-photo { grid-template-columns: clamp(4rem, 8vw, 7rem) minmax(0, 1fr) auto; }
+.event-card > img { width: 100%; }
+.event-card time { display: block; font-size: .9rem; }
+.event-card-copy p { margin: .2rem 0 0; font-size: .9rem; }
+.event-card-actions { display: flex; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; }
+.site-refined .event-card-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .6rem;
+  min-height: 44px;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+.site-refined .event-card-actions .event-card-details {
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.event-card-status { font-size: .88rem; font-weight: 700; }
+@media (max-width: 700px) {
+  .event-card { grid-template-columns: minmax(0, 1fr); gap: .3rem .7rem; }
+  .event-card-with-photo { grid-template-columns: clamp(3.35rem, 16vw, 5rem) minmax(0, 1fr); }
+  .event-card-with-photo > img { grid-row: span 2; align-self: start; }
+  .event-card-actions { gap: .25rem .75rem; }
+}
+
+.voice-hero-refined::before {
+  background: linear-gradient(0deg, var(--night), #1a1713d9 18%, transparent 58%);
+}
+.voice-hero-refined .voice-hero-copy { padding-block-end: clamp(1.3rem, 3vw, 2.5rem); }
+.site-refined .inner-page > .voice-introduction {
+  padding-block: clamp(.85rem, 2vw, 1.7rem) clamp(2rem, 4vw, 3.8rem);
+}
+.voice-introduction h2 {
+  max-width: 24ch;
+  margin: 0 auto clamp(1.1rem, 2.5vw, 1.8rem);
+  color: var(--gold);
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  text-align: center;
+}
+.voice-introduction p { margin-inline: auto; }
+.voice-introduction .voice-introduction-credit {
+  color: var(--gold);
+  font-size: .9rem;
+  font-style: italic;
+}
+.voice-format-refined { border-top: 0; }
+.voice-format-refined .voice-formats-heading {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(.7rem, 1.6vw, 1.4rem);
+  text-align: center;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+.voice-format-refined h3 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.5vw, 3.65rem);
+}
+.voice-format-actions { column-gap: clamp(1rem, 2.25vw, 1.5rem); }

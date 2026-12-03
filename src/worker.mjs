@@ -1,5 +1,5 @@
 import { documentSecurity, transportHeaders } from './security.mjs'
-import { englishDocument, englishPath, frenchPath, languageAlternates } from './i18n.mjs'
+import { englishDocument, englishPath, frenchPath, languageAlternates, translate } from './i18n.mjs'
 import { contactForm, receiveContact } from './contact.mjs'
 import { identity } from './editorial-identity.mjs'
 import { album, circleQuote, featuredAnnouncement, homeQuotes, liveSessions, musicQuote, newsletterEmailField, newsletterUrl, retreatQuotes, retreatTeaser, retreatVideo, sensoryQuote, souffle, videoChannel } from './editorial.mjs'
@@ -36,14 +36,17 @@ function agendaFor(type) {
   return '/agenda?format=' + encodeURIComponent(type)
 }
 
-function dateLabel(event) {
-  const format = (date, options) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', ...options }).format(new Date(date.slice(0, 10) + 'T12:00:00Z'))
+function dateLabel(event, weekday = false, isEnglish = false) {
+  const format = (date, options) => new Intl.DateTimeFormat(isEnglish ? 'en-GB' : 'fr-FR', { timeZone: 'UTC', ...options }).format(new Date(date.slice(0, 10) + 'T12:00:00Z'))
   const start = event.start.slice(0, 10)
   const end = event.end?.slice(0, 10)
   const full = { day: 'numeric', month: 'long', year: 'numeric' }
-  if (!end || start === end) return format(start, full)
+  if (!end || start === end) {
+    const label = format(start, weekday ? { ...full, weekday: 'long' } : full)
+    return weekday ? label[0].toUpperCase() + label.slice(1) : label
+  }
   const options = start.slice(0, 7) === end.slice(0, 7) ? { day: 'numeric' } : { day: 'numeric', month: 'long' }
-  return `Du ${format(start, options)} au ${format(end, full)}`
+  return isEnglish ? `${format(start, options)}–${format(end, full)}` : `Du ${format(start, options)} au ${format(end, full)}`
 }
 
 function eventRows(events, withPhotos = false) {
@@ -53,6 +56,37 @@ function eventRows(events, withPhotos = false) {
     <time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event))}</time>
     <div class="event-name"><strong>${escape(event.title)}</strong><span>${escape([event.type, event.city, event.venue].filter(Boolean).join(' · '))}</span></div>
     <span class="event-action">Détails</span></a></li>`).join('')}</ul>`
+}
+
+const ticketIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Z"/><path d="M15 8v2m0 1v2m0 1v2"/></svg>'
+
+function bookingStatus(event) {
+  const { availability, validFrom } = event.seo?.offer || {}
+  if (/cancel/i.test(event.status)) return 'Annulé'
+  if (/postpon/i.test(event.status)) return 'Reporté'
+  if (/sold[ _-]?out/i.test(event.ticketStatus) || availability === 'SoldOut') return 'Complet'
+  if (Date.parse(validFrom) > Date.now() || availability === 'PreOrder' || /not[ _-]?on[ _-]?sale|coming[ _-]?soon/i.test(event.ticketStatus)) return 'Réservations à venir'
+  if (/closed|unavailable/i.test(event.ticketStatus)) return 'Réservations indisponibles'
+  return ''
+}
+
+function eventCards(events, { titleFor = event => event.title, isEnglish = false } = {}) {
+  if (!events.length) return eventRows(events)
+  return `<ul class="event-list event-cards">${events.map(event => {
+    const title = titleFor(event)
+    const accessibleTitle = escape(isEnglish ? translate(title) : title)
+    const status = bookingStatus(event)
+    const place = [event.city, event.venue].filter((value, index) => value && (!index || value.trim().toLowerCase() !== event.city?.trim().toLowerCase())).join(' · ')
+    return `<li class="event-card${event.size ? ' event-card-with-photo' : ''}">
+      ${event.size ? `<img src="/images/evenements/${event.id}-320.webp" alt="" width="${event.size[0]}" height="${event.size[1]}" loading="lazy">` : ''}
+      <div class="event-card-copy"><time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event, true, isEnglish))}</time>
+      <strong>${escape(title)}</strong>${place ? `<p>${escape(place)}</p>` : ''}</div>
+      <div class="event-card-actions">
+        ${status ? `<span class="event-card-status">${status}</span>` : event.ticket ? `<a class="button event-card-book" href="${escape(event.ticket)}" aria-label="${isEnglish ? 'Book' : 'Réserver :'} ${accessibleTitle}">${ticketIcon}Réserver</a>` : ''}
+        <a class="event-card-details" href="${eventPath(event)}" aria-label="${isEnglish ? 'Learn more: ' : 'En savoir plus : '}${accessibleTitle}">En savoir plus <span aria-hidden="true">→</span></a>
+      </div>
+    </li>`
+  }).join('')}</ul>`
 }
 
 function nextRetreat(list) {
@@ -284,16 +318,31 @@ function experienceInvitations(kind) {
     </div></section>`
 }
 
-function voicePage(list) {
-  return `<header class="voice-hero">
+function voicePage(list, isEnglish) {
+  const events = list.filter(event => formats.some(format => format.type === event.type)).slice(0, 4)
+  const next = nextRetreat(list)
+  return `<header class="voice-hero voice-hero-refined">
     ${photo('cercle-panoramique', { sizes: '100vw', priority: true })}
     <div class="wrap voice-hero-copy"><h1>Voice Temple</h1><p class="lede">${escape(identity.voice.subtitle)}</p></div>
   </header>` +
-    `<section class="editorial-statement"><h2>${templeStatement}</h2></section>` +
-    identity.voice.sections.map(section => editorialSection(section)).join('') +
-    formats.map(format => `<section class="content-row" id="${format.id}"><div><p class="format-intention">${format.intention}</p><h2>${format.title}</h2></div><div>${photo(format.image || 'retraite-rencontre', { className: 'format-detail-image' })}<p>${format.text}</p>${format.href === retreat ? upcomingRetreat(list, '') : ''} ${button(format.href, 'Découvrir le format', true)}</div></section>`).join('') +
+    `<section class="voice-introduction">
+      <h2>${templeStatement}</h2>
+      <p>Voice Temple est un espace sacré dédié à la voix, à la vibration et à la présence. Une invitation à revenir au cœur de soi par le chant, le souffle, le son et le silence.</p>
+      <p>Chaque rencontre est une traversée entre silence et puissance, entre intériorité et communion. Un espace où se rencontrent les mantras, les chants médecine, les sons intuitifs et les explorations sensorielles. Où la voix devient prière, mémoire, libération et célébration du vivant.</p>
+      <p>Chaque expérience est unique, mais toutes partagent une même intention : cultiver la présence, retrouver notre unité intérieure et honorer ce lien invisible qui nous relie les uns aux autres.</p>
+      <p class="voice-introduction-credit">Une création de JossMoz</p>
+    </section>` +
+    formats.map(format => {
+      const isRetreat = format.href === retreat
+      const title = isRetreat ? '<h2 class="voice-formats-heading">Trois portes d’entrée, une même intention.</h2>' : ''
+      const description = isRetreat ? 'Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.' : format.text
+      const actions = `<div class="actions voice-format-actions">${isRetreat ? button(next ? eventPath(next) : retreat + '#dates-retraite', 'Voir la retraite') : button(agendaFor(format.type), 'Prochaines dates')}
+          <a class="text-link" href="${format.href}">Découvrir ce format</a></div>`
+      const heading = isRetreat ? 'h3' : 'h2'
+      return `<section class="content-row voice-format-refined" id="${format.id}">${title}<div><p class="format-intention">${format.intention}</p><${heading}>${format.title}</${heading}></div><div>${photo(format.image || 'retraite-rencontre', { className: 'format-detail-image' })}<p>${description}</p>${actions}</div></section>`
+    }).join('') +
     photoBand('retraite-pratique-vocale') +
-    `<section class="section"><h2>Les prochaines rencontres</h2>${eventRows(list.filter(event => formats.some(format => format.type === event.type)).slice(0, 4))}${button('/agenda', 'Tout l’agenda', true)}</section>` +
+    `<section class="section"><h2>Les prochaines rencontres</h2>${eventCards(events, { isEnglish, titleFor: event => !isEnglish && event.type === 'Cercle de chant' ? 'Cercle de chants' : event.type })}${button('/agenda', 'Tout l’agenda', true)}</section>` +
     experienceInvitations('voice')
 }
 
@@ -676,7 +725,7 @@ export default {
         title = 'Rencontres passées'
         body = heading(title, 'Les lieux où nous nous sommes retrouvés pour chanter et écouter ensemble.') + eventRows([...list].reverse()) + button('/agenda', 'Voir les prochaines dates', true)
         break
-      case voice: title = 'Voice Temple'; body = voicePage(list); break
+      case voice: title = 'Voice Temple'; body = voicePage(list, isEnglish); break
       case retreat: title = 'Voice Temple Retreats'; body = retreatPage(list) + contactForm('retreat', path, siteKey); break
       case formats[1].href:
       case formats[2].href: {
