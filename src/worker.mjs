@@ -734,12 +734,13 @@ export default {
         ) + button('/studio', 'Découvrir le studio', true)
         break
       case '/musique': title = 'Musique'; body = musicPage() + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
-      case '/a-propos':
+      case '/a-propos': {
+        const [artist, facilitator, creator, human] = artistStatement.split(/(?<=\.) /)
         title = 'À propos'
         body = (preview && !isEnglish
           ? `<header class="about-opening-photo">${photo('portrait-soleil', { sizes: '100vw', priority: true })}</header>
           <section class="editorial-statement artist-statement about-opening-statement">
-            <h1>${artistStatement.split(/(?<=\.) /).map(line => `<span>${escape(line.trim())}</span>`).join(' ')}</h1>
+            <h1><span class="about-opening-roles">${escape(artist)} ${escape(facilitator)}</span> <span class="about-opening-creator">${escape(creator)}</span> <span class="about-opening-human">${escape(human)}</span></h1>
           </section>`
           : heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil', undefined, undefined, 'about') +
             `<section class="editorial-statement artist-statement"><h2>${artistStatement}</h2></section>`) +
@@ -751,6 +752,7 @@ export default {
           }).join('') +
           `<div class="actions editorial-dates">${button('/contact', 'Contacter JossMoz', true)}</div>`
         break
+      }
       default: {
         const id = eventIdentifier(requestedPath)
         event = id ? list.find(item => item.id === id) : undefined

@@ -1314,7 +1314,7 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   width: 100%;
   height: clamp(24rem, 49vw, 72svh);
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 29%;
 }
 .about-opening-photo::after {
   content: "";
@@ -1324,18 +1324,19 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   pointer-events: none;
 }
 .site-refined .inner-page > .about-opening-statement {
-  padding-block: .2rem clamp(1.7rem, 4vw, 3rem);
+  padding-block: .2rem clamp(1.15rem, 2.7vw, 2rem);
   text-align: center;
 }
 .about-opening-statement h1 {
   margin: 0;
   color: var(--white);
-  font-size: clamp(2.6rem, 6.35vw, 5.7rem);
+  font-size: clamp(2.45rem, 4.65vw, 4.2rem);
   line-height: 1.02;
 }
-.about-opening-statement h1 span { display: block; }
-.about-opening-statement h1 span:last-child { color: var(--gold); }
+.about-opening-human { display: block; color: var(--gold); }
 @media (max-width: 800px) {
+  .about-opening-statement h1 { font-size: clamp(1.82rem, 4.445vw, 3.2rem); }
+  .about-opening-creator { display: block; }
   .about-opening-photo img {
     height: clamp(17rem, 98vw, 31rem);
     object-position: 46% center;
