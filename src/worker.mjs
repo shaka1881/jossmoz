@@ -170,8 +170,8 @@ function newsletterSection() {
     </form></div></section>`
 }
 
-function siteFooter(tagManagerEnabled) {
-  const links = [...navigation, ['/contact', 'Contact']]
+function siteFooter(tagManagerEnabled, compact) {
+  const links = compact ? [['/', 'Accueil'], ...navigation.slice(0, 2), ['/contact', 'Contact']] : [...navigation, ['/contact', 'Contact']]
   const socials = [
     ['Instagram', 'instagram', instagram],
     ['Facebook', 'facebook', 'https://www.facebook.com/p/JossMoz-Music-100058285717175/'],
@@ -183,18 +183,18 @@ function siteFooter(tagManagerEnabled) {
     ['Bandcamp', 'bandcamp', album.bandcamp]
   ]
   const year = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric' }).format(new Date())
-  return `<footer class="site-footer"><div class="wrap">
+  return `<footer class="site-footer${compact ? ' site-footer-compact' : ''}"><div class="wrap">
     <div class="footer-inner">
       <div class="footer-identity"><a class="brand" href="/">JossMoz<span>.</span></a><p>Chanter l’unité.</p>
-        <a class="footer-email" href="mailto:${email}">${email}</a></div>
+        ${compact ? '' : `<a class="footer-email" href="mailto:${email}">${email}</a>`}</div>
       <nav class="footer-links" aria-label="Navigation de pied de page">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav>
-      <ul class="footer-socials" aria-label="Réseaux et plateformes musicales">${socials.map(([label, icon, href]) =>
+      <ul class="footer-socials" aria-label="Réseaux et plateformes musicales">${(compact ? socials.slice(0, 4) : socials).map(([label, icon, href]) =>
         `<li><a href="${escape(href)}" aria-label="${label}"><img src="/images/plateformes/${icon}.svg" width="18" height="18" alt="" loading="lazy"></a></li>`
       ).join('')}</ul>
     </div>
     <div class="footer-bottom"><small>© ${year} JossMoz. Tous droits réservés.</small><nav class="footer-legal" aria-label="Informations légales">
       <a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Politique de confidentialité</a>
-      ${tagManagerEnabled ? '<button type="button" class="cookie-settings" data-cookie-settings hidden>Gérer les cookies</button>' : ''}
+      ${tagManagerEnabled ? '<button type="button" class="cookie-settings" data-cookie-settings hidden>Gérer les cookies</button>' : compact ? '<a href="/cookies">Cookies</a>' : ''}
     </nav></div>
   </div></footer>`
 }
@@ -597,7 +597,7 @@ function cookiesPage() {
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired }) {
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, preview }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title, { isEnglish, archived })
   const [pageTitle, description, photo, alt] = meta
   const [french, english] = event ? eventPaths(event) : [path, englishPath(path)]
@@ -637,7 +637,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav>${switcher}</div></header>
   <main tabindex="-1" class="${path === '/' ? 'home' : `wrap inner-page${path === '/musique' ? ' music-page' : ['/studio', '/accompagnements'].includes(path) ? ' service-page' : ''}`}" id="contenu">${body}</main>
   ${status === 200 ? newsletterSection() : ''}
-  ${siteFooter(tagManagerEnabled)}
+  ${siteFooter(tagManagerEnabled, preview && !isEnglish)}
   ${tagManagerEnabled ? cookieBanner : ''}
   </body></html>`
 }
@@ -691,7 +691,7 @@ export default {
     let status = 200
     const siteKey = env.TURNSTILE_SECRET && env.EMAIL?.send && env.CONTACT_LIMIT?.limit ? env.TURNSTILE_SITE_KEY : ''
     switch (path === '/cookies' && !tagManagerEnabled ? '' : path) {
-      case '/contact': title = 'Contact'; body = contactForm('general', path, siteKey); break
+      case '/contact': title = 'Contact'; body = contactForm('general', path, siteKey, undefined, undefined, preview && !isEnglish ? email : ''); break
       case '/mentions-legales':
         title = 'Mentions légales'
         body = heading(title, 'Informations relatives au site jossmoz.com.') +
@@ -774,7 +774,7 @@ export default {
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired })
+    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, preview })
     const localizedRoutes = html && isEnglish ? new Map([...list, ...upcoming, ...(event ? [event] : [])].map(eventPaths)) : null
     return new Response(localizedRoutes ? englishDocument(html, localizedRoutes) : html, { status, headers: headings })
   }
