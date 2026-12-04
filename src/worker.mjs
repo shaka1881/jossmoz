@@ -221,7 +221,7 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list, isEnglish, polish = true, reverseRetreat = false) {
+function home(list, isEnglish, polish = true) {
   const retreatTitle = featuredAnnouncement?.title ?? 'Voice Temple Retreat'
   const retreatCopy = featuredAnnouncement
     ? `<p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
@@ -236,7 +236,7 @@ function home(list, isEnglish, polish = true, reverseRetreat = false) {
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div></div>
     <figure class="artist-intro-portrait home-photo-fit">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
     </section>`
-  const retreatFeature = `<section class="wrap feature home-retreat home-band home-retreat-refined${reverseRetreat ? ' home-retreat-reversed' : ''}" data-reveal>
+  const retreatFeature = `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
     <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
     <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
     </section>`
@@ -569,7 +569,7 @@ function privacyPage() {
     <section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function musicPage(sharedLayout, immersiveApproach) {
+function musicPage(sharedLayout) {
   const [influences, voice] = identity.music.sections
   const artwork = `<div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>`
   const notes = `<div class="album-notes"><p>${album.description}</p>
@@ -579,15 +579,15 @@ function musicPage(sharedLayout, immersiveApproach) {
   const albumLayout = `<div class="music-album-grid"><div>${artwork}${notes}</div><div>${player}${tracks}</div></div>`
   return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade', undefined, undefined, 'music') +
     souffleFeature(false, sharedLayout) +
-    `<section class="content-row music-approach${immersiveApproach ? ' music-approach-immersive' : ''}"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2>${immersiveApproach ? '' : photo('portrait-guitare', { sizes: '(max-width: 800px) 85vw, 35vw' })}</div>
-    ${immersiveApproach ? `<figure class="music-approach-photo">${photo('portrait-guitare', { sizes: '(max-width: 800px) 100vw, 45vw' })}</figure>` : ''}
+    `<section class="content-row music-approach music-approach-immersive"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2></div>
+    <figure class="music-approach-photo">${photo('portrait-guitare', { sizes: '(max-width: 800px) 100vw, 45vw' })}</figure>
     <div><p class="editorial-lead">J’aime imaginer la musique comme un espace dans lequel on peut entrer, plutôt que comme quelque chose qui défile.</p>
     <p>À travers mes créations, je cherche à transcrire en studio quelque chose des expériences sonores que nous pouvons vivre ensemble lors des cercles de chants, des voyages sonores et des retraites.</p>
     <p>Prendre le temps. Faire de l’espace. Laisser un son, une voix ou une mélodie se déployer, sans chercher à les faire entrer dans un format ou une durée prédéfinie.</p>
     <p>J’aime faire dialoguer les instruments acoustiques et les textures électroniques, les voix et le silence, les chants sacrés et mes propres compositions.</p>
     <p>Créer une musique qui ne soit pas seulement à écouter, mais aussi à vivre.</p>
     <p>C’est de cette intention qu’est né <em>The Sound of Yoga</em>.</p></div></section>
-    <section class="music-album${immersiveApproach ? ' music-album-mobile-refined' : ''}" id="album">${albumLayout}</section>
+    <section class="music-album music-album-mobile-refined" id="album">${albumLayout}</section>
     <section class="section closing-section"><p class="format-intention">03 — La musique vivante</p><h2>Sessions live &amp; improvisations</h2>
     <div class="live-video-grid">${liveSessions.map(video => `<article><h3>${escape(video.title)}</h3>
       ${youtubeFilm(video, video.image, '(max-width: 800px) 90vw, 44vw', true)}</article>`).join('')}</div>
@@ -720,7 +720,7 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list, isEnglish, true, preview && !isEnglish); break
+      case '/': body = home(list, isEnglish); break
       case '/agenda':
         title = 'Agenda'
         body = agendaPage(url, list, live, isEnglish) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
@@ -752,7 +752,7 @@ export default {
           ['Qu’aimerais-tu explorer ?', 'Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.']
         ) + button('/studio', 'Découvrir le studio', true)
         break
-      case '/musique': title = 'Musique'; body = musicPage(true, preview && !isEnglish) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
+      case '/musique': title = 'Musique'; body = musicPage(true) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos': {
         const [artist, facilitator, creator, human] = artistStatement.split(/(?<=\.) /)
         title = 'À propos'
