@@ -143,9 +143,9 @@ function releasePlayer(release) {
   </div>`
 }
 
-function souffleFeature(home = false) {
-  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${home ? ' single-feature-preview single-feature-refined' : ''}" id="souffle-eternel">
-    ${home ? '<div class="single-cover-frame">' : ''}<img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">${home ? '</div>' : ''}
+function souffleFeature(home = false, sharedLayout = home) {
+  return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${sharedLayout ? ' single-feature-preview single-feature-refined' : ''}" id="souffle-eternel">
+    ${sharedLayout ? '<div class="single-cover-frame">' : ''}<img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">${sharedLayout ? '</div>' : ''}
     <div><p class="format-intention">Une première immersion</p><h2>${souffle.title}</h2>
     <p>Un chant de gratitude pour la Terre, les éléments et la vie. Un hommage au vivant, à ce souffle qui nous traverse et nous relie.</p>
     ${home ? '<p>Prendre le temps. Faire de l’espace. Se laisser traverser par le son.</p>' : '<p id="souffle-listen" class="single-caption">Prendre un instant pour écouter</p>'}
@@ -173,8 +173,8 @@ function newsletterSection() {
     </form></div></section>`
 }
 
-function siteFooter(tagManagerEnabled) {
-  const links = [...navigation, ['/contact', 'Contact']]
+function siteFooter(tagManagerEnabled, compact) {
+  const links = compact ? [['/', 'Accueil'], ...navigation.slice(0, 2), ['/contact', 'Contact']] : [...navigation, ['/contact', 'Contact']]
   const socials = [
     ['Instagram', 'instagram', instagram],
     ['Facebook', 'facebook', 'https://www.facebook.com/p/JossMoz-Music-100058285717175/'],
@@ -186,24 +186,24 @@ function siteFooter(tagManagerEnabled) {
     ['Bandcamp', 'bandcamp', album.bandcamp]
   ]
   const year = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric' }).format(new Date())
-  return `<footer class="site-footer"><div class="wrap">
+  return `<footer class="site-footer${compact ? ' site-footer-compact' : ''}"><div class="wrap">
     <div class="footer-inner">
       <div class="footer-identity"><a class="brand" href="/">JossMoz<span>.</span></a><p>Chanter l’unité.</p>
-        <a class="footer-email" href="mailto:${email}">${email}</a></div>
+        ${compact ? '' : `<a class="footer-email" href="mailto:${email}">${email}</a>`}</div>
       <nav class="footer-links" aria-label="Navigation de pied de page">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav>
-      <ul class="footer-socials" aria-label="Réseaux et plateformes musicales">${socials.map(([label, icon, href]) =>
+      <ul class="footer-socials" aria-label="Réseaux et plateformes musicales">${(compact ? socials.slice(0, 4) : socials).map(([label, icon, href]) =>
         `<li><a href="${escape(href)}" aria-label="${label}"><img src="/images/plateformes/${icon}.svg" width="18" height="18" alt="" loading="lazy"></a></li>`
       ).join('')}</ul>
     </div>
     <div class="footer-bottom"><small>© ${year} JossMoz. Tous droits réservés.</small><nav class="footer-legal" aria-label="Informations légales">
       <a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Politique de confidentialité</a>
-      ${tagManagerEnabled ? '<button type="button" class="cookie-settings" data-cookie-settings hidden>Gérer les cookies</button>' : ''}
+      ${tagManagerEnabled ? '<button type="button" class="cookie-settings" data-cookie-settings hidden>Gérer les cookies</button>' : compact ? '<a href="/cookies">Cookies</a>' : ''}
     </nav></div>
   </div></footer>`
 }
 
-function testimonial(quote, name = '', paper = false) {
-  return `<blockquote><p>${paper ? '<span class="quote-mark">«</span>' : '«'} ${escape(quote)} »</p>${name ? `<footer>${escape(name)}</footer>` : ''}</blockquote>`
+function testimonial(quote, name = '', paper = false, pairedMarks = false) {
+  return `<blockquote><p>${paper ? '<span class="quote-mark">«</span>' : '«'} ${escape(quote)} ${pairedMarks ? '<span class="quote-mark">»</span>' : '»'}</p>${name ? `<footer>${escape(name)}</footer>` : ''}</blockquote>`
 }
 
 function youtubeFilm(video, image, sizes = '(max-width: 800px) 90vw, 840px', playIcon = false) {
@@ -221,7 +221,7 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list) {
+function home(list, isEnglish, polish = true) {
   const retreatTitle = featuredAnnouncement?.title ?? 'Voice Temple Retreat'
   const retreatCopy = featuredAnnouncement
     ? `<p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
@@ -241,13 +241,13 @@ function home(list) {
     <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
     </section>`
   const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
-  const meetings = `<section class="home-band home-dark"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
-    ${eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
+  const meetings = `<section class="home-band home-dark${polish ? ' home-meetings-polished' : ''}"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
+    ${polish ? eventCards(list.slice(0, homeEventLimit), { isEnglish }) : eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
   return `<section class="hero" data-enter>
     <div class="wrap hero-inner">
       <div class="hero-copy"><h1>Chanter <em>l’unité</em>.</h1>
       ${identity.home.map(text => `<p>${escape(text)}</p>`).join('')}
-      <div class="actions">${button('/agenda', 'Voir les prochaines dates')}<a class="text-link" href="${voice}">Découvrir Voice Temple</a></div></div>
+      <div class="actions">${button('/agenda', 'Voir les prochaines dates')}${polish ? '' : `<a class="text-link" href="${voice}">Découvrir Voice Temple</a>`}</div></div>
       <figure class="hero-image"><picture>
         <source media="(min-width: 801px)" sizes="100vw" width="1920" height="1080"
           srcset="/images/portrait-yeux-fermes-large-1200.webp 1200w, /images/portrait-yeux-fermes-large-1600.webp 1600w, /images/portrait-yeux-fermes-large-1920.webp 1920w">
@@ -266,26 +266,28 @@ function home(list) {
     </div>
     <div class="other-formats" data-reveal>${formats.map(format => `<section>${photo(format.image || 'retraite', { className: 'format-image', sizes: '(max-width: 510px) 90vw, (max-width: 800px) 44vw, 29vw' })}<p class="format-intention">${format.intention}</p><h3><a href="${format.href}">${format.href === retreat ? 'Retraites Voice Temple' : format.title}</a></h3><p>${format.href === retreat ? 'Explorer la voix, le silence et notre capacité à nous relier.' : format.text}</p><a class="text-link" href="${agendaFor(format.type)}">Voir les dates</a></section>`).join('')}</div>
     </div></section>
-    ${homeTestimonials()}
+    ${homeTestimonials(polish, isEnglish)}
     ${meetings}
     ${welcome}
-    <div class="home-band"><div class="wrap">
+    <div class="home-band${polish ? ' home-creative-polished' : ''}"><div class="wrap">
+    ${polish ? `<figure class="creative-photo home-photo-fit">${photo('handpan-retraite', { sizes: '(max-width: 800px) 100vw, (max-width: 1050px) 90vw, (max-width: 1490px) 42vw, 600px' })}</figure><div>` : ''}
     <header class="creative-intro"><h2>Au service de ta créativité.</h2>
       <p>Je mets aussi mon expérience de musicien, de créateur et de facilitateur au service de ton expression et de tes projets artistiques.</p>
     </header>
     <section class="work-grid" data-reveal><div><h2>Voice Temple Studio</h2><p>À La Basthus, dans les Hautes-Alpes, je développe un espace pour donner forme à tes idées musicales.</p>${button('/studio', 'Un projet musical en tête ?', true)}</div>
     <div><h2>Accompagnement</h2><p>Un temps individuel pour explorer ta voix, donner vie à tes compositions ou gagner en autonomie dans ta pratique.</p>${button('/accompagnements', 'Découvrir les accompagnements', true)}</div></section>
-    </div></div>
+    ${polish ? '</div>' : ''}</div></div>
 `
 }
 
-function homeTestimonials() {
-  return `<section class="home-band home-stories" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
-    <div class="section-top"><h2 id="home-quotes-title">Ils ont vécu l’expérience</h2><div class="quote-controls" hidden>
+function homeTestimonials(polish, isEnglish) {
+  return `<section class="home-band home-stories${polish ? ' home-stories-polished' : ''}" aria-labelledby="home-quotes-title"><div class="wrap" data-quote-carousel>
+    <div class="section-top"><h2 id="home-quotes-title">Ils ont vécu l’expérience</h2>${polish ? '' : `<div class="quote-controls" hidden>
       <button type="button" class="button secondary" data-quote-previous aria-controls="home-quotes" aria-label="Témoignage précédent">←</button>
       <button type="button" class="button secondary" data-quote-next aria-controls="home-quotes" aria-label="Témoignage suivant">→</button>
-    </div></div>
-    <div id="home-quotes" class="retreat-quotes quote-strip" tabindex="0" aria-label="Témoignages de la retraite">${homeQuotes.map(([quote, name]) => testimonial(quote, name, true)).join('')}</div>
+    </div>`}</div>
+    <div id="home-quotes" class="retreat-quotes quote-strip" tabindex="0" aria-label="Témoignages de la retraite">${homeQuotes.map(([quote, name]) => testimonial(quote, name, true, polish)).join('')}</div>
+    ${polish ? `<div class="quote-pagination" role="group" aria-label="Choisir un témoignage" hidden>${homeQuotes.map(([, name]) => `<button type="button" aria-controls="home-quotes" aria-label="${isEnglish ? 'Testimonial from' : 'Témoignage de'} ${escape(name)}"></button>`).join('')}</div>` : ''}
   </div><div class="wrap">${photoMosaic()}</div></section>`
 }
 
@@ -371,7 +373,7 @@ function formatPage(format, list) {
     ${button(agendaFor(format.type), 'Consulter l’agenda', true)}${button(voice, 'Explorer Voice Temple', true)}</div></section>${retreatInvitation(list)}` + experienceInvitations(circle ? 'circle' : 'sound')
 }
 
-function agendaPage(url, list, live) {
+function agendaPage(url, list, live, isEnglish) {
   const cities = [...new Set(list.map(event => event.city).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'))
   const types = [...new Set([...formats.map(format => format.type), ...list.map(event => event.type)])]
   const city = cities.includes(url.searchParams.get('ville')) ? url.searchParams.get('ville') : ''
@@ -384,7 +386,7 @@ function agendaPage(url, list, live) {
     <label>Ville<select name="ville"><option value="">Toutes les villes</option>${options(cities, city)}</select></label>
     <label>Format<select name="format"><option value="">Tous les formats</option>${options(types, type)}</select></label>
     <button class="button" type="submit">Filtrer</button>${city || type ? '<a href="/agenda">Réinitialiser</a>' : ''}</form>
-    ${eventRows(filtered, true)}
+    ${eventCards(filtered, { isEnglish })}
     ${live ? '' : '<p class="notice">La synchronisation est indisponible. Retrouve les dernières mises à jour sur Bandsintown.</p>'}
     <p class="section-link"><a href="${artistUrl}">Voir le profil Bandsintown</a> · <a href="/agenda/archives">Rencontres passées</a></p></section>`
 }
@@ -567,7 +569,7 @@ function privacyPage() {
     <section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function musicPage() {
+function musicPage(sharedLayout) {
   const [influences, voice] = identity.music.sections
   const artwork = `<div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>`
   const notes = `<div class="album-notes"><p>${album.description}</p>
@@ -576,7 +578,7 @@ function musicPage() {
   const player = releasePlayer(album)
   const albumLayout = `<div class="music-album-grid"><div>${artwork}${notes}</div><div>${player}${tracks}</div></div>`
   return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade', undefined, undefined, 'music') +
-    souffleFeature() +
+    souffleFeature(false, sharedLayout) +
     `<section class="content-row music-approach"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2>${photo('portrait-guitare', { sizes: '(max-width: 800px) 85vw, 35vw' })}</div>
     <div><p class="editorial-lead">J’aime imaginer la musique comme un espace dans lequel on peut entrer, plutôt que comme quelque chose qui défile.</p>
     <p>À travers mes créations, je cherche à transcrire en studio quelque chose des expériences sonores que nous pouvons vivre ensemble lors des cercles de chants, des voyages sonores et des retraites.</p>
@@ -613,7 +615,7 @@ function cookiesPage() {
     <section class="content-row"><h2>Une question ?</h2><p>Pour toute question sur tes données ou tes droits, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired }) {
+function layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, preview }) {
   const meta = metadata(path, event, event ? dateLabel(event) : undefined, title, { isEnglish, archived })
   const [pageTitle, description] = meta
   const [french, english] = event ? eventPaths(event) : [path, englishPath(path)]
@@ -653,7 +655,7 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   <div class="wrap header-inner"><a class="brand" href="/">JossMoz<span>.</span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button><nav id="navigation" aria-label="Navigation principale">${nav}</nav>${switcher}</div></header>
   <main tabindex="-1" class="${path === '/' ? 'home' : `wrap inner-page${path === '/musique' ? ' music-page' : ['/studio', '/accompagnements'].includes(path) ? ' service-page' : ''}`}" id="contenu">${body}</main>
   ${status === 200 ? newsletterSection() : ''}
-  ${siteFooter(tagManagerEnabled)}
+  ${siteFooter(tagManagerEnabled, true)}
   ${tagManagerEnabled ? cookieBanner : ''}
   </body></html>`
 }
@@ -707,7 +709,7 @@ export default {
     let status = 200
     const siteKey = env.TURNSTILE_SECRET && env.EMAIL?.send && env.CONTACT_LIMIT?.limit ? env.TURNSTILE_SITE_KEY : ''
     switch (path === '/cookies' && !tagManagerEnabled ? '' : path) {
-      case '/contact': title = 'Contact'; body = contactForm('general', path, siteKey); break
+      case '/contact': title = 'Contact'; body = contactForm('general', path, siteKey, undefined, undefined, email); break
       case '/mentions-legales':
         title = 'Mentions légales'
         body = heading(title, 'Informations relatives au site jossmoz.com.') +
@@ -717,10 +719,10 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list); break
+      case '/': body = home(list, isEnglish); break
       case '/agenda':
         title = 'Agenda'
-        body = agendaPage(url, list, live) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
+        body = agendaPage(url, list, live, isEnglish) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
         break
       case '/agenda/archives':
         title = 'Rencontres passées'
@@ -749,11 +751,14 @@ export default {
           ['Qu’aimerais-tu explorer ?', 'Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.']
         ) + button('/studio', 'Découvrir le studio', true)
         break
-      case '/musique': title = 'Musique'; body = musicPage() + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
-      case '/a-propos':
+      case '/musique': title = 'Musique'; body = musicPage(true) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
+      case '/a-propos': {
+        const [artist, facilitator, creator, human] = artistStatement.split(/(?<=\.) /)
         title = 'À propos'
-        body = heading(identity.about.title, 'JossMoz · Musicien, compositeur et multi-instrumentiste', 'portrait-soleil', undefined, undefined, 'about') +
-          `<section class="editorial-statement artist-statement"><h2>${artistStatement}</h2></section>` +
+        body = `<header class="about-opening-photo">${photo('portrait-soleil', { sizes: '100vw', priority: true })}</header>
+          <section class="editorial-statement artist-statement about-opening-statement">
+            <h1><span class="about-opening-roles">${escape(artist)} ${escape(facilitator)}</span> <span class="about-opening-creator">${escape(creator)}</span> <span class="about-opening-human">${escape(human)}</span></h1>
+          </section>` +
           identity.about.sections.map((section, index) => {
             if (index === 2) return editorialSection(section, `<div class="actions">${button(voice, 'Découvrir Voice Temple', true)}${button('/musique', 'Écouter The Sound of Yoga', true)}</div>`) + photoBand('retraite-mains') +
               editorialSection(identity.studioOrigin, `<div class="actions">${button('/studio', 'Découvrir le studio', true)}${button('/accompagnements', 'Découvrir les accompagnements', true)}</div>`)
@@ -762,6 +767,7 @@ export default {
           }).join('') +
           `<div class="actions editorial-dates">${button('/contact', 'Contacter JossMoz', true)}</div>`
         break
+      }
       default: {
         const id = eventIdentifier(requestedPath)
         event = id ? list.find(item => item.id === id) : undefined
@@ -790,7 +796,7 @@ export default {
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
     if (noindex) headings['X-Robots-Tag'] = 'noindex, follow'
-    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired })
+    const html = head ? null : layout(path, title, body, { event, origin, noindex, status, tagManagerEnabled, promotion, isEnglish, url, archived, paired, preview })
     const localizedRoutes = html && isEnglish ? new Map([...list, ...upcoming, ...(event ? [event] : [])].map(eventPaths)) : null
     return new Response(localizedRoutes ? englishDocument(html, localizedRoutes) : html, { status, headers: headings })
   }
