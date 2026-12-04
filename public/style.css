@@ -1383,3 +1383,28 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   font-size: clamp(2.1rem, 4.5vw, 3.65rem);
 }
 .voice-format-actions { column-gap: clamp(1rem, 2.25vw, 1.5rem); }
+
+.music-approach-immersive .music-approach-photo { margin: 0; }
+.music-page .music-approach-immersive .music-approach-photo img {
+  width: 100%;
+  margin: 0;
+}
+@media (min-width: 801px) {
+  .home-retreat-reversed > div:first-child { grid-area: 1 / 2; }
+  .home-retreat-reversed > .home-retreat-photo { grid-area: 1 / 1; }
+  .music-approach-immersive > div:first-child { grid-column: 1 / -1; }
+  .music-approach-immersive .music-approach-photo {
+    display: grid;
+    place-items: center end;
+    container-type: size;
+  }
+  .music-page .music-approach-immersive .music-approach-photo img {
+    width: min(100%, 80cqh);
+  }
+}
+@media (max-width: 800px) {
+  .music-approach-immersive .music-approach-photo {
+    width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
+  }
+}
