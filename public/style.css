@@ -1403,8 +1403,16 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   }
 }
 @media (max-width: 800px) {
+  .music-page .music-approach-immersive { row-gap: clamp(1.05rem, 3.2vw, 1.6rem); }
   .music-approach-immersive .music-approach-photo {
     width: 100cqw;
     margin-inline: calc((100% - 100cqw) / 2);
+  }
+  .music-page .music-album-mobile-refined .album-cover {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .music-page .music-album-mobile-refined :is(.album-notes, .album-artwork p, .album-notes p) {
+    max-width: none;
   }
 }

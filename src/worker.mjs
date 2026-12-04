@@ -587,7 +587,7 @@ function musicPage(sharedLayout, immersiveApproach) {
     <p>J’aime faire dialoguer les instruments acoustiques et les textures électroniques, les voix et le silence, les chants sacrés et mes propres compositions.</p>
     <p>Créer une musique qui ne soit pas seulement à écouter, mais aussi à vivre.</p>
     <p>C’est de cette intention qu’est né <em>The Sound of Yoga</em>.</p></div></section>
-    <section class="music-album" id="album">${albumLayout}</section>
+    <section class="music-album${immersiveApproach ? ' music-album-mobile-refined' : ''}" id="album">${albumLayout}</section>
     <section class="section closing-section"><p class="format-intention">03 — La musique vivante</p><h2>Sessions live &amp; improvisations</h2>
     <div class="live-video-grid">${liveSessions.map(video => `<article><h3>${escape(video.title)}</h3>
       ${youtubeFilm(video, video.image, '(max-width: 800px) 90vw, 44vw', true)}</article>`).join('')}</div>
