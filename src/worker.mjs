@@ -490,12 +490,12 @@ function studioPage() {
         ${project ? button('/studio?projet=' + project + '#contact-form', label, true) : ''}
       </li>`).join('')}</ol>
     </section>` +
-    `<section class="content-row service-reference"><div><p class="format-intention">03 — The Sound of Yoga</p><h2>De ma musique à la tienne</h2>
+    `<section class="content-row service-reference single-feature-refined"><div><p class="format-intention">03 — The Sound of Yoga</p><h2>De ma musique à la tienne</h2>
       <p>Avec <em>The Sound of Yoga</em>, j’ai cherché à transposer dans la matière musicale les expériences que nous pouvons vivre ensemble lors des cercles de chants et des voyages sonores.</p>
       <p>Prendre le temps, laisser respirer la musique, créer de l’espace. Faire dialoguer les voix, les instruments, les textures et le silence pour inviter à une véritable immersion sonore.</p>
       <p>C’est cette même attention à l’intention, à l’émotion et à la matière sonore que je souhaite apporter aux projets que nous créerons ensemble.</p>
       ${button('/musique#album', 'Découvrir mon univers musical', true)}</div>
-      ${photo(album.image, { className: 'service-album', sizes: '(max-width: 800px) 65vw, 24vw' })}
+      <div class="single-cover-frame">${photo(album.image, { className: 'single-cover', sizes: '(max-width: 639px) 91vw, (max-width: 1490px) 44vw, 650px' })}</div>
     </section>` +
     serviceChapter('04 — Résidences créatives', 'Prendre le temps de créer', [
       'Au cœur de la vallée de la Méouge, dans les Hautes-Alpes, Voice Temple Studio prend vie à La Basthus, un lieu entouré de nature, propice à l’écoute, à l’inspiration et à la création.',

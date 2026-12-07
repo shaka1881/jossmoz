@@ -698,10 +698,6 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .coaching-topics h3 {
   font-size: clamp(1.75rem, 3.35vw, 3.25rem);
 }
-.service-album {
-  width: min(100%, 19rem);
-  justify-self: center;
-}
 .coaching-topics {
   display: grid;
   gap: clamp(1.5rem, 4vw, 3.5rem);
@@ -731,7 +727,6 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 }
 @media (max-width: 800px) {
   .studio-steps, .coaching-topics article { grid-template-columns: minmax(0, 1fr); }
-  .service-album { width: min(64vw, 13rem); justify-self: start; }
 }
 
 /* Shared spacing and responsive refinements. */
@@ -1075,7 +1070,8 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 }
 
 @media (min-width: 640px) {
-  .site-refined :is(.home, .music-page) .single-feature-refined {
+  .site-refined :is(.home, .music-page) .single-feature-refined,
+  .service-page .service-reference.single-feature-refined {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .single-feature-refined .single-cover-frame {
