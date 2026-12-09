@@ -418,7 +418,7 @@ function eventPage(event, shareUrl, archived, followingSections, emailContact) {
   const cancelled = /cancel|postpon/i.test(event.status)
   const available = !cancelled && !archived
   const contact = emailContact
-    ? `mailto:${email}?subject=${encodeURIComponent(event.title.replace(/[\r\n]+/g, ' '))}`
+    ? `mailto:${email}?subject=${encodeURIComponent([event.title, dateLabel(event), event.city?.trim()].filter(Boolean).join(' — ').replace(/[\r\n]+/g, ' '))}`
     : event.ticketContact
   const paragraphs = (text, sourced = false) => text.split(/\n\s*\n/).map(line => `<p${sourced ? ' data-source-language="fr"' : ''}>${escape(line.trim())}</p>`).join('')
   const section = ([label, content]) => `<section class="event-section"${label === 'Au programme' ? ' id="programme"' : ''}><h2>${escape(label)}</h2>${
