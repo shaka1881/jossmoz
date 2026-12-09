@@ -400,7 +400,7 @@ function relatedEvents(event, upcoming) {
   </section>`
 }
 
-function eventPage(event, shareUrl, archived, followingSections) {
+function eventPage(event, shareUrl, archived, followingSections, emailContact) {
   const isAprilRetreat = event.id === aprilRetreatId
   const time = value => {
     const parts = value?.match(/T(\d{2}):(\d{2})/)
@@ -417,6 +417,9 @@ function eventPage(event, shareUrl, archived, followingSections) {
   const place = [...new Set([event.venue, event.street, event.city].filter(Boolean))].join(' · ')
   const cancelled = /cancel|postpon/i.test(event.status)
   const available = !cancelled && !archived
+  const contact = emailContact
+    ? `mailto:${email}?subject=${encodeURIComponent(event.title.replace(/[\r\n]+/g, ' '))}`
+    : event.ticketContact
   const paragraphs = (text, sourced = false) => text.split(/\n\s*\n/).map(line => `<p${sourced ? ' data-source-language="fr"' : ''}>${escape(line.trim())}</p>`).join('')
   const section = ([label, content]) => `<section class="event-section"${label === 'Au programme' ? ' id="programme"' : ''}><h2>${escape(label)}</h2>${
     Array.isArray(content) ? `<ul>${content.map(item => `<li>${escape(item)}</li>`).join('')}</ul>` : paragraphs(content)
@@ -440,7 +443,7 @@ function eventPage(event, shareUrl, archived, followingSections) {
     ${isAprilRetreat ? retreatFeedback(event.ticketQuotes.map(quote => [quote]), 'Ils ont vécu l’expérience') : event.type === 'Retraite' && event.size ? retreatFeedback() : ''}
     <section id="inscription">${available && event.prices ? section(['Tarifs et réservation', event.prices]) : ''}
     <div class="actions">${available && event.ticket ? button(event.ticket, 'Réserver', false, 'billetterie') : button(event.link, 'Voir sur Bandsintown')}
-    ${available && event.ticketContact ? button(event.ticketContact, 'Contacter l’organisation', true) : ''}
+    ${available && contact ? button(contact, 'Contacter l’organisation', true) : ''}
     </div></section>
     ${!isAprilRetreat && event.ticketQuotes?.length ? `<section class="event-section event-ticket-quotes"><h2>Ils ont vécu l’expérience</h2><div class="retreat-quotes">${event.ticketQuotes.map(quote => testimonial(quote)).join('')}</div></section>` : ''}
     <section class="event-sharing"><div class="actions event-share">
@@ -780,7 +783,7 @@ export default {
           if (url.pathname !== canonicalPath || (!preview && url.origin !== site)) return redirect(canonicalPath)
           title = event.title
           const form = event.type === 'Retraite' ? contactForm('retreat', french, siteKey) : ''
-          body = eventPage(event, origin + canonicalPath, archived, form + relatedEvents(event, upcoming))
+          body = eventPage(event, origin + canonicalPath, archived, form + relatedEvents(event, upcoming), preview && !isEnglish)
         } else {
           status = 404
           title = 'Page introuvable'
