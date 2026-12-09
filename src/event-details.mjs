@@ -117,7 +117,6 @@ export const eventDetails = {
     size: [1040, 395],
     intro: circle,
     ticketQuotes,
-    ticketContact: 'tel:+33670265171',
     sections: [["Le cercle Voice Temple", "Un temple itinérant dédié à la voix, au vivant et au sacré. Dans la douceur et la puissance du chant, les voix s’entrelacent. Le cercle est ouvert à toutes et à tous, quelle que soit ton expérience."], ['À prévoir', comfort]],
     prices: ["Places limitées. Les tarifs et disponibilités sont indiqués sur Billetweb."]
   },
@@ -129,7 +128,6 @@ export const eventDetails = {
     size: [1040, 395],
     intro: circle,
     ticketQuotes,
-    ticketContact: 'tel:+33670265171',
     sections: [
       ['Le programme', ['15 h–17 h · Cercle de chant guidé par JossMoz.', '18 h–19 h · Bain de gong avec Coralie, en option. Les places pour le bain de gong sont très limitées.']],
       ["Le cercle Voice Temple", "Un temple itinérant dédié à la voix, au vivant et au sacré. Dans la douceur et la puissance du chant, les voix s’entrelacent. Le cercle est ouvert à toutes et à tous, quelle que soit ton expérience."],
