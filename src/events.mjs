@@ -61,6 +61,7 @@ export async function eventsFor(env, period = 'upcoming') {
     }
     return [...byId.values()].map(event => ({ ...event, ...eventUpdates[event.id], ...eventDetails[event.id] }))
       .filter(event => ((event.end || event.start).slice(0, 10) >= today) === (period === 'upcoming'))
+      .filter(event => period !== 'upcoming' || !/cancel|postpon/i.test(event.status))
       .sort((a, b) => a.start.localeCompare(b.start))
   }
   if (env.BANDSINTOWN_API_KEY) {

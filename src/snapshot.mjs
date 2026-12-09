@@ -52,19 +52,6 @@ export const snapshot = [
     "ticket": "https://www.bandsintown.com/t/109049183?came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
   },
   {
-    "id": "109179702",
-    "title": "Cercle de Chants | Voice Temple",
-    "type": "Cercle de chant",
-    "start": "2027-01-24T15:00:00",
-    "end": "2027-01-24T17:00:00",
-    "city": "Marseille",
-    "venue": "",
-    "description": "",
-    "status": "",
-    "link": "https://www.bandsintown.com/e/109179702?came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
-    "ticket": "https://www.bandsintown.com/t/109179702?came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
-  },
-  {
     "id": "109179669",
     "title": "VOICE TEMPLE Retreat (3 jours)",
     "type": "Retraite",

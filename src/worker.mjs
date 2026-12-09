@@ -700,13 +700,7 @@ export default {
       return new Response(head ? null : xml, { headers: { ...transport, 'Content-Type': 'application/xml; charset=utf-8', ...(preview ? { 'X-Robots-Tag': 'noindex' } : {}) } })
     }
     const archivedPage = path === '/agenda/archives'
-    const { list: scheduled, live } = await eventsFor(env)
-    const upcoming = preview && !isEnglish ? scheduled.filter(item =>
-      !/cancel|postpon/i.test(item.status) &&
-      // Marseille was absent from the public Bandsintown agenda on 2026-12-09.
-      // Let the live feed bring it back if it is published again.
-      (live || item.id !== '109179702')
-    ) : scheduled
+    const { list: upcoming, live } = await eventsFor(env)
     const list = archivedPage ? (await eventsFor(env, 'past')).list : upcoming
     const promotion = upcoming.find(item => item.id === aprilRetreatId && !/cancel|postpon/i.test(item.status))
     let event
