@@ -77,10 +77,10 @@ function bookingStatus(event) {
   return ''
 }
 
-function eventCards(events, { titleFor = event => event.title, isEnglish = false } = {}) {
+function eventCards(events, { isEnglish = false } = {}) {
   if (!events.length) return eventRows(events)
   return `<ul class="event-list event-cards">${events.map(event => {
-    const title = titleFor(event)
+    const title = event.title
     const accessibleTitle = escape(isEnglish ? translate(title) : title)
     const status = bookingStatus(event)
     const place = [event.city, event.venue].filter((value, index) => value && (!index || value.trim().toLowerCase() !== event.city?.trim().toLowerCase())).join(' · ')
@@ -351,7 +351,7 @@ function voicePage(list, isEnglish) {
       return `<section class="content-row voice-format-refined" id="${format.id}">${title}<div><p class="format-intention">${format.intention}</p><${heading}>${format.title}</${heading}></div><div>${photo(format.image || 'retraite-rencontre', { className: 'format-detail-image' })}<p>${description}</p>${actions}</div></section>`
     }).join('') +
     photoBand('retraite-pratique-vocale') +
-    `<section class="section"><h2>Les prochaines rencontres</h2>${eventCards(events, { isEnglish, titleFor: event => !isEnglish && event.type === 'Cercle de chant' ? 'Cercle de chants' : event.type })}${button('/agenda', 'Tout l’agenda', true)}</section>` +
+    `<section class="section"><h2>Les prochaines rencontres</h2>${eventCards(events, { isEnglish })}${button('/agenda', 'Tout l’agenda', true)}</section>` +
     experienceInvitations('voice')
 }
 
