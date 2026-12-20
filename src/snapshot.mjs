@@ -52,6 +52,24 @@ export const snapshot = [
     "ticket": "https://www.bandsintown.com/t/109049183?came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
   },
   {
+    "id": "109311071",
+    "title": "Cercle de Chants & Voyage Sonore",
+    "type": "Cercle de chant",
+    "start": "2027-01-23T15:30:00+01:00",
+    "end": "2027-01-23T21:00:00+01:00",
+    "city": "Nans-les-Pins",
+    "venue": "La Source des Anges",
+    "street": "28 chemin de Saint-Hubert",
+    "country": "France",
+    "guests": [
+      "Marina Almario"
+    ],
+    "description": "",
+    "status": "",
+    "link": "https://www.bandsintown.com/e/109311071-jossmoz-at-la-source-des-anges",
+    "ticket": "https://www.billetweb.fr/cercle-de-chants-marina-joss?direct=true"
+  },
+  {
     "id": "109179669",
     "title": "VOICE TEMPLE Retreat (3 jours)",
     "type": "Retraite",

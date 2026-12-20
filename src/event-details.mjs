@@ -10,6 +10,25 @@ const ticketQuotes = [
 ]
 
 export const eventDetails = {
+  '109311071': {
+    seo: { organizer: { name: 'JossMoz' }, offer: { price: 25, priceCurrency: 'EUR', availability: 'InStock' }, country: 'FR', postalCode: '83860' },
+    ticket: billetweb + 'cercle-de-chants-marina-joss?direct=true',
+    size: [720, 720],
+    intro: 'Marina Almario et JossMoz se retrouvent à La Source des Anges pour une rencontre autour du son et de la voix. Le voyage sonore laisse place à une première partie avec Alix et Marie, puis à un cercle de chants. La rencontre est ouverte à tous les niveaux.',
+    sections: [
+      ['Au programme', [
+        '15 h 30–17 h · Voyage sonore avec Marina et JossMoz.',
+        '18 h–18 h 50 · Première partie avec Alix et Marie.',
+        '19 h–21 h · Cercle de chants avec Marina et JossMoz.',
+        'À partir de 21 h · Repas partagé sur réservation, places limitées.'
+      ]],
+      ['Pour ton confort', 'Apporte un tapis de sol, un coussin ou un zafu pour t’installer confortablement.']
+    ],
+    prices: [
+      'Soirée chants : 25 €.',
+      'Voyage sonore et soirée chants : 45 €. Le voyage sonore est limité à 30 participants.'
+    ]
+  },
   '109179669': {
     seo: { organizer: { name: 'Béouge', url: helloasso + 'beouge' }, offer: { price: 230, priceCurrency: 'EUR' }, country: 'FR', postalCode: '84160' },
     ticket: helloasso + 'beouge/evenements/voice-temple-retraite-voix-et-vibration-avec-jossmoz',

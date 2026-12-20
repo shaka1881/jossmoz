@@ -94,6 +94,7 @@ const eventPhotos = {
 }
 
 const eventShareEnglish = {
+  '109311071': ['evenement-109311071', 'Official artwork for the chanting circle and sound journey in Nans-les-Pins'],
   '108879280': ['cercles', 'JossMoz leads a chanting circle'],
   '109049183': ['cercle-chant-collectif', 'JossMoz sings with participants in a chanting circle'],
   '109049192': ['voyage', 'A lit candle at a Voice Temple gathering'],
@@ -111,6 +112,7 @@ const eventLabels = {
 }
 
 const eventAreas = {
+  '109311071': ['Var', 'Var'],
   '108879280': ['Île-de-France', 'Île-de-France'],
   '109049183': ['Provence', 'Provence'],
   '109049192': ['Hauts-de-France', 'Hauts-de-France'],

@@ -30,5 +30,6 @@ export const eventSlugs = {
   "109049192": ["cercle-de-chants-odyssee-sonore-bersee-2026-12-13","chanting-circle-sound-journey-bersee-2026-12-13"],
   "109179664": ["cercle-de-chants-barret-sur-meouge-2026-12-15","chanting-circle-barret-sur-meouge-2026-12-15"],
   "109179669": ["retraite-chant-cadenet-2027-04-09","singing-retreat-cadenet-2027-04-09"],
-  "109179702": ["cercle-de-chants-marseille-2027-01-24","chanting-circle-marseille-2027-01-24"]
+  "109179702": ["cercle-de-chants-marseille-2027-01-24","chanting-circle-marseille-2027-01-24"],
+  "109311071": ["cercle-de-chants-nans-les-pins-2027-01-23","chanting-circle-nans-les-pins-2027-01-23"]
 }

@@ -35,29 +35,31 @@ const expectedEvents = {
   '109179664': ['Béouge', 0],
   '109179669': ['Béouge', 230],
   '109049183': ['JossMoz Music'],
-  '109179702': ['JossMoz Music']
+  '109179702': ['JossMoz Music'],
+  '109311071': ['JossMoz', 25, /^https:\/\/www\.billetweb\.fr\//, 'https://schema.org/InStock']
 }
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' }).format(new Date())
 const eventNode = graph => graph.find(node => ['Event', 'MusicEvent'].includes(node['@type']))
 for (const path of ['/agenda', '/en/events', ...snapshot.flatMap(eventPaths)]) {
   const html = await (await load(path)).text()
   const doc = nodes(html)
   const graph = JSON.parse(dom.textContent(find(doc, node => node.attribs.type === 'application/ld+json')[0]))['@graph']
   const event = snapshot.find(item => eventPaths(item).includes(path))
-  const expected = event && expectedEvents[event.id]
+  const expected = event && (event.end || event.start).slice(0, 10) >= today && expectedEvents[event.id]
   const node = eventNode(graph)
   if (!expected) {
     assert.equal(node, undefined, path)
     continue
   }
-  const [organizer, price] = expected
+  const [organizer, price, bookingUrl = /^https:\/\/www\.helloasso\.com\//, availability] = expected
   assert.equal(node.organizer.name, organizer, path)
   assert.equal(node.location.address.addressCountry, 'FR', path)
   if (price === undefined) assert.equal(node.offers, undefined, path)
   else {
     assert.equal(node.offers.price, price, path)
     assert.equal(node.offers.priceCurrency, 'EUR', path)
-    assert.match(node.offers.url, /^https:\/\/www\.helloasso\.com\//, path)
-    assert.equal(node.offers.availability, undefined, path)
+    assert.match(node.offers.url, bookingUrl, path)
+    assert.equal(node.offers.availability, availability, path)
     assert.equal(node.offers.validFrom, undefined, path)
   }
 }
