@@ -50,10 +50,16 @@ function dateLabel(event, weekday = false, isEnglish = false) {
   return isEnglish ? `${format(start, options)}–${format(end, full)}` : `Du ${format(start, options)} au ${format(end, full)}`
 }
 
+function eventThumbnail(event) {
+  const [width, height] = event.thumbnailSize || event.size
+  const filename = event.thumbnailSize ? 'square-320' : '320'
+  return `<img src="/images/evenements/${event.id}-${filename}.webp" alt="" width="${width}" height="${height}" loading="lazy">`
+}
+
 function eventRows(events, withPhotos = false) {
   if (!events.length) return '<p>Aucune prochaine date pour cette sélection.</p>'
   return `<ul class="event-list">${events.map(event => `<li><a href="${eventPath(event)}"${withPhotos && event.size ? ' class="event-row-visual"' : ''}>
-    ${withPhotos && event.size ? `<img src="/images/evenements/${event.id}-320.webp" alt="" width="${event.size[0]}" height="${event.size[1]}" loading="lazy">` : ''}
+    ${withPhotos && event.size ? eventThumbnail(event) : ''}
     <time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event))}</time>
     <div class="event-name"><strong>${escape(event.title)}</strong><span>${escape([event.type, event.city, event.venue].filter(Boolean).join(' · '))}</span></div>
     <span class="event-action">Détails</span></a></li>`).join('')}</ul>`
@@ -79,7 +85,7 @@ function eventCards(events, { titleFor = event => event.title, isEnglish = false
     const status = bookingStatus(event)
     const place = [event.city, event.venue].filter((value, index) => value && (!index || value.trim().toLowerCase() !== event.city?.trim().toLowerCase())).join(' · ')
     return `<li class="event-card${event.size ? ' event-card-with-photo' : ''}">
-      ${event.size ? `<img src="/images/evenements/${event.id}-320.webp" alt="" width="${event.size[0]}" height="${event.size[1]}" loading="lazy">` : ''}
+      ${event.size ? eventThumbnail(event) : ''}
       <div class="event-card-copy"><time datetime="${escape(event.start.slice(0, 10))}">${escape(dateLabel(event, true, isEnglish))}</time>
       <strong>${escape(title)}</strong>${place ? `<p>${escape(place)}</p>` : ''}</div>
       <div class="event-card-actions">

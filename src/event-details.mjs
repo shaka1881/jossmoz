@@ -36,6 +36,7 @@ export const eventDetails = {
     street: '11 chemin de Lauris',
     country: 'France',
     size: [1080, 607],
+    thumbnailSize: [320, 320],
     intro: 'Et si la voix n’était pas seulement faite pour chanter… mais pour te ramener à toi ?\n\nPendant trois jours au cœur du Luberon, on prend le temps de ralentir, de respirer et d’explorer sa voix. Les mantras, les chants collectifs, les vibrations et le silence nous invitent à écouter ce qui se passe en soi et à se relier aux autres.\n\nLa retraite est ouverte à toutes et à tous. Tu peux venir même si tu n’as jamais pratiqué le chant collectif ou le yoga du son.',
     ticketQuotes,
     venueUrl: "https://www.associationlepetitprince.fr/fontaine/",
