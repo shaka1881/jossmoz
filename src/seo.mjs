@@ -94,6 +94,9 @@ const eventPhotos = {
 }
 
 const eventShareEnglish = {
+  '109323557': ['evenement-109323557', 'Official Voice Temple Day artwork for Sausset-les-Pins'],
+  '109323545': ['evenement-109323545', 'Official Voice Temple Day artwork for Orliénas'],
+
   '109311071': ['evenement-109311071', 'Official artwork for the chanting circle and sound journey in Nans-les-Pins'],
   '108879280': ['cercles', 'JossMoz leads a chanting circle'],
   '109049183': ['cercle-chant-collectif', 'JossMoz sings with participants in a chanting circle'],

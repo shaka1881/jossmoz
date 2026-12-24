@@ -9,7 +9,30 @@ const ticketQuotes = [
   'Merci infiniment pour cette soirée hors du temps, remplie de douceur, d’unité et de lumière. C’était magique et tellement vibrant !'
 ]
 
+const voiceTempleDay = {
+  size: [720, 720],
+  intro: 'Une journée avec JossMoz pour explorer la voix, le souffle et l’écoute, à travers les mantras, les explorations vocales et le chant collectif. La journée et le cercle du soir sont ouverts à tous les niveaux. Tu peux réserver la journée complète ou venir uniquement pour le cercle de chants.',
+  sections: [['Au programme', [
+    '10 h–17 h · Immersion vocale, limitée à 20 participants.',
+    '18 h–20 h · Cercle de chants, ouvert à tous.'
+  ]]],
+  prices: [
+    'Journée complète et cercle de chants : 75 €, dont 35 € d’acompte à la réservation et 40 € à régler sur place.',
+    'Cercle de chants du soir : 25 €.'
+  ]
+}
+
 export const eventDetails = {
+  '109323557': {
+    ...voiceTempleDay,
+    seo: { organizer: { name: 'Béouge', url: helloasso + 'beouge' }, offer: { price: 25, priceCurrency: 'EUR', availability: 'InStock' }, country: 'FR', postalCode: '13960' },
+    ticket: helloasso + 'beouge/evenements/voice-temple-day-sausset-21-02?direct=true'
+  },
+  '109323545': {
+    ...voiceTempleDay,
+    seo: { organizer: { name: 'Béouge', url: helloasso + 'beouge' }, offer: { price: 25, priceCurrency: 'EUR', availability: 'InStock' }, country: 'FR', postalCode: '69530' },
+    ticket: helloasso + 'beouge/evenements/voice-temple-day-lyon-07-03?direct=true'
+  },
   '109311071': {
     seo: { organizer: { name: 'JossMoz' }, offer: { price: 25, priceCurrency: 'EUR', availability: 'InStock' }, country: 'FR', postalCode: '83860' },
     ticket: billetweb + 'cercle-de-chants-marina-joss?direct=true',

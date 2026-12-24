@@ -70,6 +70,36 @@ export const snapshot = [
     "ticket": "https://www.billetweb.fr/cercle-de-chants-marina-joss?direct=true"
   },
   {
+    "id": "109323557",
+    "title": "VOICE TEMPLE Day (1 jour)",
+    "type": "Voice Temple Day",
+    "start": "2027-02-21T10:00:00+01:00",
+    "end": "2027-02-21T20:00:00+01:00",
+    "city": "Sausset-les-Pins",
+    "venue": "Espace Humanité",
+    "street": "1 avenue de la Côte Bleue",
+    "country": "France",
+    "description": "",
+    "status": "",
+    "link": "https://www.bandsintown.com/e/109323557-jossmoz-at-espace-humanite",
+    "ticket": "https://www.helloasso.com/beta/associations/beouge/evenements/voice-temple-day-sausset-21-02?direct=true"
+  },
+  {
+    "id": "109323545",
+    "title": "VOICE TEMPLE Day (1 jour)",
+    "type": "Voice Temple Day",
+    "start": "2027-03-07T10:00:00+01:00",
+    "end": "2027-03-07T20:00:00+01:00",
+    "city": "Orliénas",
+    "venue": "Fleur de Lumière",
+    "street": "",
+    "country": "France",
+    "description": "",
+    "status": "",
+    "link": "https://www.bandsintown.com/e/109323545-jossmoz-at-fleur-de-lumiere",
+    "ticket": "https://www.helloasso.com/beta/associations/beouge/evenements/voice-temple-day-lyon-07-03?direct=true"
+  },
+  {
     "id": "109179669",
     "title": "VOICE TEMPLE Retreat (3 jours)",
     "type": "Retraite",

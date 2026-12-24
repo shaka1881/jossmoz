@@ -5,6 +5,7 @@ import { eventUpdates } from './event-updates.mjs'
 export const artistUrl = 'https://www.bandsintown.com/a/15602584-jossmoz'
 
 export function eventType(title) {
+  if (/voice temple day/i.test(title)) return 'Voice Temple Day'
   if (/retreat|retraite/i.test(title)) return 'Retraite'
   if (/voyage|bain de gong/i.test(title) && !/cercle/i.test(title)) return 'Voyage sensoriel'
   if (/cercle/i.test(title)) return 'Cercle de chant'

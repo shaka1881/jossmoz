@@ -1,4 +1,10 @@
 export const translations = {
+  "VOICE TEMPLE Day (1 jour)": "VOICE TEMPLE Day (1 day)",
+  "Une journée avec JossMoz pour explorer la voix, le souffle et l’écoute, à travers les mantras, les explorations vocales et le chant collectif. La journée et le cercle du soir sont ouverts à tous les niveaux. Tu peux réserver la journée complète ou venir uniquement pour le cercle de chants.": "Spend a day with JossMoz exploring voice, breath and listening through mantras, vocal practices and collective singing. Both the daytime immersion and the evening circle are open to all levels. Book the full day or join just for the evening circle.",
+  "10 h–17 h · Immersion vocale, limitée à 20 participants.": "10 am–5 pm · Vocal immersion, limited to 20 participants.",
+  "18 h–20 h · Cercle de chants, ouvert à tous.": "6–8 pm · Chanting circle, open to everyone.",
+  "Journée complète et cercle de chants : 75 €, dont 35 € d’acompte à la réservation et 40 € à régler sur place.": "Full day and chanting circle: €75, with a €35 deposit when booking and €40 payable on the day.",
+  "Cercle de chants du soir : 25 €.": "Evening chanting circle: €25.",
   "Cercle de Chants & Voyage Sonore": "Chanting Circle & Sound Journey",
   "Marina Almario et JossMoz se retrouvent à La Source des Anges pour une rencontre autour du son et de la voix. Le voyage sonore laisse place à une première partie avec Alix et Marie, puis à un cercle de chants. La rencontre est ouverte à tous les niveaux.": "Marina Almario and JossMoz come together at La Source des Anges for a gathering centred on sound and voice. A sound journey is followed by an opening set from Alix and Marie, then a chanting circle. Everyone is welcome, whatever their experience.",
   "15 h 30–17 h · Voyage sonore avec Marina et JossMoz.": "3:30–5 pm · Sound journey with Marina and JossMoz.",

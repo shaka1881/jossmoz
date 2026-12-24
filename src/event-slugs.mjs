@@ -31,5 +31,7 @@ export const eventSlugs = {
   "109179664": ["cercle-de-chants-barret-sur-meouge-2026-12-15","chanting-circle-barret-sur-meouge-2026-12-15"],
   "109179669": ["retraite-chant-cadenet-2027-04-09","singing-retreat-cadenet-2027-04-09"],
   "109179702": ["cercle-de-chants-marseille-2027-01-24","chanting-circle-marseille-2027-01-24"],
-  "109311071": ["cercle-de-chants-nans-les-pins-2027-01-23","chanting-circle-nans-les-pins-2027-01-23"]
+  "109311071": ["cercle-de-chants-nans-les-pins-2027-01-23","chanting-circle-nans-les-pins-2027-01-23"],
+  "109323545": ["voice-temple-day-orlienas-2027-03-07","voice-temple-day-orlienas-2027-03-07"],
+  "109323557": ["voice-temple-day-sausset-les-pins-2027-02-21","voice-temple-day-sausset-les-pins-2027-02-21"]
 }

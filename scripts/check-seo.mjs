@@ -31,6 +31,8 @@ for (const path of ['/robots.txt', '/sitemap.xml']) {
 }
 
 const expectedEvents = {
+  '109323545': ['Béouge', 25, undefined, 'https://schema.org/InStock'],
+  '109323557': ['Béouge', 25, undefined, 'https://schema.org/InStock'],
   '109049192': ['Chetana Kunj', 25],
   '109179664': ['Béouge', 0],
   '109179669': ['Béouge', 230],

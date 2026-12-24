@@ -328,7 +328,7 @@ function experienceInvitations(kind) {
 }
 
 function voicePage(list, isEnglish) {
-  const events = list.filter(event => formats.some(format => format.type === event.type)).slice(0, 4)
+  const events = list.filter(event => event.type === 'Voice Temple Day' || formats.some(format => format.type === event.type)).slice(0, 4)
   const next = nextRetreat(list)
   return `<header class="voice-hero voice-hero-refined">
     ${photo('cercle-panoramique', { sizes: '100vw', priority: true })}

@@ -1,6 +1,7 @@
 import { eventSlugs } from './event-slugs.mjs'
 
 const formats = {
+  'Voice Temple Day': ['voice-temple-day', 'voice-temple-day'],
   Retraite: ['retraite-chant', 'singing-retreat'],
   'Cercle de chant': ['cercle-de-chants', 'chanting-circle'],
   'Voyage sensoriel': ['voyage-sonore', 'sound-journey'],
