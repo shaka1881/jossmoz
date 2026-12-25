@@ -213,3 +213,151 @@ for (const form of document.querySelectorAll('[data-contact-form]')) {
     form.addEventListener('focusin', prepareChallenge, { once: true })
   }
 }
+
+const retreatFilm = document.querySelector('[data-retreat-film]')
+if (retreatFilm) {
+  const section = retreatFilm.closest('.home-retreat-film')
+  const poster = retreatFilm.querySelector('[data-retreat-poster]')
+  const localPoster = poster.querySelector('img')
+  const play = retreatFilm.querySelector('[data-retreat-play]')
+  const slot = retreatFilm.querySelector('[data-retreat-frame]')
+  const revoke = section.querySelector('[data-retreat-revoke]')
+  const consentKey = 'jossmoz-youtube-' + retreatFilm.dataset.retreatFilm
+  let consent = false
+  try { consent = localStorage.getItem(consentKey) === 'yes' } catch {}
+  let visible = false
+  let player
+  let ready = false
+  let requested = false
+  let manual = false
+  let failed = false
+  let resume = true
+  let apiScript
+
+  function setConsent(value) {
+    consent = value
+    revoke.hidden = !value
+    try { if (value) localStorage.setItem(consentKey, 'yes'); else localStorage.removeItem(consentKey) } catch {}
+  }
+
+  function showThumbnail() {
+    const thumbnail = new Image()
+    thumbnail.onload = () => {
+      if (!consent) return
+      thumbnail.alt = ''
+      poster.querySelector('img').replaceWith(thumbnail)
+    }
+    thumbnail.src = 'https://i.ytimg.com/vi/' + retreatFilm.dataset.retreatFilm + '/hqdefault.jpg'
+  }
+
+  function startFilm() {
+    if (!consent || requested || failed) return
+    requested = true
+    showThumbnail()
+    window.onYouTubeIframeAPIReady = () => {
+      if (!consent || player) return
+      const frame = document.createElement('iframe')
+      const options = new URLSearchParams({
+        enablejsapi: '1', origin: location.origin, playsinline: '1',
+        cc_load_policy: '1', cc_lang_pref: 'fr', hl: 'fr', rel: '0'
+      })
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + retreatFilm.dataset.retreatFilm + '?' + options
+      frame.title = 'Voice Temple Retreat — aperçu vidéo'
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture'
+      frame.allowFullscreen = true
+      slot.append(frame)
+      player = new window.YT.Player(frame, {
+        events: {
+          onReady({ target }) {
+            ready = true
+            target.mute()
+            if (visible && !document.hidden) target.playVideo()
+          },
+          onStateChange({ data }) {
+            if (data === window.YT.PlayerState.PLAYING) {
+              if (!visible || document.hidden) { player.pauseVideo(); return }
+              if (manual && document.activeElement === play) slot.querySelector('iframe')?.focus()
+              poster.hidden = true
+            }
+            if (data === window.YT.PlayerState.ENDED) resume = false
+            if (data === window.YT.PlayerState.PAUSED && visible && !document.hidden) resume = false
+          },
+          onAutoplayBlocked() {
+            if (manual) {
+              poster.hidden = true
+              slot.querySelector('iframe')?.focus()
+            } else {
+              poster.hidden = false
+              resume = false
+            }
+          },
+          onError: showFallback
+        }
+      })
+    }
+    if (window.YT?.Player) window.onYouTubeIframeAPIReady()
+    else if (!apiScript) {
+      apiScript = document.createElement('script')
+      apiScript.src = 'https://www.youtube.com/iframe_api'
+      apiScript.onerror = () => {
+        apiScript.remove()
+        apiScript = undefined
+        showFallback()
+      }
+      document.head.append(apiScript)
+    }
+  }
+
+  function showFallback() {
+    failed = true
+    poster.hidden = false
+    play.querySelector('span').textContent = 'Voir sur YouTube'
+  }
+
+  function updatePlayback() {
+    if (visible && !document.hidden) {
+      if (consent && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+        startFilm()
+        if (ready && resume) {
+          player.mute()
+          player.playVideo()
+        }
+      }
+    } else if (ready) player.pauseVideo()
+  }
+
+  play.addEventListener('click', event => {
+    if (failed || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    manual = true
+    resume = true
+    setConsent(true)
+    visible = true
+    startFilm()
+    if (ready) {
+      player.playVideo()
+      poster.hidden = true
+      slot.querySelector('iframe')?.focus()
+    }
+  })
+
+  revoke.hidden = !consent
+  revoke.addEventListener('click', () => {
+    setConsent(false)
+    player?.destroy()
+    player = undefined
+    ready = requested = manual = failed = false
+    resume = true
+    poster.hidden = false
+    poster.querySelector('img').replaceWith(localPoster)
+    play.querySelector('span').textContent = 'Lire la vidéo'
+    play.focus()
+  })
+  document.addEventListener('visibilitychange', updatePlayback)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.45
+      updatePlayback()
+    }, { threshold: 0.45 }).observe(retreatFilm)
+  }
+}

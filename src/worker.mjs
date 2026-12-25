@@ -227,11 +227,14 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list, isEnglish, polish = true) {
+function home(list, isEnglish, polish = true, showRetreatFilm = false) {
   const retreatTitle = featuredAnnouncement?.title ?? 'Voice Temple Retreat'
+  const retreatAction = featuredAnnouncement
+    ? button(featuredAnnouncement.href, featuredAnnouncement.label)
+    : upcomingRetreat(list)
   const retreatCopy = featuredAnnouncement
-    ? `<p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
-    : `<p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
+    ? `<p>${escape(featuredAnnouncement.text)}</p>${showRetreatFilm ? '' : retreatAction}`
+    : `<p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${showRetreatFilm ? '' : retreatAction}`
   const artistIntro = `<section class="wrap feature artist-intro home-band home-dark artist-intro-preview">
     <div class="artist-intro-copy"><div class="artist-intro-heading"><h2>Je suis JossMoz.</h2><p class="editorial-lead"><i>Artiste, facilitateur, créateur et avant tout un être humain.</i></p></div>
     <div class="artist-intro-body">
@@ -242,7 +245,19 @@ function home(list, isEnglish, polish = true) {
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div></div>
     <figure class="artist-intro-portrait home-photo-fit">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
     </section>`
-  const retreatFeature = `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
+  const retreatFeature = showRetreatFilm ? `<section class="wrap home-band home-retreat-film">
+    <h2>${escape(retreatTitle)}</h2>
+    <div class="retreat-film-player" data-retreat-film="0Ou0OZfN6aQ">
+      <div class="retreat-film-frame" data-retreat-frame></div>
+      <div class="retreat-film-poster" data-retreat-poster>
+        ${photo('cercle-panoramique', { sizes: '(max-width: 1000px) 94vw, 960px' })}
+        <a class="button" href="https://youtu.be/0Ou0OZfN6aQ" data-retreat-play>▶ <span>Lire la vidéo</span></a>
+      </div>
+    </div>
+    <div class="retreat-film-copy">${retreatAction}${retreatCopy}
+      <p class="retreat-film-note">La lecture active YouTube pour cette vidéo sur cet appareil. <a href="https://youtu.be/0Ou0OZfN6aQ">Voir sur YouTube</a><button type="button" data-retreat-revoke hidden>Désactiver YouTube</button></p>
+    </div>
+    </section>` : `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
     <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
     <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
     </section>`
@@ -729,7 +744,7 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list, isEnglish); break
+      case '/': body = home(list, isEnglish, true, preview && !isEnglish); break
       case '/agenda':
         title = 'Agenda'
         body = agendaPage(url, list, live, isEnglish) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
@@ -802,6 +817,11 @@ export default {
       if (url.pathname !== canonicalPath || (!preview && url.origin !== site)) return redirect(canonicalPath)
     }
     const headings = { ...transport, ...documentSecurity, 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': isEnglish ? 'en' : 'fr' }
+    if (preview && !isEnglish && path === '/') {
+      headings['Content-Security-Policy-Report-Only'] = headings['Content-Security-Policy-Report-Only']
+        .replace("script-src 'self'", "script-src 'self' https://www.youtube.com https://s.ytimg.com")
+        .replace("img-src 'self'", "img-src 'self' https://i.ytimg.com")
+    }
     const filtered = path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format'))
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
