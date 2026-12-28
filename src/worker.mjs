@@ -249,7 +249,7 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
     <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
     </section>`
-  const retreatFilmUrl = 'https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev/voice-temple-retreat-web.mp4'
+  const retreatFilmUrl = 'https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev/RETRAITE%20VOICE%20TEMPLE%20JOSSMOZ_Opti.mp4'
   const retreatFilm = showRetreatFilm ? `<div class="wrap home-retreat-film">
     <video class="retreat-film-player" data-retreat-film controls muted playsinline preload="none"
       width="960" height="540" poster="/images/cercle-panoramique-1200.webp" aria-label="Voice Temple Retreat — aperçu vidéo">
