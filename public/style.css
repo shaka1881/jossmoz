@@ -1413,16 +1413,21 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   }
 }
 
-.home-retreat-film { display: grid; justify-items: center; gap: clamp(.85rem, 2vw, 1.5rem); }
-.home-retreat-film h2, .retreat-film-copy { text-align: center; }
-.home-retreat-film h2 { margin: 0; }
+.home-retreat-film {
+  display: grid;
+  justify-items: center;
+  gap: clamp(.85rem, 2vw, 1.4rem);
+  margin-block: 0 clamp(1.3rem, 3vw, 2.5rem);
+}
 .retreat-film-player {
   display: block;
-  width: min(100%, 60rem);
+  width: min(100%, 70rem);
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
   background: #1a1713;
 }
-.retreat-film-copy { max-width: 39rem; }
-.retreat-film-copy .button + p { margin-top: 1rem; }
+.retreat-film-action { text-align: center; }
+@media (max-width: 800px) {
+  .retreat-film-player { width: 100cqw; max-width: none; margin-inline: calc((100% - 100cqw) / 2); }
+}

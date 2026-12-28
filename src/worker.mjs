@@ -233,8 +233,8 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     ? button(featuredAnnouncement.href, featuredAnnouncement.label)
     : upcomingRetreat(list)
   const retreatCopy = featuredAnnouncement
-    ? `<p>${escape(featuredAnnouncement.text)}</p>${showRetreatFilm ? '' : retreatAction}`
-    : `<p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${showRetreatFilm ? '' : retreatAction}`
+    ? `<p>${escape(featuredAnnouncement.text)}</p>${retreatAction}`
+    : `<p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${retreatAction}`
   const artistIntro = `<section class="wrap feature artist-intro home-band home-dark artist-intro-preview">
     <div class="artist-intro-copy"><div class="artist-intro-heading"><h2>Je suis JossMoz.</h2><p class="editorial-lead"><i>Artiste, facilitateur, créateur et avant tout un être humain.</i></p></div>
     <div class="artist-intro-body">
@@ -245,18 +245,19 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div></div>
     <figure class="artist-intro-portrait home-photo-fit">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
     </section>`
-  const retreatFeature = showRetreatFilm ? `<section class="wrap home-band home-retreat-film">
-    <h2>${escape(retreatTitle)}</h2>
-    <video class="retreat-film-player" data-retreat-film controls muted playsinline preload="none"
-      width="960" height="540" poster="/images/cercle-panoramique-1200.webp" aria-label="Voice Temple Retreat — aperçu vidéo">
-      <source src="/images/voice-temple-retreat.mp4" type="video/mp4">
-      <a href="/images/voice-temple-retreat.mp4">Ouvrir la vidéo</a>
-    </video>
-    <div class="retreat-film-copy">${retreatAction}${retreatCopy}</div>
-    </section>` : `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
+  const retreatFeature = `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
     <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
     <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
     </section>`
+  const retreatFilmUrl = 'https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev/voice-temple-retreat-web.mp4'
+  const retreatFilm = showRetreatFilm ? `<div class="wrap home-retreat-film">
+    <video class="retreat-film-player" data-retreat-film controls muted playsinline preload="none"
+      width="960" height="540" poster="/images/cercle-panoramique-1200.webp" aria-label="Voice Temple Retreat — aperçu vidéo">
+      <source src="${retreatFilmUrl}" type="video/mp4">
+      <a href="${retreatFilmUrl}">Ouvrir la vidéo</a>
+    </video>
+    <div class="retreat-film-action">${retreatAction}</div>
+    </div>` : ''
   const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
   const meetings = `<section class="home-band home-dark${polish ? ' home-meetings-polished' : ''}"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${polish ? eventCards(list.slice(0, homeEventLimit), { isEnglish }) : eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
@@ -273,6 +274,7 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     </div>
     </section>
     ${retreatFeature}
+    ${retreatFilm}
     ${artistIntro}
     ${souffleFeature(true)}
     <section class="home-band home-dark" id="voice-temple"><div class="wrap">
@@ -681,32 +683,6 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   </body></html>`
 }
 
-async function retreatFilmAsset(request, assets) {
-  const response = await assets.fetch(request)
-  const range = request.headers.get('Range')
-  if (request.method !== 'GET' || !range || response.status !== 200) return response
-
-  const match = /^bytes=(\d*)-(\d*)$/.exec(range)
-  const ifRange = request.headers.get('If-Range')
-  if (!match || (!match[1] && !match[2]) || (ifRange && ifRange !== response.headers.get('ETag') && ifRange !== response.headers.get('Last-Modified'))) return response
-
-  const bytes = await response.arrayBuffer()
-  const total = bytes.byteLength
-  const headers = new Headers(response.headers)
-  headers.set('Accept-Ranges', 'bytes')
-  const start = match[1] ? Number(match[1]) : Math.max(0, total - Number(match[2]))
-  const end = match[1] && match[2] ? Math.min(Number(match[2]), total - 1) : total - 1
-  if (start >= total || start > end) {
-    headers.set('Content-Range', `bytes */${total}`)
-    headers.delete('Content-Length')
-    return new Response(null, { status: 416, headers })
-  }
-
-  headers.set('Content-Range', `bytes ${start}-${end}/${total}`)
-  headers.set('Content-Length', String(end - start + 1))
-  return new Response(bytes.slice(start, end + 1), { status: 206, headers })
-}
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
@@ -714,7 +690,6 @@ export default {
     const requestedPath = url.pathname.replace(/\/+$/, '') || '/'
     const isEnglish = /^\/en(?:\/|$)/.test(requestedPath)
     const path = isEnglish ? frenchPath(requestedPath) : requestedPath
-    if (path === '/images/voice-temple-retreat.mp4') return retreatFilmAsset(request, env.ASSETS)
     if (/^\/(images\/|fonts\/|style\.css$|site\.js$|cookie-consent\.js$)/.test(path)) return env.ASSETS.fetch(request)
     if (path === '/api/contact') return receiveContact(request, env)
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...transport, Allow: 'GET, HEAD' } })
@@ -840,6 +815,10 @@ export default {
       if (url.pathname !== canonicalPath || (!preview && url.origin !== site)) return redirect(canonicalPath)
     }
     const headings = { ...transport, ...documentSecurity, 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': isEnglish ? 'en' : 'fr' }
+    if (preview && !isEnglish && path === '/') {
+      headings['Content-Security-Policy-Report-Only'] = headings['Content-Security-Policy-Report-Only']
+        .replace("media-src 'self'", "media-src 'self' https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev")
+    }
     const filtered = path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format'))
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
