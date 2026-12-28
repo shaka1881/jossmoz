@@ -245,13 +245,9 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div></div>
     <figure class="artist-intro-portrait home-photo-fit">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
     </section>`
-  const retreatFeature = `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
-    <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
-    <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
-    </section>`
   const retreatFilmUrl = 'https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev/RETRAITE%20VOICE%20TEMPLE%20JOSSMOZ_Opti.mp4'
   const retreatPoster = '/images/voice-temple-retreat-poster.webp'
-  const retreatFilm = showRetreatFilm ? `<div class="wrap home-retreat-film">
+  const retreatFilm = showRetreatFilm ? `<div class="home-retreat-film">
     <video class="retreat-film-player" id="retreat-film" data-retreat-film controls muted playsinline preload="none"
       width="960" height="540" poster="${retreatPoster}" aria-label="Voice Temple Retreat — aperçu vidéo">
       <source src="${retreatFilmUrl}" type="video/mp4">
@@ -270,6 +266,10 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
       </button>
     </div>
     </div>` : ''
+  const retreatFeature = `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
+    <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
+    ${retreatFilm || `<div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>`}
+    </section>`
   const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
   const meetings = `<section class="home-band home-dark${polish ? ' home-meetings-polished' : ''}"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
     ${polish ? eventCards(list.slice(0, homeEventLimit), { isEnglish }) : eventRows(list.slice(0, homeEventLimit), true)}</div></section>`
@@ -286,7 +286,6 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     </div>
     </section>
     ${retreatFeature}
-    ${retreatFilm}
     ${artistIntro}
     ${souffleFeature(true)}
     <section class="home-band home-dark" id="voice-temple"><div class="wrap">

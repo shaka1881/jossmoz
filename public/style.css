@@ -1413,13 +1413,10 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   }
 }
 
-.site-refined .home .home-retreat-refined:has(+ .home-retreat-film) {
-  padding-block-end: calc(var(--band-space) * .7);
-}
 .home-retreat-film {
   position: relative;
   aspect-ratio: 16 / 9;
-  margin-block-end: clamp(1.3rem, 3vw, 2.5rem);
+  min-width: 0;
   background: #1a1713;
 }
 .retreat-film-player,
@@ -1474,10 +1471,13 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .retreat-film-controls [data-state="muted"] [data-icon="muted"],
 .retreat-film-controls [data-state="sound"] [data-icon="sound"] { display: block; }
 
+@media (min-width: 801px) {
+  .home-retreat-reversed > .home-retreat-film { grid-area: 1 / 1; }
+}
 @media (max-width: 800px) {
-  .site-refined .home .home-retreat-refined:has(+ .home-retreat-film) {
-    padding-block-end: calc(var(--band-space) * .75);
+  .home-retreat-refined > .home-retreat-film {
+    grid-row: 2;
+    width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
   }
-  .home-retreat-film { width: 100cqw; margin-block-end: 0; }
-  .home .home-retreat-film + .artist-intro { border-top: 0; }
 }
