@@ -215,31 +215,80 @@ for (const form of document.querySelectorAll('[data-contact-form]')) {
 }
 
 const retreatFilm = document.querySelector('[data-retreat-film]')
-if (retreatFilm && 'IntersectionObserver' in window) {
+if (retreatFilm) {
+  const panel = retreatFilm.closest('.home-retreat-film')
+  const controls = panel.querySelector('.retreat-film-controls')
+  const poster = panel.querySelector('.retreat-film-poster')
+  const playButton = panel.querySelector('[data-film-action="play"]')
+  const soundButton = panel.querySelector('[data-film-action="sound"]')
+  const reduction = matchMedia('(prefers-reduced-motion: reduce)')
+  let wantsPlayback = !reduction.matches && !navigator.connection?.saveData
   let visibleRatio = 0
-  let resume = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData
-  const onScreen = () => visibleRatio > 0 && !document.hidden
+  let hasHeardSound = false
+
+  const updateControls = () => {
+    const state = retreatFilm.ended ? 'replay' : retreatFilm.paused ? 'play' : 'pause'
+    playButton.dataset.state = state
+    playButton.setAttribute('aria-label', { play: 'Lire la vidéo', pause: 'Mettre en pause', replay: 'Revoir la vidéo' }[state])
+    soundButton.dataset.state = retreatFilm.muted ? 'muted' : 'sound'
+    soundButton.setAttribute('aria-label', retreatFilm.muted ? 'Activer le son' : 'Couper le son')
+  }
+
+  function playFilm() {
+    wantsPlayback = true
+    retreatFilm.play().catch(() => {
+      wantsPlayback = false
+      updateControls()
+    })
+  }
 
   function updatePlayback() {
-    if (!onScreen()) {
-      if (!retreatFilm.paused) {
-        resume = !retreatFilm.ended
-        retreatFilm.pause()
-      }
-    } else if (visibleRatio >= 0.45 && resume && retreatFilm.paused) {
-      retreatFilm.muted = true
-      retreatFilm.play().catch(() => { resume = false })
+    if (!visibleRatio || document.hidden) {
+      retreatFilm.pause()
+    } else if (visibleRatio >= 0.45 && wantsPlayback && retreatFilm.paused && !retreatFilm.ended) {
+      playFilm()
     }
   }
 
-  retreatFilm.addEventListener('play', updatePlayback)
-  retreatFilm.addEventListener('pause', () => {
-    if (onScreen()) resume = false
+  playButton.addEventListener('click', () => {
+    if (retreatFilm.paused || retreatFilm.ended) {
+      if (retreatFilm.ended) retreatFilm.currentTime = 0
+      playFilm()
+    } else {
+      wantsPlayback = false
+      retreatFilm.pause()
+    }
   })
-  retreatFilm.addEventListener('ended', () => { resume = false })
+
+  soundButton.addEventListener('click', () => {
+    retreatFilm.muted = !retreatFilm.muted
+    if (!retreatFilm.muted && !hasHeardSound) {
+      hasHeardSound = true
+      if (retreatFilm.readyState) retreatFilm.currentTime = 0
+      playFilm()
+    }
+    updateControls()
+  })
+
+  retreatFilm.addEventListener('playing', () => {
+    poster.hidden = true
+    updateControls()
+  })
+  retreatFilm.addEventListener('ended', () => {
+    wantsPlayback = false
+    poster.hidden = false
+    updateControls()
+  })
+  retreatFilm.addEventListener('pause', updateControls)
   document.addEventListener('visibilitychange', updatePlayback)
-  new IntersectionObserver(([entry]) => {
-    visibleRatio = entry.isIntersecting ? entry.intersectionRatio : 0
-    updatePlayback()
-  }, { threshold: [0, 0.45] }).observe(retreatFilm)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visibleRatio = entry.isIntersecting ? entry.intersectionRatio : 0
+      updatePlayback()
+    }, { threshold: [0, 0.45] }).observe(retreatFilm)
+  }
+  retreatFilm.controls = false
+  controls.hidden = false
+  poster.hidden = false
+  updateControls()
 }

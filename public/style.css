@@ -1413,20 +1413,71 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   }
 }
 
-.home-retreat-film {
-  display: grid;
-  justify-items: center;
-  gap: clamp(.85rem, 2vw, 1.4rem);
-  margin-block: 0 clamp(1.3rem, 3vw, 2.5rem);
+.site-refined .home .home-retreat-refined:has(+ .home-retreat-film) {
+  padding-block-end: calc(var(--band-space) * .7);
 }
-.retreat-film-player {
-  display: block;
-  width: min(100%, 70rem);
-  height: auto;
+.home-retreat-film {
+  position: relative;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
+  margin-block-end: clamp(1.3rem, 3vw, 2.5rem);
   background: #1a1713;
 }
+.retreat-film-player,
+.retreat-film-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.retreat-film-poster { position: absolute; inset: 0; pointer-events: none; }
+.retreat-film-controls {
+  position: absolute;
+  inset: auto clamp(.35rem, 1.4vw, 1rem) clamp(.35rem, 1.4vw, 1rem) auto;
+  display: flex;
+  gap: .15rem;
+}
+.retreat-film-poster[hidden], .retreat-film-controls[hidden] { display: none; }
+.retreat-film-controls button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.retreat-film-controls button::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: rgb(26 23 19 / 86%);
+}
+.retreat-film-controls button:focus-visible { outline: 2px solid #fff; border-radius: 50%; }
+.retreat-film-controls svg {
+  display: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.retreat-film-controls [data-state="play"] [data-icon="play"],
+.retreat-film-controls [data-state="pause"] [data-icon="pause"],
+.retreat-film-controls [data-state="replay"] [data-icon="replay"],
+.retreat-film-controls [data-state="muted"] [data-icon="muted"],
+.retreat-film-controls [data-state="sound"] [data-icon="sound"] { display: block; }
+
 @media (max-width: 800px) {
-  .retreat-film-player { width: 100cqw; max-width: none; margin-inline: calc((100% - 100cqw) / 2); }
+  .site-refined .home .home-retreat-refined:has(+ .home-retreat-film) {
+    padding-block-end: calc(var(--band-space) * .75);
+  }
+  .home-retreat-film { width: 100cqw; margin-block-end: 0; }
+  .home .home-retreat-film + .artist-intro { border-top: 0; }
 }

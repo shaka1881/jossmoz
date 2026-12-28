@@ -250,12 +250,25 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
     </section>`
   const retreatFilmUrl = 'https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev/RETRAITE%20VOICE%20TEMPLE%20JOSSMOZ_Opti.mp4'
+  const retreatPoster = '/images/voice-temple-retreat-poster.webp'
   const retreatFilm = showRetreatFilm ? `<div class="wrap home-retreat-film">
-    <video class="retreat-film-player" data-retreat-film controls muted playsinline preload="none"
-      width="960" height="540" poster="/images/cercle-panoramique-1200.webp" aria-label="Voice Temple Retreat — aperçu vidéo">
+    <video class="retreat-film-player" id="retreat-film" data-retreat-film controls muted playsinline preload="none"
+      width="960" height="540" poster="${retreatPoster}" aria-label="Voice Temple Retreat — aperçu vidéo">
       <source src="${retreatFilmUrl}" type="video/mp4">
       <a href="${retreatFilmUrl}">Ouvrir la vidéo</a>
     </video>
+    <img class="retreat-film-poster" src="${retreatPoster}" width="1440" height="810" alt="" decoding="async" hidden>
+    <div class="retreat-film-controls" hidden>
+      <button type="button" data-film-action="play" data-state="play" aria-controls="retreat-film" aria-label="Lire la vidéo">
+        <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>
+        <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg>
+        <svg data-icon="replay" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>
+      </button>
+      <button type="button" data-film-action="sound" data-state="muted" aria-controls="retreat-film" aria-label="Activer le son">
+        <svg data-icon="muted" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1 4 4m0-4-4 4"/></svg>
+        <svg data-icon="sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+      </button>
+    </div>
     </div>` : ''
   const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
   const meetings = `<section class="home-band home-dark${polish ? ' home-meetings-polished' : ''}"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
