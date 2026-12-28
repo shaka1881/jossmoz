@@ -247,16 +247,12 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     </section>`
   const retreatFeature = showRetreatFilm ? `<section class="wrap home-band home-retreat-film">
     <h2>${escape(retreatTitle)}</h2>
-    <div class="retreat-film-player" data-retreat-film="0Ou0OZfN6aQ">
-      <div class="retreat-film-frame" data-retreat-frame></div>
-      <div class="retreat-film-poster" data-retreat-poster>
-        ${photo('cercle-panoramique', { sizes: '(max-width: 1000px) 94vw, 960px' })}
-        <a class="button" href="https://youtu.be/0Ou0OZfN6aQ" data-retreat-play>▶ <span>Lire la vidéo</span></a>
-      </div>
-    </div>
-    <div class="retreat-film-copy">${retreatAction}${retreatCopy}
-      <p class="retreat-film-note">La lecture active YouTube pour cette vidéo sur cet appareil. <a href="https://youtu.be/0Ou0OZfN6aQ">Voir sur YouTube</a><button type="button" data-retreat-revoke hidden>Désactiver YouTube</button></p>
-    </div>
+    <video class="retreat-film-player" data-retreat-film controls muted playsinline preload="none"
+      width="960" height="540" poster="/images/cercle-panoramique-1200.webp" aria-label="Voice Temple Retreat — aperçu vidéo">
+      <source src="/images/voice-temple-retreat.mp4" type="video/mp4">
+      <a href="/images/voice-temple-retreat.mp4">Ouvrir la vidéo</a>
+    </video>
+    <div class="retreat-film-copy">${retreatAction}${retreatCopy}</div>
     </section>` : `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
     <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
     <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
@@ -817,11 +813,6 @@ export default {
       if (url.pathname !== canonicalPath || (!preview && url.origin !== site)) return redirect(canonicalPath)
     }
     const headings = { ...transport, ...documentSecurity, 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': isEnglish ? 'en' : 'fr' }
-    if (preview && !isEnglish && path === '/') {
-      headings['Content-Security-Policy-Report-Only'] = headings['Content-Security-Policy-Report-Only']
-        .replace("script-src 'self'", "script-src 'self' https://www.youtube.com https://s.ytimg.com")
-        .replace("img-src 'self'", "img-src 'self' https://i.ytimg.com")
-    }
     const filtered = path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format'))
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
