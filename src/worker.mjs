@@ -256,7 +256,6 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
       <source src="${retreatFilmUrl}" type="video/mp4">
       <a href="${retreatFilmUrl}">Ouvrir la vidéo</a>
     </video>
-    <div class="retreat-film-action">${retreatAction}</div>
     </div>` : ''
   const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
   const meetings = `<section class="home-band home-dark${polish ? ' home-meetings-polished' : ''}"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>

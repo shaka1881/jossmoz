@@ -1427,7 +1427,6 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   object-fit: contain;
   background: #1a1713;
 }
-.retreat-film-action { text-align: center; }
 @media (max-width: 800px) {
   .retreat-film-player { width: 100cqw; max-width: none; margin-inline: calc((100% - 100cqw) / 2); }
 }
