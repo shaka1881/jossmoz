@@ -681,6 +681,34 @@ function layout(path, title, body, { event, origin, noindex, status, tagManagerE
   </body></html>`
 }
 
+async function retreatFilmAsset(request, assets) {
+  const response = await assets.fetch(request)
+  const range = request.headers.get('Range')
+  if (request.method !== 'GET' || !range || response.status !== 200) return response
+
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range)
+  const ifRange = request.headers.get('If-Range')
+  if (!match || (!match[1] && !match[2]) || (ifRange && ifRange !== response.headers.get('ETag') && ifRange !== response.headers.get('Last-Modified'))) return response
+
+  const total = Number(response.headers.get('Content-Length'))
+  if (!Number.isSafeInteger(total) || total < 1) return response
+  const headers = new Headers(response.headers)
+  headers.set('Accept-Ranges', 'bytes')
+  const start = match[1] ? Number(match[1]) : Math.max(0, total - Number(match[2]))
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), total - 1) : total - 1
+  if (start >= total || start > end) {
+    await response.body?.cancel()
+    headers.set('Content-Range', `bytes */${total}`)
+    headers.delete('Content-Length')
+    return new Response(null, { status: 416, headers })
+  }
+
+  const bytes = await response.arrayBuffer()
+  headers.set('Content-Range', `bytes ${start}-${end}/${total}`)
+  headers.set('Content-Length', String(end - start + 1))
+  return new Response(bytes.slice(start, end + 1), { status: 206, headers })
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
@@ -688,6 +716,7 @@ export default {
     const requestedPath = url.pathname.replace(/\/+$/, '') || '/'
     const isEnglish = /^\/en(?:\/|$)/.test(requestedPath)
     const path = isEnglish ? frenchPath(requestedPath) : requestedPath
+    if (path === '/images/voice-temple-retreat.mp4') return retreatFilmAsset(request, env.ASSETS)
     if (/^\/(images\/|fonts\/|style\.css$|site\.js$|cookie-consent\.js$)/.test(path)) return env.ASSETS.fetch(request)
     if (path === '/api/contact') return receiveContact(request, env)
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...transport, Allow: 'GET, HEAD' } })
