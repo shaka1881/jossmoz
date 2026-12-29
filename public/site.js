@@ -222,10 +222,11 @@ if (retreatFilm) {
   const playButton = panel.querySelector('[data-film-action="play"]')
   const soundButton = panel.querySelector('[data-film-action="sound"]')
   const fullscreenButton = panel.querySelector('[data-film-action="fullscreen"]')
-  const standardFullscreen = document.fullscreenEnabled && typeof panel.requestFullscreen === 'function'
+  const standardFullscreen = document.fullscreenEnabled && typeof retreatFilm.requestFullscreen === 'function'
   const nativeFullscreen = typeof retreatFilm.webkitEnterFullscreen === 'function'
   let inNativeFullscreen = false
-  const isFullscreen = () => document.fullscreenElement === panel || inNativeFullscreen
+  let wasFullscreen = false
+  const isFullscreen = () => document.fullscreenElement === retreatFilm || inNativeFullscreen
   fullscreenButton.hidden = !standardFullscreen && !nativeFullscreen
   const reduction = matchMedia('(prefers-reduced-motion: reduce)')
   let wantsPlayback = !reduction.matches && !navigator.connection?.saveData
@@ -282,23 +283,30 @@ if (retreatFilm) {
   fullscreenButton.addEventListener('click', async () => {
     try {
       if (inNativeFullscreen) retreatFilm.webkitExitFullscreen()
-      else if (document.fullscreenElement === panel) await document.exitFullscreen()
-      else if (standardFullscreen) await panel.requestFullscreen()
+      else if (document.fullscreenElement === retreatFilm) await document.exitFullscreen()
+      else if (standardFullscreen) await retreatFilm.requestFullscreen()
       else if (nativeFullscreen) retreatFilm.webkitEnterFullscreen()
     } catch {
       // WebKit may require metadata before the native fullscreen action is available.
       if (nativeFullscreen && !retreatFilm.readyState) retreatFilm.preload = 'metadata'
     }
   })
-  document.addEventListener('fullscreenchange', updateControls)
+  function updateFullscreenControls() {
+    const active = isFullscreen()
+    if (wasFullscreen && !active) wantsPlayback = !retreatFilm.paused && !retreatFilm.ended
+    wasFullscreen = active
+    retreatFilm.controls = active
+    controls.hidden = active
+    updateControls()
+  }
+  document.addEventListener('fullscreenchange', updateFullscreenControls)
   retreatFilm.addEventListener('webkitbeginfullscreen', () => {
     inNativeFullscreen = true
-    updateControls()
+    updateFullscreenControls()
   })
   retreatFilm.addEventListener('webkitendfullscreen', () => {
     inNativeFullscreen = false
-    wantsPlayback = !retreatFilm.paused && !retreatFilm.ended
-    updateControls()
+    updateFullscreenControls()
   })
   retreatFilm.addEventListener('volumechange', updateControls)
   retreatFilm.addEventListener('playing', () => {

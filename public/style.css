@@ -1478,17 +1478,7 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .retreat-film-controls [data-state="muted"] [data-icon="muted"],
 .retreat-film-controls [data-state="sound"] [data-icon="sound"] { display: block; }
 
-.home-retreat-film:fullscreen {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  background: #000;
-}
-.home-retreat-film:fullscreen .retreat-film-controls {
-  inset-inline-start: max(.75rem, env(safe-area-inset-left));
-  inset-inline-end: max(.75rem, env(safe-area-inset-right));
-  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
-}
+.retreat-film-player:fullscreen { object-fit: contain; background: #000; }
 
 @media (min-width: 801px) {
   .site-refined .home .home-retreat-reversed:has(> .home-retreat-film) {
