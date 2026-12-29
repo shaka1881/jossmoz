@@ -150,12 +150,22 @@ function releasePlayer(release) {
 }
 
 function souffleFeature(home = false, sharedLayout = home) {
+  const artistLinks = [
+    ['Spotify', 'spotify', spotify],
+    ['Deezer', 'deezer', 'https://www.deezer.com/us/artist/280104951'],
+    ['Apple Music', 'applemusic', 'https://music.apple.com/fr/artist/jossmoz/1765814185'],
+    ['YouTube Music', 'youtubemusic', 'https://music.youtube.com/@JossmozMusic'],
+    ['Bandcamp', 'bandcamp', new URL('/', album.bandcamp).href]
+  ]
   return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${sharedLayout ? ' single-feature-preview single-feature-refined' : ''}" id="souffle-eternel">
     ${sharedLayout ? '<div class="single-cover-frame">' : ''}<img class="single-cover" src="/images/souffle-eternel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Pochette originale du single Souffle Éternel">${sharedLayout ? '</div>' : ''}
     <div><p class="format-intention">Une première immersion</p><h2>${souffle.title}</h2>
     <p>Un chant de gratitude pour la Terre, les éléments et la vie. Un hommage au vivant, à ce souffle qui nous traverse et nous relie.</p>
     ${home ? '<p>Prendre le temps. Faire de l’espace. Se laisser traverser par le son.</p>' : '<p id="souffle-listen" class="single-caption">Prendre un instant pour écouter</p>'}
     <audio controls preload="none" ${home ? 'aria-label="Prendre un instant pour écouter"' : 'aria-labelledby="souffle-listen"'} src="${escape(souffle.preview)}"></audio>
+    <div class="souffle-artist-links" role="group" aria-label="Profils de JossMoz">${artistLinks.map(([name, icon, url]) =>
+      `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="JossMoz sur ${name} (nouvel onglet)"><img src="/images/plateformes/${icon}.svg" width="19" height="19" alt="" loading="lazy"></a>`
+    ).join('')}</div>
     <p class="single-caption">Extrait de l’album The Sound of Yoga</p>
     ${home ? button('/musique', 'Découvrir mon univers musical', true) : button(souffle.appleMusic, 'Souffle Éternel sur Apple Music', true)}
     </div></section>`
