@@ -1495,3 +1495,20 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
     margin-inline: calc((100% - 100cqw) / 2);
   }
 }
+
+.souffle-artist-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem;
+  margin-top: .25rem;
+}
+.souffle-artist-links a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+  opacity: .8;
+}
+.souffle-artist-links a:is(:hover, :focus-visible) { opacity: 1; }
+.souffle-artist-links img { display: block; width: 19px; height: 19px; object-fit: contain; }
