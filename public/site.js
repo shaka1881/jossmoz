@@ -297,6 +297,7 @@ if (retreatFilm) {
   })
   retreatFilm.addEventListener('webkitendfullscreen', () => {
     inNativeFullscreen = false
+    wantsPlayback = !retreatFilm.paused && !retreatFilm.ended
     updateControls()
   })
   retreatFilm.addEventListener('volumechange', updateControls)
