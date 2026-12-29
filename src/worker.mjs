@@ -149,7 +149,7 @@ function releasePlayer(release) {
   </div>`
 }
 
-function souffleFeature(home = false, sharedLayout = home, showArtistLinks = false) {
+function souffleFeature(home = false, sharedLayout = home) {
   const artistLinks = [
     ['Spotify', 'spotify', spotify],
     ['Deezer', 'deezer', 'https://www.deezer.com/us/artist/280104951'],
@@ -163,9 +163,9 @@ function souffleFeature(home = false, sharedLayout = home, showArtistLinks = fal
     <p>Un chant de gratitude pour la Terre, les éléments et la vie. Un hommage au vivant, à ce souffle qui nous traverse et nous relie.</p>
     ${home ? '<p>Prendre le temps. Faire de l’espace. Se laisser traverser par le son.</p>' : '<p id="souffle-listen" class="single-caption">Prendre un instant pour écouter</p>'}
     <audio controls preload="none" ${home ? 'aria-label="Prendre un instant pour écouter"' : 'aria-labelledby="souffle-listen"'} src="${escape(souffle.preview)}"></audio>
-    ${showArtistLinks ? `<div class="souffle-artist-links" role="group" aria-label="Profils de JossMoz">${artistLinks.map(([name, icon, url]) =>
+    <div class="souffle-artist-links" role="group" aria-label="Profils de JossMoz">${artistLinks.map(([name, icon, url]) =>
       `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="JossMoz sur ${name} (nouvel onglet)"><img src="/images/plateformes/${icon}.svg" width="19" height="19" alt="" loading="lazy"></a>`
-    ).join('')}</div>` : ''}
+    ).join('')}</div>
     <p class="single-caption">Extrait de l’album The Sound of Yoga</p>
     ${home ? button('/musique', 'Découvrir mon univers musical', true) : button(souffle.appleMusic, 'Souffle Éternel sur Apple Music', true)}
     </div></section>`
@@ -237,7 +237,7 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list, isEnglish, polish = true, showArtistLinks = false) {
+function home(list, isEnglish, polish = true) {
   const retreatTitle = featuredAnnouncement?.title ?? 'Voice Temple Retreat'
   const retreatAction = featuredAnnouncement
     ? button(featuredAnnouncement.href, featuredAnnouncement.label)
@@ -302,7 +302,7 @@ function home(list, isEnglish, polish = true, showArtistLinks = false) {
     </section>
     ${retreatFeature}
     ${artistIntro}
-    ${souffleFeature(true, true, showArtistLinks)}
+    ${souffleFeature(true)}
     <section class="home-band home-dark" id="voice-temple"><div class="wrap">
     <div class="retreat-spread home-temple-preview" data-reveal>
     <div><h2>Voice Temple</h2><p class="editorial-lead">${templeStatement}</p>
@@ -617,7 +617,7 @@ function privacyPage() {
     <section class="content-row"><h2>Tes droits</h2><p>Pour demander l’accès à tes informations, leur correction ou leur suppression, écris à <a href="mailto:${email}">${email}</a>.</p></section>`
 }
 
-function musicPage(sharedLayout, showArtistLinks = false) {
+function musicPage(sharedLayout) {
   const [influences, voice] = identity.music.sections
   const artwork = `<div class="album-artwork"><p class="format-intention">02 — L’album</p><h2>${album.title}</h2><p>Une invitation à prolonger l’expérience.</p>${photo(album.image, { className: 'album-cover' })}<p>Album · ${album.releaseDate}</p>${button('#morceaux', 'Découvrir l’album', true)}</div>`
   const notes = `<div class="album-notes"><p>${album.description}</p>
@@ -626,7 +626,7 @@ function musicPage(sharedLayout, showArtistLinks = false) {
   const player = releasePlayer(album)
   const albumLayout = `<div class="music-album-grid"><div>${artwork}${notes}</div><div>${player}${tracks}</div></div>`
   return heading('Une musique à vivre.', 'Des espaces sonores dans lesquels entrer, prendre le temps et se laisser traverser.', 'guitare-cascade', undefined, undefined, 'music') +
-    souffleFeature(false, sharedLayout, showArtistLinks) +
+    souffleFeature(false, sharedLayout) +
     `<section class="content-row music-approach music-approach-immersive"><div><p class="format-intention">01 — Ma démarche artistique</p><h2>Donner du temps à la musique.</h2></div>
     <figure class="music-approach-photo">${photo('portrait-guitare', { sizes: '(max-width: 800px) 100vw, 45vw' })}</figure>
     <div><p class="editorial-lead">J’aime imaginer la musique comme un espace dans lequel on peut entrer, plutôt que comme quelque chose qui défile.</p>
@@ -768,7 +768,7 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list, isEnglish, true, preview && !isEnglish); break
+      case '/': body = home(list, isEnglish); break
       case '/agenda':
         title = 'Agenda'
         body = agendaPage(url, list, live, isEnglish) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
@@ -800,7 +800,7 @@ export default {
           ['Qu’aimerais-tu explorer ?', 'Parle-moi de ton parcours, de tes envies, de tes questionnements ou de ce que tu aimerais développer. Nous trouverons ensemble la manière de t’accompagner.']
         ) + button('/studio', 'Découvrir le studio', true)
         break
-      case '/musique': title = 'Musique'; body = musicPage(true, preview && !isEnglish) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
+      case '/musique': title = 'Musique'; body = musicPage(true) + `<section class="section retreat-feedback"><h2>À l’écoute</h2><div class="retreat-quotes">${testimonial(musicQuote)}</div></section>`; break
       case '/a-propos': {
         const [artist, facilitator, creator, human] = artistStatement.split(/(?<=\.) /)
         title = 'À propos'

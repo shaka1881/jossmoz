@@ -1,4 +1,10 @@
 export const translations = {
+  "Profils de JossMoz": "JossMoz artist profiles",
+  "JossMoz sur Spotify (nouvel onglet)": "JossMoz on Spotify (opens in a new tab)",
+  "JossMoz sur Deezer (nouvel onglet)": "JossMoz on Deezer (opens in a new tab)",
+  "JossMoz sur Apple Music (nouvel onglet)": "JossMoz on Apple Music (opens in a new tab)",
+  "JossMoz sur YouTube Music (nouvel onglet)": "JossMoz on YouTube Music (opens in a new tab)",
+  "JossMoz sur Bandcamp (nouvel onglet)": "JossMoz on Bandcamp (opens in a new tab)",
   "Voice Temple Retreat — aperçu vidéo": "Voice Temple Retreat — preview video",
   "Ouvrir la vidéo": "Open the video",
   "Afficher en plein écran": "Enter full screen",
