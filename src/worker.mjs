@@ -227,7 +227,7 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
     ${youtubeFilm(retreatVideo, 'retraite-rencontre')}</section>`
 }
 
-function home(list, isEnglish, polish = true, showRetreatFilm = false) {
+function home(list, isEnglish, polish = true) {
   const retreatTitle = featuredAnnouncement?.title ?? 'Voice Temple Retreat'
   const retreatAction = featuredAnnouncement
     ? button(featuredAnnouncement.href, featuredAnnouncement.label)
@@ -247,7 +247,7 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     </section>`
   const retreatFilmUrl = 'https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev/RETRAITE%20VOICE%20TEMPLE%20JOSSMOZ_Opti.mp4'
   const retreatPoster = '/images/voice-temple-retreat-poster.webp'
-  const retreatFilm = showRetreatFilm ? `<div class="home-retreat-film">
+  const retreatFilm = `<div class="home-retreat-film">
     <video class="retreat-film-player" id="retreat-film" data-retreat-film controls muted playsinline preload="none"
       controlslist="nodownload noplaybackrate noremoteplayback" disableremoteplayback
       width="960" height="540" poster="${retreatPoster}" aria-label="Voice Temple Retreat — aperçu vidéo">
@@ -270,10 +270,10 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
         <svg data-icon="sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
       </button>
     </div>
-    </div>` : ''
+    </div>`
   const retreatFeature = `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
     <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
-    ${retreatFilm || `<div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>`}
+    ${retreatFilm}
     </section>`
   const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
   const meetings = `<section class="home-band home-dark${polish ? ' home-meetings-polished' : ''}"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
@@ -758,7 +758,7 @@ export default {
         break
       case '/confidentialite': title = 'Politique de confidentialité'; body = privacyPage(); break
       case '/cookies': title = 'Cookies et mesure d’audience'; body = cookiesPage(); break
-      case '/': body = home(list, isEnglish, true, preview && !isEnglish); break
+      case '/': body = home(list, isEnglish); break
       case '/agenda':
         title = 'Agenda'
         body = agendaPage(url, list, live, isEnglish) + contactForm('host', path, siteKey, url.searchParams.get('experience'))
@@ -831,7 +831,7 @@ export default {
       if (url.pathname !== canonicalPath || (!preview && url.origin !== site)) return redirect(canonicalPath)
     }
     const headings = { ...transport, ...documentSecurity, 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': isEnglish ? 'en' : 'fr' }
-    if (preview && !isEnglish && path === '/') {
+    if (path === '/') {
       headings['Content-Security-Policy-Report-Only'] = headings['Content-Security-Policy-Report-Only']
         .replace("media-src 'self'", "media-src 'self' https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev")
     }

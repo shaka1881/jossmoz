@@ -238,11 +238,11 @@ if (retreatFilm) {
   const updateControls = () => {
     const state = retreatFilm.ended ? 'replay' : retreatFilm.paused ? 'play' : 'pause'
     playButton.dataset.state = state
-    playButton.setAttribute('aria-label', { play: 'Lire la vidéo', pause: 'Mettre en pause', replay: 'Revoir la vidéo' }[state])
+    playButton.setAttribute('aria-label', { play: local('Lire la vidéo', 'Play the video'), pause: local('Mettre en pause', 'Pause the video'), replay: local('Revoir la vidéo', 'Replay the video') }[state])
     soundButton.dataset.state = retreatFilm.muted ? 'muted' : 'sound'
-    soundButton.setAttribute('aria-label', retreatFilm.muted ? 'Activer le son' : 'Couper le son')
+    soundButton.setAttribute('aria-label', retreatFilm.muted ? local('Activer le son', 'Unmute') : local('Couper le son', 'Mute'))
     fullscreenButton.dataset.state = isFullscreen() ? 'collapse' : 'expand'
-    fullscreenButton.setAttribute('aria-label', isFullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran')
+    fullscreenButton.setAttribute('aria-label', isFullscreen() ? local('Quitter le plein écran', 'Exit full screen') : local('Afficher en plein écran', 'Enter full screen'))
   }
 
   function playFilm() {
