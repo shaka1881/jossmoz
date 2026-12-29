@@ -1412,3 +1412,86 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
     max-width: none;
   }
 }
+
+.home-retreat-film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+  background: #1a1713;
+}
+.retreat-film-player,
+.retreat-film-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.retreat-film-poster { position: absolute; inset: 0; pointer-events: none; }
+.retreat-film-controls {
+  position: absolute;
+  inset: auto clamp(.35rem, 1.4vw, 1rem) clamp(.35rem, 1.4vw, 1rem);
+  justify-content: flex-end;
+  pointer-events: none;
+  display: flex;
+  gap: .15rem;
+}
+.retreat-film-poster[hidden], .retreat-film-controls[hidden] { display: none; }
+.retreat-film-controls button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.retreat-film-controls button[hidden] { display: none; }
+.retreat-film-controls [data-film-action="fullscreen"] { margin-inline-end: auto; }
+.retreat-film-controls button::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: rgb(26 23 19 / 86%);
+}
+.retreat-film-controls button:focus-visible { outline: 2px solid #fff; border-radius: 50%; }
+.retreat-film-controls svg {
+  display: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.retreat-film-controls [data-state="expand"] [data-icon="expand"],
+.retreat-film-controls [data-state="collapse"] [data-icon="collapse"],
+.retreat-film-controls [data-state="play"] [data-icon="play"],
+.retreat-film-controls [data-state="pause"] [data-icon="pause"],
+.retreat-film-controls [data-state="replay"] [data-icon="replay"],
+.retreat-film-controls [data-state="muted"] [data-icon="muted"],
+.retreat-film-controls [data-state="sound"] [data-icon="sound"] { display: block; }
+
+.retreat-film-player:fullscreen { object-fit: contain; background: #000; }
+
+@media (min-width: 801px) {
+  .site-refined .home .home-retreat-reversed:has(> .home-retreat-film) {
+    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3.5vw, 3.25rem);
+  }
+  .home-retreat-reversed > .home-retreat-film { grid-area: 1 / 1; }
+  .home-retreat-reversed:has(> .home-retreat-film) h2 { margin-bottom: clamp(.85rem, 1.5vw, 1.35rem); }
+}
+@media (max-width: 800px) {
+  .home-retreat-refined > .home-retreat-film {
+    grid-row: 2;
+    width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
+  }
+}

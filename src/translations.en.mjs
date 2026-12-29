@@ -1,4 +1,9 @@
 export const translations = {
+  "Voice Temple Retreat — aperçu vidéo": "Voice Temple Retreat — preview video",
+  "Ouvrir la vidéo": "Open the video",
+  "Afficher en plein écran": "Enter full screen",
+  "Lire la vidéo": "Play the video",
+  "Activer le son": "Unmute",
   "VOICE TEMPLE Day (1 jour)": "VOICE TEMPLE Day (1 day)",
   "Une journée avec JossMoz pour explorer la voix, le souffle et l’écoute, à travers les mantras, les explorations vocales et le chant collectif. La journée et le cercle du soir sont ouverts à tous les niveaux. Tu peux réserver la journée complète ou venir uniquement pour le cercle de chants.": "Spend a day with JossMoz exploring voice, breath and listening through mantras, vocal practices and collective singing. Both the daytime immersion and the evening circle are open to all levels. Book the full day or join just for the evening circle.",
   "10 h–17 h · Immersion vocale, limitée à 20 participants.": "10 am–5 pm · Vocal immersion, limited to 20 participants.",

@@ -229,9 +229,12 @@ function retreatFeedback(quotes = retreatQuotes, title = 'Après une retraite') 
 
 function home(list, isEnglish, polish = true) {
   const retreatTitle = featuredAnnouncement?.title ?? 'Voice Temple Retreat'
+  const retreatAction = featuredAnnouncement
+    ? button(featuredAnnouncement.href, featuredAnnouncement.label)
+    : upcomingRetreat(list)
   const retreatCopy = featuredAnnouncement
-    ? `<p>${escape(featuredAnnouncement.text)}</p>${button(featuredAnnouncement.href, featuredAnnouncement.label)}`
-    : `<p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${upcomingRetreat(list)}`
+    ? `<p>${escape(featuredAnnouncement.text)}</p>${retreatAction}`
+    : `<p>Trois jours d’immersion pour explorer ta voix, le chant collectif et le silence.</p><p>Prendre le temps de s’écouter, de se rencontrer autrement et de goûter à l’expérience de l’unité.</p>${retreatAction}`
   const artistIntro = `<section class="wrap feature artist-intro home-band home-dark artist-intro-preview">
     <div class="artist-intro-copy"><div class="artist-intro-heading"><h2>Je suis JossMoz.</h2><p class="editorial-lead"><i>Artiste, facilitateur, créateur et avant tout un être humain.</i></p></div>
     <div class="artist-intro-body">
@@ -242,9 +245,35 @@ function home(list, isEnglish, polish = true) {
     ${button('/a-propos', 'Découvrir mon parcours', true)}</div></div>
     <figure class="artist-intro-portrait home-photo-fit">${photo('portrait-soleil', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 38vw, 550px' })}</figure>
     </section>`
+  const retreatFilmUrl = 'https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev/RETRAITE%20VOICE%20TEMPLE%20JOSSMOZ_Opti.mp4'
+  const retreatPoster = '/images/voice-temple-retreat-poster.webp'
+  const retreatFilm = `<div class="home-retreat-film">
+    <video class="retreat-film-player" id="retreat-film" data-retreat-film controls muted playsinline preload="none"
+      controlslist="nodownload noplaybackrate noremoteplayback" disableremoteplayback
+      width="960" height="540" poster="${retreatPoster}" aria-label="Voice Temple Retreat — aperçu vidéo">
+      <source src="${retreatFilmUrl}" type="video/mp4">
+      <a href="${retreatFilmUrl}">Ouvrir la vidéo</a>
+    </video>
+    <img class="retreat-film-poster" src="${retreatPoster}" width="1440" height="810" alt="" decoding="async" hidden>
+    <div class="retreat-film-controls" hidden>
+      <button type="button" data-film-action="fullscreen" data-state="expand" aria-controls="retreat-film" aria-label="Afficher en plein écran" hidden>
+        <svg data-icon="expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        <svg data-icon="collapse" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg>
+      </button>
+      <button type="button" data-film-action="play" data-state="play" aria-controls="retreat-film" aria-label="Lire la vidéo">
+        <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>
+        <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg>
+        <svg data-icon="replay" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>
+      </button>
+      <button type="button" data-film-action="sound" data-state="muted" aria-controls="retreat-film" aria-label="Activer le son">
+        <svg data-icon="muted" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1 4 4m0-4-4 4"/></svg>
+        <svg data-icon="sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+      </button>
+    </div>
+    </div>`
   const retreatFeature = `<section class="wrap feature home-retreat home-band home-retreat-refined home-retreat-reversed" data-reveal>
     <div><h2>${escape(retreatTitle)}</h2><div>${retreatCopy}</div></div>
-    <div class="home-photo-fit home-retreat-photo">${photo('cercle-panoramique', { sizes: '(max-width: 800px) 100vw, (max-width: 1490px) 45vw, 630px' })}</div>
+    ${retreatFilm}
     </section>`
   const welcome = `<div class="wrap home-band home-dark">${welcomeSection()}</div>`
   const meetings = `<section class="home-band home-dark${polish ? ' home-meetings-polished' : ''}"><div class="wrap home-meetings"><div class="section-top"><h2>Prochaines rencontres</h2>${button('/agenda', 'Tout l’agenda', true)}</div>
@@ -802,6 +831,10 @@ export default {
       if (url.pathname !== canonicalPath || (!preview && url.origin !== site)) return redirect(canonicalPath)
     }
     const headings = { ...transport, ...documentSecurity, 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': isEnglish ? 'en' : 'fr' }
+    if (path === '/') {
+      headings['Content-Security-Policy-Report-Only'] = headings['Content-Security-Policy-Report-Only']
+        .replace("media-src 'self'", "media-src 'self' https://pub-81ef7c89034f4adb94f096a7da356942.r2.dev")
+    }
     const filtered = path === '/agenda' && (url.searchParams.has('ville') || url.searchParams.has('format'))
     const paired = status === 200 && !filtered && path !== '/mentions-legales' && !archivedPage && (!event || indexEvent(event, true, archived))
     const noindex = preview || path === '/mentions-legales' || status === 404 || archivedPage || filtered || (event && !indexEvent(event, isEnglish, archived))
