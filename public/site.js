@@ -221,6 +221,12 @@ if (retreatFilm) {
   const poster = panel.querySelector('.retreat-film-poster')
   const playButton = panel.querySelector('[data-film-action="play"]')
   const soundButton = panel.querySelector('[data-film-action="sound"]')
+  const fullscreenButton = panel.querySelector('[data-film-action="fullscreen"]')
+  const standardFullscreen = document.fullscreenEnabled && typeof panel.requestFullscreen === 'function'
+  const nativeFullscreen = typeof retreatFilm.webkitEnterFullscreen === 'function'
+  let inNativeFullscreen = false
+  const isFullscreen = () => document.fullscreenElement === panel || inNativeFullscreen
+  fullscreenButton.hidden = !standardFullscreen && !nativeFullscreen
   const reduction = matchMedia('(prefers-reduced-motion: reduce)')
   let wantsPlayback = !reduction.matches && !navigator.connection?.saveData
   let visibleRatio = 0
@@ -232,6 +238,8 @@ if (retreatFilm) {
     playButton.setAttribute('aria-label', { play: 'Lire la vidéo', pause: 'Mettre en pause', replay: 'Revoir la vidéo' }[state])
     soundButton.dataset.state = retreatFilm.muted ? 'muted' : 'sound'
     soundButton.setAttribute('aria-label', retreatFilm.muted ? 'Activer le son' : 'Couper le son')
+    fullscreenButton.dataset.state = isFullscreen() ? 'collapse' : 'expand'
+    fullscreenButton.setAttribute('aria-label', isFullscreen() ? 'Quitter le plein écran' : 'Afficher en plein écran')
   }
 
   function playFilm() {
@@ -243,6 +251,7 @@ if (retreatFilm) {
   }
 
   function updatePlayback() {
+    if (isFullscreen()) return
     if (!visibleRatio || document.hidden) {
       retreatFilm.pause()
     } else if (visibleRatio >= 0.45 && wantsPlayback && retreatFilm.paused && !retreatFilm.ended) {
@@ -270,6 +279,27 @@ if (retreatFilm) {
     updateControls()
   })
 
+  fullscreenButton.addEventListener('click', async () => {
+    try {
+      if (inNativeFullscreen) retreatFilm.webkitExitFullscreen()
+      else if (document.fullscreenElement === panel) await document.exitFullscreen()
+      else if (standardFullscreen) await panel.requestFullscreen()
+      else if (nativeFullscreen) retreatFilm.webkitEnterFullscreen()
+    } catch {
+      // WebKit may require metadata before the native fullscreen action is available.
+      if (nativeFullscreen && !retreatFilm.readyState) retreatFilm.preload = 'metadata'
+    }
+  })
+  document.addEventListener('fullscreenchange', updateControls)
+  retreatFilm.addEventListener('webkitbeginfullscreen', () => {
+    inNativeFullscreen = true
+    updateControls()
+  })
+  retreatFilm.addEventListener('webkitendfullscreen', () => {
+    inNativeFullscreen = false
+    updateControls()
+  })
+  retreatFilm.addEventListener('volumechange', updateControls)
   retreatFilm.addEventListener('playing', () => {
     poster.hidden = true
     updateControls()
@@ -284,6 +314,9 @@ if (retreatFilm) {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visibleRatio = entry.isIntersecting ? entry.intersectionRatio : 0
+      if (visibleRatio && nativeFullscreen && !standardFullscreen && !navigator.connection?.saveData) {
+        retreatFilm.preload = 'metadata'
+      }
       updatePlayback()
     }, { threshold: [0, 0.45] }).observe(retreatFilm)
   }

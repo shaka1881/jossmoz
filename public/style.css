@@ -1429,7 +1429,9 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
 .retreat-film-poster { position: absolute; inset: 0; pointer-events: none; }
 .retreat-film-controls {
   position: absolute;
-  inset: auto clamp(.35rem, 1.4vw, 1rem) clamp(.35rem, 1.4vw, 1rem) auto;
+  inset: auto clamp(.35rem, 1.4vw, 1rem) clamp(.35rem, 1.4vw, 1rem);
+  justify-content: flex-end;
+  pointer-events: none;
   display: flex;
   gap: .15rem;
 }
@@ -1438,6 +1440,7 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   position: relative;
   display: grid;
   place-items: center;
+  pointer-events: auto;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -1446,6 +1449,8 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   background: transparent;
   cursor: pointer;
 }
+.retreat-film-controls button[hidden] { display: none; }
+.retreat-film-controls [data-film-action="fullscreen"] { margin-inline-end: auto; }
 .retreat-film-controls button::before {
   content: "";
   position: absolute;
@@ -1465,14 +1470,33 @@ select { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 1px solid
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.retreat-film-controls [data-state="expand"] [data-icon="expand"],
+.retreat-film-controls [data-state="collapse"] [data-icon="collapse"],
 .retreat-film-controls [data-state="play"] [data-icon="play"],
 .retreat-film-controls [data-state="pause"] [data-icon="pause"],
 .retreat-film-controls [data-state="replay"] [data-icon="replay"],
 .retreat-film-controls [data-state="muted"] [data-icon="muted"],
 .retreat-film-controls [data-state="sound"] [data-icon="sound"] { display: block; }
 
+.home-retreat-film:fullscreen {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: #000;
+}
+.home-retreat-film:fullscreen .retreat-film-controls {
+  inset-inline-start: max(.75rem, env(safe-area-inset-left));
+  inset-inline-end: max(.75rem, env(safe-area-inset-right));
+  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+}
+
 @media (min-width: 801px) {
+  .site-refined .home .home-retreat-reversed:has(> .home-retreat-film) {
+    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3.5vw, 3.25rem);
+  }
   .home-retreat-reversed > .home-retreat-film { grid-area: 1 / 1; }
+  .home-retreat-reversed:has(> .home-retreat-film) h2 { margin-bottom: clamp(.85rem, 1.5vw, 1.35rem); }
 }
 @media (max-width: 800px) {
   .home-retreat-refined > .home-retreat-film {

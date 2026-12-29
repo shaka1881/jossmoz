@@ -255,6 +255,10 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
     </video>
     <img class="retreat-film-poster" src="${retreatPoster}" width="1440" height="810" alt="" decoding="async" hidden>
     <div class="retreat-film-controls" hidden>
+      <button type="button" data-film-action="fullscreen" data-state="expand" aria-controls="retreat-film" aria-label="Afficher en plein écran" hidden>
+        <svg data-icon="expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        <svg data-icon="collapse" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg>
+      </button>
       <button type="button" data-film-action="play" data-state="play" aria-controls="retreat-film" aria-label="Lire la vidéo">
         <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>
         <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg>
