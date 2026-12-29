@@ -152,7 +152,9 @@ function releasePlayer(release) {
 function souffleFeature(home = false, sharedLayout = home, showArtistLinks = false) {
   const artistLinks = [
     ['Spotify', 'spotify', spotify],
+    ['Deezer', 'deezer', 'https://www.deezer.com/us/artist/280104951'],
     ['Apple Music', 'applemusic', 'https://music.apple.com/fr/artist/jossmoz/1765814185'],
+    ['YouTube Music', 'youtubemusic', 'https://music.youtube.com/@JossmozMusic'],
     ['Bandcamp', 'bandcamp', new URL('/', album.bandcamp).href]
   ]
   return `<section class="${home ? 'wrap home-band ' : ''}feature single-feature${sharedLayout ? ' single-feature-preview single-feature-refined' : ''}" id="souffle-eternel">
