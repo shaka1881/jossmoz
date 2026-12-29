@@ -249,6 +249,7 @@ function home(list, isEnglish, polish = true, showRetreatFilm = false) {
   const retreatPoster = '/images/voice-temple-retreat-poster.webp'
   const retreatFilm = showRetreatFilm ? `<div class="home-retreat-film">
     <video class="retreat-film-player" id="retreat-film" data-retreat-film controls muted playsinline preload="none"
+      controlslist="nodownload noplaybackrate noremoteplayback" disableremoteplayback
       width="960" height="540" poster="${retreatPoster}" aria-label="Voice Temple Retreat — aperçu vidéo">
       <source src="${retreatFilmUrl}" type="video/mp4">
       <a href="${retreatFilmUrl}">Ouvrir la vidéo</a>

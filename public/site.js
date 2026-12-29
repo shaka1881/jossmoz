@@ -227,6 +227,8 @@ if (retreatFilm) {
   let inNativeFullscreen = false
   let wasFullscreen = false
   const isFullscreen = () => document.fullscreenElement === retreatFilm || inNativeFullscreen
+  const isPictureInPicture = () => document.pictureInPictureElement === retreatFilm ||
+    retreatFilm.webkitPresentationMode === 'picture-in-picture'
   fullscreenButton.hidden = !standardFullscreen && !nativeFullscreen
   const reduction = matchMedia('(prefers-reduced-motion: reduce)')
   let wantsPlayback = !reduction.matches && !navigator.connection?.saveData
@@ -252,7 +254,7 @@ if (retreatFilm) {
   }
 
   function updatePlayback() {
-    if (isFullscreen()) return
+    if (isFullscreen() || isPictureInPicture()) return
     if (!visibleRatio || document.hidden) {
       retreatFilm.pause()
     } else if (visibleRatio >= 0.45 && wantsPlayback && retreatFilm.paused && !retreatFilm.ended) {
@@ -307,6 +309,18 @@ if (retreatFilm) {
   retreatFilm.addEventListener('webkitendfullscreen', () => {
     inNativeFullscreen = false
     updateFullscreenControls()
+  })
+  function updatePictureInPicture() {
+    if (isPictureInPicture()) return
+    wantsPlayback = !retreatFilm.paused && !retreatFilm.ended
+    updatePlayback()
+  }
+  retreatFilm.addEventListener('leavepictureinpicture', updatePictureInPicture)
+  let wasWebKitPictureInPicture = false
+  retreatFilm.addEventListener('webkitpresentationmodechanged', () => {
+    const active = retreatFilm.webkitPresentationMode === 'picture-in-picture'
+    if (wasWebKitPictureInPicture && !active) updatePictureInPicture()
+    wasWebKitPictureInPicture = active
   })
   retreatFilm.addEventListener('volumechange', updateControls)
   retreatFilm.addEventListener('playing', () => {
